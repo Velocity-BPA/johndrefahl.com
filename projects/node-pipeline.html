@@ -27,6 +27,7 @@
       <li class="nav-link"><a href="#workflow">Workflow</a></li>
       <li class="nav-link"><a href="#memory">Memory</a></li>
       <li class="nav-link"><a href="#repair">Self-repair</a></li>
+      <li class="nav-link"><a href="#run">A run</a></li>
       <li class="nav-link"><a href="#result">Result</a></li>
       <li class="nav-link"><a href="#how">How it works</a></li>
       <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
@@ -39,13 +40,13 @@
   <div class="container">
     <a class="p-back" href="/#projects">&larr; all projects</a>
     <div><span class="p-badge">Case study</span></div>
-    <h1 class="p-title">Node Development Pipeline</h1>
+    <h1 class="p-title">Node Development Pipeline: integrations that build, test and repair themselves</h1>
     <p class="p-lede">n8n is a workflow-automation platform, and a "node" is the piece of software that connects it to another service. Writing one by hand takes days. I built a pipeline that takes the name of a service and produces a working, tested integration, fixes its own failed builds, and remembers what it learned for the next one.</p>
     <dl class="p-facts">
       <div class="p-fact"><dt>Role</dt><dd>Designer and sole engineer</dd></div>
-      <div class="p-fact"><dt>Timeline</dt><dd>2024 to present, rebuilt December 2026</dd></div>
-      <div class="p-fact"><dt>Output</dt><dd>162 packages on npm</dd></div>
-      <div class="p-fact"><dt>Status</dt><dd>Version 4 piloted, catalog rebuild under way</dd></div>
+      <div class="p-fact"><dt>Period</dt><dd>2024 to present, rebuilt December 2026</dd></div>
+      <div class="p-fact"><dt>Status</dt><dd>162 packages on npm, version 4 piloted, catalog rebuild under way</dd></div>
+      <div class="p-fact"><dt>Scope</dt><dd>Workflow, prompts, vector memory, CI, publishing</dd></div>
     </dl>
     <div class="p-links">
       <a class="chip" href="https://github.com/Velocity-BPA/n8n-nodes-kraken-exchange" target="_blank" rel="noopener">Example repository</a>
@@ -53,7 +54,7 @@
       <a class="chip" href="https://velobpa.com" target="_blank" rel="noopener">velobpa.com</a>
       <a class="chip" href="/John_Drefahl_Resume_2026.docx" download>Resume</a>
     </div>
-    <div class="toc"><span>On this page:</span><a href="#overview">Overview</a><a href="#workflow">The workflow</a><a href="#memory">Build memory</a><a href="#repair">Self-repair</a><a href="#run">A run</a><a href="#result">The result</a><a href="#audit">The audit</a><a href="#how">How it works</a><a href="#role">What I did</a></div>
+    <div class="toc"><span>On this page:</span><a href="#overview">Overview</a><a href="#workflow">The workflow</a><a href="#memory">Build memory</a><a href="#repair">Self-repair</a><a href="#run">A run</a><a href="#result">The result</a><a href="#catalog">The catalog</a><a href="#how">How it works</a><a href="#role">What I did</a></div>
   </div>
 </header>
 
@@ -63,9 +64,9 @@
   <div class="container">
     <div class="section-label">Overview</div>
     <h2>One service name in, one tested integration out</h2>
-    <p>The pipeline is a single workflow of 95 steps. It reads about the target service, plans the integration, writes the code in parallel pieces, pushes it to a GitHub repository and waits for the automated checks there. If the checks fail, it reads the error log, writes a fix and tries again. Nothing is published until the checks pass and I approve it.</p>
-    <p>Two ideas make it more than a code generator. The first is memory: every build is stored in a vector database, and each new build starts by looking up the most similar past ones. The second is self-repair: the pipeline treats a failed build as information, fixes it, and writes down the lesson so later builds can avoid the same mistake.</p>
-    <p>This page is also an honest account. I first built the pipeline in 2024 and used it to publish 162 packages. When I came back to it in December 2026 I audited the whole catalog, found that half of the packages could not load, and rebuilt the pipeline to fix the causes. Both halves of that story are below.</p>
+    <p>The pipeline is a single workflow of 95 steps. It reads about the target service, plans the integration, writes the code in parallel pieces, pushes it to GitHub and waits for the automated checks. If the checks fail, it reads the error log, writes a fix and tries again. Nothing is published until the checks pass and I approve it.</p>
+    <p>Two ideas make it more than a code generator. It has a memory: every build is stored in a vector database, and each new build starts by recalling the most similar past ones. And it repairs itself: a failed build is treated as information, fixed, and written down so later builds avoid the same mistake.</p>
+    <p>The screens below are the real workflow, a real run and its real output: the Kraken exchange integration, rebuilt in December 2026. Server addresses are hidden in the workflow screens. Nothing else is altered.</p>
     <div class="metrics-grid" style="margin-top:28px">
       <div class="metric"><div class="metric-value">95</div><div class="metric-label">steps in the build workflow</div></div>
       <div class="metric"><div class="metric-value">162</div><div class="metric-label">packages published to npm</div></div>
@@ -78,132 +79,216 @@
 </section>
 
 <section id="workflow">
-  <div class="container container-wide">
-    <div class="section-label">The workflow</div>
-    <h2>The whole pipeline on one canvas</h2>
-    <p class="surface-kicker">Built in n8n, the same platform the integrations are for.</p>
-    <p>Each box is one step: a call to an AI model, a piece of code that checks or reshapes the output, or a request to GitHub, the database or the vector store. The long row on the left is generation. The branches on the right decide whether this is a new repository or an update to an existing one, push the files, and run the repair loop.</p>
+  <div class="container">
+    <div class="section-label">Part 1</div>
+    <h2>The workflow: 95 steps on one canvas</h2>
+    <p class="surface-kicker">Built in n8n, the same platform the integrations are for</p>
+    <p>Each box is one step: a call to an AI model, a piece of code that checks or reshapes the result, or a request to GitHub, the project database or the vector store. Click any screen to enlarge it.</p>
+  </div>
+  <div class="container-wide">
     <figure class="shot-web">
-      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>n8n editor</span></div>
-        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/workflow/canvas-full.jpg" width="1440" height="260" alt="The full workflow canvas zoomed to fit: a long single row of steps on the left that fans out into several branching rows on the right.">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/workflow/canvas-full.jpg" width="2800" height="440" alt="The whole workflow on the n8n canvas: three triggers on the left, one long row of about thirty steps, then several branching rows on the right ending in a loop.">
       </div>
-      <figcaption><b>All 95 steps</b>The full canvas zoomed out to fit. The labels are too small to read at this size, so the two crops below show each half closer up.</figcaption>
+      <figcaption><b>The whole pipeline</b>Left to right: three ways to start a build, the long generation row, the branches that push to GitHub and record the build, and the repair loop at the bottom right. The long curved line is the shortcut that runs the repair loop on its own.</figcaption>
+    </figure>
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/workflow/generate.jpg" width="1568" height="270" alt="Ten steps in a row: Phase 2 Generate Scaffold, Parse Scaffold, Split Resources, Build All Prompts, Phase 3 API Call, Reshape Phase 3, Parse All Operations, Merge Operations, Assemble Node File, Validate Package.">
+      </div>
+      <figcaption><b>Writing the code</b>The plan is split into one job per area of the API, all of them are written at the same time, and code steps stitch the pieces into a single file and validate it. The globe icons are calls to the AI model. The braces are my own code.</figcaption>
     </figure>
     <div class="shots-web-2">
       <figure class="shot-web">
-        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>n8n editor</span></div>
-          <img data-zoom loading="lazy" src="/projects/node-pipeline/img/workflow/generation.jpg" width="1454" height="320" alt="A closer view of the generation row: a straight chain of about two dozen steps, alternating code steps and AI calls, ending where the row splits into branches.">
-        </div>
-        <figcaption><b>Generation</b>Research, scaffold, parallel code writing, assembly, validation and the README, in one straight line. Each AI call is followed by a code step that checks and parses what came back.</figcaption>
-      </figure>
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/workflow/document-and-route.jpg" width="1548" height="460" alt="A row of steps: Assemble Test File, Build README Prompt, Rate Limit Cooldown, Phase 5 Generate README, Parse README, Extract Build Metadata, Lookup Existing by Service, Override Repo Name from Airtable, then a split to Finalize Memory Record and Auto Detect Mode.">
+      </div>
+      <figcaption><b>Tests, README and the memory record</b>A second, cheaper model writes the README. The project database is checked for an existing repository, and the build record is finalized for the vector store.</figcaption>
+    </figure>
       <figure class="shot-web">
-        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>n8n editor</span></div>
-          <img data-zoom loading="lazy" src="/projects/node-pipeline/img/workflow/push-and-repair.jpg" width="1454" height="422" alt="A closer view of the right half of the canvas: two upper branches that push files to GitHub and record the build, and a lower row that loops back on itself for the repair cycle.">
-        </div>
-        <figcaption><b>Push and repair</b>The upper branches create or update the repository and record the build. The lower row is the repair loop: wait for the checks, read the result, and either finish or go around again.</figcaption>
-      </figure>
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/workflow/push.jpg" width="2388" height="700" alt="Branching steps after Route by Mode: an upper path that creates a repository and pushes files in a loop, a lower path that fetches existing files and updates them, and Airtable steps that record the project and create an approval request.">
+      </div>
+      <figcaption><b>Create or update</b>A new service gets a new repository. An existing one is updated in place, and files the old version left behind are removed. Both paths end by recording the project and raising an approval request.</figcaption>
+    </figure>
     </div>
   </div>
 </section>
 
 <section id="memory">
   <div class="container">
-    <div class="section-label">Build memory</div>
-    <h2>Each build starts from what earlier builds learned</h2>
-    <p class="surface-kicker">Retrieval-augmented generation, applied to the pipeline's own history.</p>
-    <p>An AI model starts every job knowing nothing about the last one. Left alone, it will make the same mistake on build 100 that it made on build 1. The fix is to give it a memory it can search, which is what a vector database is for: it stores text as a list of numbers that captures meaning, so you can ask for "things similar to this" instead of matching exact words.</p>
+    <div class="section-label">Part 2</div>
+    <h2>Build memory: each build starts from what earlier builds learned</h2>
+    <p class="surface-kicker">Retrieval-augmented generation, applied to the pipeline's own history</p>
+    <p>An AI model starts every job knowing nothing about the last one. Left alone, it makes the same mistake on build 100 that it made on build 1. The fix is a memory it can search. A vector database stores text as a list of numbers that captures meaning, so the pipeline can ask for "builds similar to this one" instead of matching exact words.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/memory/intake-and-recall.jpg" width="1352" height="590" alt="The start of the workflow: three triggers feed Set Variables, then Generate Query Embedding, Query Qdrant, Inject Memory Context, Build Research Prompt, Phase 1 Research API and Parse Research. A Repair Only branch leaves from below.">
+      </div>
+      <figcaption><b>Recall happens before anything is written</b>The first four steps of every build: turn the request into a vector, ask the vector database for similar past builds, and inject their lessons into the research prompt. Only then is the AI model called.</figcaption>
+    </figure>
+  </div>
+  <div class="container">
     <ol class="flow">
-      <li><b>Describe the job.</b> The service name, category and description are turned into a 1,536-number vector by an embedding model (Voyage AI).</li>
-      <li><b>Recall.</b> The vector database (Qdrant) returns the five most similar past builds above a similarity score of 0.65. A new crypto exchange finds other exchanges. A payments service finds other payments services.</li>
-      <li><b>Inject.</b> The lessons from those builds go into the research prompt: how similar services sign requests, what tripped up their builds, whether their checks passed and what had to be repaired.</li>
-      <li><b>Build.</b> The pipeline runs with that context in hand.</li>
-      <li><b>Store.</b> When the build finishes, a record goes back into the database: the service, the lessons about its API, the build time, whether the checks passed, how many repairs it took and what each repair taught.</li>
+      <li><b>Describe the job.</b> The service name, category and description become a 1,536-number vector (Voyage AI).</li>
+      <li><b>Recall.</b> The vector database (Qdrant) returns the five most similar past builds above a similarity score of 0.65. A new crypto exchange finds other exchanges.</li>
+      <li><b>Inject.</b> Their lessons go into the research prompt: how similar services sign requests, what broke, what had to be repaired.</li>
+      <li><b>Store.</b> When the build finishes, its own record goes back in: the lessons about this API, the build time, whether the checks passed, and what each repair taught.</li>
     </ol>
-    <p>The record for the pilot build shows what gets remembered. For the Kraken exchange it stored that private endpoints need a signed request with a strictly increasing counter, that request bodies are form-encoded rather than JSON, and that the API can return a success status with an error inside it. It also stored the two repair lessons from its own failed checks. The next exchange integration starts with all of that.</p>
+    <h3>What the pilot build remembered</h3>
     <div class="cards">
-      <div class="card"><h4>One record per repository</h4><p>Each repository has a stable record id, so a rebuild replaces its old memory instead of adding a duplicate. The first version stored a new record every time, which left 27 repositories with several copies.</p></div>
-      <div class="card"><h4>Lessons have to be real</h4><p>The first version stored the same two boilerplate lessons on all 223 records, so recall returned nothing useful. Version 4 stores what the model actually found about the API and what the repair loop actually fixed.</p></div>
-      <div class="card"><h4>Outcomes are part of the memory</h4><p>Each record carries the result of the automated checks. A later build can see which similar builds passed first time and which needed repair, and why.</p></div>
+      <div class="card"><h4>About the API</h4><p>Private endpoints need a signed request with a strictly increasing counter. Request bodies are form-encoded, not JSON. The API can return a success status with an error inside it.</p></div>
+      <div class="card"><h4>About its own build</h4><p>Checks: green. Repairs: 2. Lesson one: a doubled comma between generated blocks leaves a hole in a list. Lesson two: an error object must carry the API's own message.</p></div>
+      <div class="card"><h4>One record per repository</h4><p>A rebuild replaces the old record instead of adding a copy. The first version of the pipeline did not do this, and stored the same two boilerplate lessons on all 223 records.</p></div>
     </div>
   </div>
 </section>
 
 <section id="repair">
   <div class="container">
-    <div class="section-label">Self-repair</div>
-    <h2>A failed build is read, fixed and remembered</h2>
-    <p class="surface-kicker">The part that makes "self-improving" a measurable claim.</p>
-    <p>Generated code often has small faults: a stray character, a type the compiler rejects, a test that expects the wrong shape. A person would read the error, change two lines and move on. The repair loop does the same thing.</p>
-    <ol class="flow">
-      <li><b>Wait.</b> After pushing the code, the pipeline waits for GitHub's automated checks: install, compile, run the tests.</li>
-      <li><b>Read.</b> If the checks fail, it downloads the error log and the two files involved.</li>
-      <li><b>Patch.</b> The model returns exact find-and-replace edits, not a rewritten file. Small edits are cheap, easy to review and cannot quietly change code that was already working.</li>
-      <li><b>Push and repeat.</b> The edits are applied and pushed, and the loop goes around again, up to three repairs.</li>
-      <li><b>Record.</b> Each repair ends with a one-line lesson that is saved to the build's memory record.</li>
-    </ol>
-    <p>On the pilot, the first check failed at compile: a doubled comma had left a hole in a list. The loop fixed it. The second check compiled and then failed one test, because an error object was missing its message. The loop fixed that too. The third check passed with 166 of 166 tests. The two repairs took about four minutes with nobody watching.</p>
+    <div class="section-label">Part 3</div>
+    <h2>Self-repair: a failed build is read, fixed and remembered</h2>
+    <p class="surface-kicker">Up to three repairs per build, each one a small patch</p>
+    <p>Generated code often has small faults: a stray character, a type the compiler rejects, a test that expects the wrong shape. A person would read the error, change two lines and move on. The repair loop does the same, and asks the model for exact find-and-replace edits instead of a rewritten file, so a fix cannot quietly change code that already worked.</p>
+  </div>
+  <div class="container-wide">
     <figure class="shot-web">
-      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>github.com / Velocity-BPA / n8n-nodes-kraken-exchange / actions</span></div>
-        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/result/ci-repair-runs.jpg" width="1300" height="413" alt="GitHub's list of automated check runs for the Kraken repository. From the bottom: several skipped runs for file updates, a failed run, a failed run titled CI repair attempt 1 (build), and a passing run titled CI repair attempt 2 (test).">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/repair/repair-loop.jpg" width="2800" height="627" alt="The repair loop on the canvas: Init Repair, Wait for CI, Repair State, Get Head Commit, Get CI Runs, Check CI, then three decisions CI Pending, CI Green and Can Repair. One exit leads to Finalize CI, Update Memory CI and CI Gate. The other leads to Get CI Jobs, Get Job Log, Get Node File, Get Test File, Build Repair Prompt, Phase 6 Repair, Apply Patches, Push Repair and Next Attempt, which loops back.">
       </div>
-      <figcaption><b>Red, red, green</b>The check history on the pilot repository, newest first. The failed run at 1:15, the first repair at 2:04 that fixed the compile error but still failed a test, and the second repair at 2:06 that passed. The grey rows are earlier pushes that were cancelled when a newer one arrived.</figcaption>
+      <figcaption><b>The repair loop</b>Top left to right: wait for the checks and read the result. If they are still running, loop. If green, record the result in memory and finish. If red, the bottom row fetches the error log and the two source files, asks for a patch, applies it, pushes it and goes around again.</figcaption>
     </figure>
+    <div class="shots-web-2">
+      <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>github.com/Velocity-BPA/n8n-nodes-kraken-exchange / commits</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/repair/commits.jpg" width="1800" height="1125" alt="The commit history of the Kraken repository on 2 December 2026. The top commit, fix: CI repair attempt 2 (test), has a green tick. The one below, fix: CI repair attempt 1 (build), has a red cross, as do the file updates before it.">
+      </div>
+      <figcaption><b>Red, red, green</b>The pilot repository, newest first. The file updates failed their checks. The first repair fixed a compile error and exposed a failing test. The second repair fixed the test. Both commits were written by the pipeline.</figcaption>
+    </figure>
+      <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>github.com/Velocity-BPA/n8n-nodes-kraken-exchange / actions</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/repair/ci-green-run.jpg" width="1800" height="1125" alt="The GitHub Actions summary for the run titled fix: CI repair attempt 2 (test), number 18, showing status Success, duration 37 seconds and one passing job, build-test.">
+      </div>
+      <figcaption><b>The run that passed</b>Install, compile and 166 of 166 tests, in 37 seconds. The two repairs took about four minutes end to end with nobody watching.</figcaption>
+    </figure>
+    </div>
   </div>
 </section>
 
 <section id="run">
-  <div class="container container-wide">
-    <div class="section-label">A run</div>
-    <h2>Watching a build go through</h2>
-    <p class="surface-kicker">The pilot build, seven and a half minutes in.</p>
-    <p>n8n lights up each step as it finishes and logs how long it took. The slow steps are the AI calls. Everything between them, the parsing, assembling and validating, takes milliseconds.</p>
+  <div class="container">
+    <div class="section-label">Part 4</div>
+    <h2>A run: watching a build go through</h2>
+    <p class="surface-kicker">The slow steps are the AI calls. Everything between them takes milliseconds</p>
+  </div>
+  <div class="container-wide">
     <figure class="shot-web">
-      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>n8n editor</span></div>
-        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/run/live-run-logs.jpg" width="1440" height="641" alt="The workflow canvas during a live run, with the completed steps outlined along the generation row, and a log panel below listing steps such as Merge Operations, Assemble Node File and Validate Package with durations in milliseconds, and Phase 5: Generate README still running.">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/run/live-run.jpg" width="1854" height="825" alt="The workflow canvas during a live run, with completed steps outlined along the generation row, and a log panel listing Merge Operations, Assemble Node File, Validate Package, Assemble Test File and Build README Prompt, each finished in under 50 milliseconds, and Phase 5 Generate README still running.">
       </div>
-      <figcaption><b>A build in progress</b>The run has been going for 7 minutes 33 seconds. The code is written, assembled and validated, each in under 50 milliseconds, and the README is being generated. Pushing to GitHub and the repair loop come next.</figcaption>
+      <figcaption><b>Seven and a half minutes in</b>The code is written, assembled and validated, and the README is being generated. Pushing to GitHub and the repair loop come next.</figcaption>
+    </figure>
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/run/executions.jpg" width="1800" height="568" alt="The n8n executions list for the pipeline on the night of 1 to 2 December 2026: seven runs, four marked Success and three marked Error, with run times from 2.8 seconds to 6 minutes 14 seconds.">
+      </div>
+      <figcaption><b>The night of the rebuild</b>Every run is logged, failures included. The errors here are the ones that led to fixes described on this page: an expired credential, a wrong file reference, a log download that was refused.</figcaption>
+    </figure>
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/run/step-opened.jpg" width="1010" height="1118" alt="One step opened in n8n, showing its input: the service name Kraken Exchange, the repository name, and the generated package.json, tsconfig, node file, credentials file, README, gitignore and test file as text fields, beside the JavaScript for the step.">
+      </div>
+      <figcaption><b>Inside one step</b>Any step can be opened after a run to see exactly what went in and what came out. Here the whole generated package is passing through: package settings, the integration, its credentials, the README and the tests.</figcaption>
     </figure>
   </div>
 </section>
 
 <section id="result">
   <div class="container">
-    <div class="section-label">The result</div>
-    <h2>A package anyone can install</h2>
-    <p class="surface-kicker">Kraken exchange: 8 resources, 53 operations, 166 tests.</p>
-    <p>What comes out is an ordinary open repository and an ordinary npm package. The repository holds the integration, its credential definition, a test file, a README, a license, and two automated checks: one that builds and tests every push, and one that publishes a release only if the version tag matches, the build passes, the tests pass and every file the package declares is really there.</p>
+    <div class="section-label">Part 5</div>
+    <h2>The result: a package anyone can install</h2>
+    <p class="surface-kicker">Kraken exchange &nbsp;|&nbsp; 8 resources, 53 operations, 166 tests</p>
+    <p>What comes out is an ordinary open repository and an ordinary npm package. Everything in these screens was written by the pipeline, apart from the release note.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>github.com/Velocity-BPA/n8n-nodes-kraken-exchange</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/result/github-repo.jpg" width="1800" height="1125" alt="The Kraken exchange repository on GitHub: folders for workflows, credentials, nodes and test, files including LICENSE, README, jest config, package.json and tsconfig, a green tick on the latest commit, and release v1.1.0 marked Latest.">
+      </div>
+      <figcaption><b>The repository</b>One repository per integration, with the same layout every time: the integration, its credential definition, tests, a license, and two automated checks.</figcaption>
+    </figure>
+    <div class="shots-web-2">
+      <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>github.com/Velocity-BPA/n8n-nodes-kraken-exchange / nodes</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/result/node-source.jpg" width="1800" height="1125" alt="The generated TypeScript source file KrakenExchange.node.ts open on GitHub, 4,893 lines, starting with a license header, imports and the class definition.">
+      </div>
+      <figcaption><b>The integration</b>About 4,900 lines of TypeScript covering eight areas of the API.</figcaption>
+    </figure>
+      <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>github.com/Velocity-BPA/n8n-nodes-kraken-exchange / test</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/result/test-source.jpg" width="1800" height="1125" alt="The generated test file KrakenExchange.node.test.ts open on GitHub, 1,882 lines, showing mocks and the first test cases.">
+      </div>
+      <figcaption><b>Its tests</b>166 tests, generated with the code and run on every push.</figcaption>
+    </figure>
+    </div>
+    <div class="shots-web-2">
+      <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>github.com/Velocity-BPA/n8n-nodes-kraken-exchange / .github / workflows</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/result/publish-gate.jpg" width="1800" height="1125" alt="The publish.yml workflow file on GitHub, with steps named Tag must match package.json version, Install, Build, Test, Declared node files exist, and Publish.">
+      </div>
+      <figcaption><b>The publish gate</b>A release reaches npm only if the tag matches the version, the build passes, the tests pass, and every file the package declares is really there.</figcaption>
+    </figure>
+      <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>github.com/Velocity-BPA/n8n-nodes-kraken-exchange / releases</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/result/release.jpg" width="1800" height="719" alt="The v1.1.0 release page on GitHub, marked Latest, with notes listing 8 resources and 53 operations, matching file names, 166 of 166 tests and gated publishing.">
+      </div>
+      <figcaption><b>The release</b>A release is created only after I have reviewed the result. That approval is the one manual step.</figcaption>
+    </figure>
+    </div>
     <figure class="shot-web">
       <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>npmjs.com / package / @velocity-bpa / n8n-nodes-kraken-exchange</span></div>
-        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/result/npm-package.jpg" width="1244" height="1124" alt="The npm page for the Kraken exchange package at version 1.1.0, showing the generated README with a licensing notice, a description of the eight resources, a feature list and installation steps, with package details in a side column.">
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/result/npm-package.jpg" width="1204" height="1001" alt="The npm page for @velocity-bpa/n8n-nodes-kraken-exchange at version 1.1.0, showing the generated README with a licensing notice, a description of the eight resources, a feature list, and package details in a side column.">
       </div>
-      <figcaption><b>Version 1.1.0 on npm</b>The published package, minutes after release. The README, feature list and install steps were written by the pipeline. Publishing ran from a GitHub release I created after the checks went green.</figcaption>
+      <figcaption><b>On npm</b>Version 1.1.0, an hour after release. The README, badges and feature list were written by the pipeline.</figcaption>
     </figure>
-    <p>All 162 packages are listed under the <a href="https://www.npmjs.com/~velobpa" target="_blank" rel="noopener">@velocity-bpa scope on npm</a>. They cover blockchain and DeFi, fintech, healthcare and enterprise software.</p>
   </div>
 </section>
 
-<section id="audit">
+<section id="catalog">
   <div class="container">
-    <div class="section-label">The audit</div>
-    <h2>What I found when I came back to it</h2>
-    <p class="surface-kicker">Half of the catalog could not load. Here is why, and what changed.</p>
-    <p>Before rebuilding anything I downloaded every published package and checked it against what it claimed to contain. The count was right: 162 packages. The quality was not.</p>
+    <div class="section-label">Part 6</div>
+    <h2>The catalog, and what I found when I audited it</h2>
+    <p class="surface-kicker">162 packages published. Half of them could not load</p>
+    <p>I built the first version of this pipeline in 2024 and used it to publish 162 packages. When I came back to it in December 2026, I downloaded every one and checked it against what it claimed to contain before rebuilding anything.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>github.com/Velocity-BPA</span></div>
+        <img data-zoom loading="lazy" src="/projects/node-pipeline/img/catalog/repositories.jpg" width="1800" height="1160" alt="The public repository list on the Velocity-BPA GitHub account filtered to n8n-nodes: 288 results, beginning with 1inch Network, Aave Protocol, Absorb LMS, Acumatica Cloud ERP and Adobe Experience Manager.">
+      </div>
+      <figcaption><b>The repositories</b>288 public integration repositories on my GitHub account, nearly all generated by the pipeline. 162 of them are published to npm under @velocity-bpa. They cover blockchain and DeFi, fintech, healthcare and enterprise software.</figcaption>
+    </figure>
+  </div>
+  <div class="container">
+    <h3>What the audit found</h3>
     <ul class="dots">
-      <li><strong>81 of 162 packages could not load.</strong> Each package tells n8n where its files are, and in 81 of them those files were missing. In 77 the cause was the same: the service name had a space in it, so the file was written to one path and declared at another.</li>
-      <li><strong>The tests never ran.</strong> The old automated check installed and compiled the code but skipped the test step, so a broken package still got a green tick.</li>
-      <li><strong>The memory held nothing useful.</strong> 223 records, two distinct lessons between them, 36 with test or malformed names.</li>
-      <li><strong>Failures were silent.</strong> Several steps were set to continue on error, so a run could report success after pushing nothing.</li>
+      <li><strong>81 of 162 packages could not load.</strong> Each package tells n8n where its files are, and in 81 those files were missing. In 77 the cause was the same: the service name had a space in it, so the file was written to one path and declared at another.</li>
+      <li><strong>The tests never ran.</strong> The old automated check compiled the code but skipped the tests, so a broken package still got a green tick.</li>
+      <li><strong>The memory held nothing useful.</strong> 223 records with two distinct lessons between them.</li>
+      <li><strong>Failures were silent.</strong> Steps were set to continue on error, so a run could report success after pushing nothing.</li>
     </ul>
-    <p>None of this needed a cleverer model. It needed the pipeline to stop trusting its own output. Version 4 changes that in specific ways.</p>
+    <h3>What version 4 changed</h3>
     <div class="cards">
-      <div class="card"><h4>Rules in code, not in prompts</h4><p>File paths, package settings and the build configuration are now written by ordinary code after the model finishes, so a space in a name cannot break a package again.</p></div>
-      <div class="card"><h4>Checks that can fail</h4><p>Every push is built and tested. Publishing is a separate, gated step that verifies the declared files exist before anything reaches npm.</p></div>
-      <div class="card"><h4>Fail loudly</h4><p>Database lookups and GitHub pushes now stop the run when they fail, instead of carrying on with nothing.</p></div>
-      <div class="card"><h4>Respect hand-written work</h4><p>A guard refuses to overwrite a repository I built by hand unless I explicitly force it.</p></div>
-      <div class="card"><h4>A cap on scope</h4><p>An uncapped trial tried to cover 21 areas of one API and took 18 minutes. Builds are now capped at eight, which brought the pilot down to about 8 minutes.</p></div>
-      <div class="card"><h4>Do not duplicate n8n</h4><p>Four services in the catalog now have official integrations built into n8n. The rebuild checks for that first and skips them.</p></div>
+      <div class="card"><h4>Rules in code, not in prompts</h4><p>File paths, package settings and build configuration are written by ordinary code after the model finishes, so a space in a name cannot break a package again.</p></div>
+      <div class="card"><h4>Checks that can fail</h4><p>Every push is built and tested. Publishing is a separate, gated step.</p></div>
+      <div class="card"><h4>Fail loudly</h4><p>Database lookups and GitHub pushes now stop the run when they fail.</p></div>
+      <div class="card"><h4>Respect hand-written work</h4><p>A guard refuses to overwrite a repository I built by hand unless I force it.</p></div>
+      <div class="card"><h4>A cap on scope</h4><p>An uncapped trial covered 21 areas of one API and took 18 minutes. Builds are capped at eight, which brought the pilot to about 8 minutes.</p></div>
+      <div class="card"><h4>Do not duplicate n8n</h4><p>Four services in the catalog now have official integrations built into n8n. The rebuild skips them.</p></div>
     </div>
-    <p>So far one package, the Kraken exchange, has been rebuilt and republished through version 4. The rest of the catalog is next, a few at a time, so that each build can draw on the lessons of the ones before it.</p>
+    <p>So far one package, the Kraken exchange, has been rebuilt and republished through version 4. The rest of the catalog follows, a few at a time, so each build can draw on the lessons of the ones before it.</p>
   </div>
 </section>
 
@@ -214,16 +299,15 @@
     <ol class="flow">
       <li><b>Request.</b> A build starts from a web request carrying the service name, a category and a short description.</li>
       <li><b>Recall.</b> The request is embedded and the five most similar past builds are pulled from the vector database.</li>
-      <li><b>Research.</b> The model studies the service's API and returns a plan: how to authenticate, which resources to cover and which operations each one needs, capped at eight resources.</li>
-      <li><b>Scaffold.</b> It writes the package skeleton and the credential definition.</li>
+      <li><b>Research.</b> The model studies the API and returns a plan: how to authenticate and which resources and operations to cover, capped at eight resources.</li>
       <li><b>Write in parallel.</b> Each resource is written by its own call at the same time, then code stitches the pieces into one file.</li>
-      <li><b>Normalize.</b> Code enforces the file names, package settings, license, build configuration and automated checks, and corrects known patterns in the generated source and tests.</li>
-      <li><b>Document.</b> A second, cheaper model writes the README.</li>
-      <li><b>Remember.</b> The build record is stored in the vector database.</li>
-      <li><b>Push.</b> The files go to GitHub, creating the repository or updating it and removing files the old version left behind.</li>
+      <li><b>Normalize.</b> Code enforces file names, package settings, license, build configuration and the automated checks.</li>
+      <li><b>Document and remember.</b> A cheaper model writes the README, and the build record is stored.</li>
+      <li><b>Push.</b> The files go to GitHub, creating the repository or updating it.</li>
       <li><b>Check and repair.</b> The pipeline waits for the checks and repairs failures, up to three times.</li>
-      <li><b>Approve.</b> The result lands in an approval queue. I review it and create the release, and the gated publish step sends it to npm.</li>
+      <li><b>Approve.</b> I review the result and create the release. The gated publish step sends it to npm.</li>
     </ol>
+    <h3>The architecture</h3>
     <div class="arch" role="img" aria-label="Architecture diagram. A webhook request enters the n8n workflow. The workflow calls Voyage AI and Qdrant for memory, Claude Opus and Claude Sonnet for generation, GitHub for the repository and checks, and Airtable for the project record and approval. GitHub Actions publishes approved releases to npm.">
       <div class="arch-tier"><span>Trigger</span>
         <div class="arch-row">
@@ -271,14 +355,14 @@
   <div class="container">
     <div class="section-label">What I did</div>
     <h2>Designed it, built it, audited it and rebuilt it</h2>
-    <ul class="dots">
-      <li><strong>Designed the pipeline.</strong> The phase structure, the prompts, the parallel write step and the approval gate.</li>
-      <li><strong>Built the memory.</strong> Chose the embedding model and vector store, designed the record, and wired recall into the prompts and storage into the end of each build.</li>
-      <li><strong>Audited my own catalog.</strong> Downloaded all 162 packages, checked each against its own manifest, and traced every failure to a cause in the pipeline.</li>
-      <li><strong>Rebuilt it as version 4.</strong> Moved the rules that must never break out of prompts and into code, added real checks, added the repair loop, and made failures stop the run.</li>
-      <li><strong>Proved it on a pilot.</strong> Rebuilt the Kraken exchange integration end to end: generated, repaired twice by the pipeline, 166 tests passing, published.</li>
-      <li><strong>Worked with AI throughout.</strong> I used Claude as a pair programmer for the audit and the rebuild. The design decisions, the review and the approval of every release are mine.</li>
-    </ul>
+    <div class="cards">
+      <div class="card"><h4>Design</h4><p>The phase structure, the prompts, the parallel write step and the approval gate.</p></div>
+      <div class="card"><h4>Memory</h4><p>Chose the embedding model and vector store, designed the record, and wired recall and storage into every build.</p></div>
+      <div class="card"><h4>Audit</h4><p>Downloaded all 162 packages, checked each against its own manifest, and traced every failure to a cause in the pipeline.</p></div>
+      <div class="card"><h4>Rebuild</h4><p>Moved the rules that must never break out of prompts and into code, added real checks and the repair loop, and made failures stop the run.</p></div>
+      <div class="card"><h4>Pilot</h4><p>Rebuilt the Kraken integration end to end: generated, repaired twice by the pipeline, 166 tests passing, published.</p></div>
+      <div class="card"><h4>Working with AI</h4><p>I used Claude as a pair programmer for the audit and the rebuild. The design decisions, the review and the approval of every release are mine.</p></div>
+    </div>
     <h3>What is next</h3>
     <ul class="dots">
       <li><strong>Rebuild the catalog</strong> through version 4, starting with the packages that cannot load.</li>
