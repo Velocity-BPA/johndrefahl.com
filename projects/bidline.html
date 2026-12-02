@@ -185,8 +185,8 @@
   </div>
   <div class="container">
     <h3>The web app</h3>
-    <p>The same app, compiled for the browser, so a homeowner who gets a link on a laptop is not sent to an app store first. These three screens are the web version.</p>
-    <div class="shots-web-3">
+    <p>The same app, compiled for the browser, so a homeowner who gets a link on a laptop is not sent to an app store first. These four screens are the web version.</p>
+    <div class="shots-web-2">
       <figure class="shot-web">
         <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>customer.bidlineapp.com</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/bidline-web/my-jobs.jpg" width="780" height="758" alt="Bidline web My jobs list with draft, expired and awarded jobs and bid counts"></div>
         <figcaption><b>My jobs</b>Every job the household has posted, with its bid count and status.</figcaption>
@@ -198,6 +198,10 @@
       <figure class="shot-web">
         <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>customer.bidlineapp.com</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/bidline-web/fair-price.jpg" width="780" height="758" alt="Fair Price Range card explaining the range, confidence and how it was calculated, followed by what to expect"></div>
         <figcaption><b>Fair Price Range</b>The range, how confident it is, and exactly how it was worked out, followed by what to expect from the visit.</figcaption>
+      </figure>
+    <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>customer.bidlineapp.com</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/bidline-web/compare-bids.jpg" width="710" height="792" alt="Two sealed bids for an EV charger install, each with price, license and ID badges, what is included and a price breakdown"></div>
+        <figcaption><b>Comparing bids</b>Each bid shows its price against the usual range, license and ID badges, what is included and an itemized breakdown. Contractors never see each other's bids.</figcaption>
       </figure>
     </div>
     <h3>A marketplace an AI assistant can use</h3>
@@ -212,29 +216,26 @@
     <p class="surface-kicker">Web (React, Vite) &nbsp;|&nbsp; Role-gated, operators only</p>
     <p>This is the part of a product nobody sees in a demo, and the part that decides whether one person can actually run it. Super Admin is where I support customers, check licenses, resolve billing problems, moderate content, answer privacy requests and watch the health of every service.</p>
     <p>Two rules shaped it. Every change an operator makes requires a written reason and is recorded in an audit log that can only be added to. And anything that can be changed safely at runtime, such as a feature flag or the wording of an AI prompt, can be changed here without shipping new code.</p>
-    <!-- PENDING CAPTURE: admin/dashboard.png, admin/contractor-360.png, admin/diagnostics.png, admin/prompt-editor.png, admin/audit-log.png, admin/licenses.png -->
     <figure class="shot-web">
-      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><div class="shot-pending">Screenshot pending: platform dashboard</div></div>
-      <figcaption><b>Platform dashboard</b>Tenants, activity and the queues that need a decision.</figcaption>
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/admin/dashboard.jpg" width="1424" height="1380" alt="Super Admin platform dashboard with a live pulse, activity feed, tenant and bid counts and referral numbers"></div>
+      <figcaption><b>Platform dashboard</b>A live pulse of the whole platform: active contractors, bids and signups today, and a feed of what just happened. The orange bar across the top is deliberate. It tells the operator at all times that they are looking across every business, not inside one.</figcaption>
     </figure>
-    <div class="shots-web-2">
-      <figure class="shot-web">
-        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><div class="shot-pending">Screenshot pending: Contractor 360</div></div>
-        <figcaption><b>Contractor 360</b>One page per business: bids, jobs, users, invitations, billing and notes, with a read-only "view as" mode so I can see exactly what a customer sees while helping them.</figcaption>
-      </figure>
-      <figure class="shot-web">
-        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><div class="shot-pending">Screenshot pending: Diagnostics</div></div>
-        <figcaption><b>Diagnostics</b>Services, database, workflows, alarms, usage and cost in one place, including what each AI-generated bid costs.</figcaption>
-      </figure>
-      <figure class="shot-web">
-        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><div class="shot-pending">Screenshot pending: AI prompt editor</div></div>
-        <figcaption><b>AI prompt editor</b>The instructions given to the AI are versioned, compared side by side and activated deliberately, the way code is.</figcaption>
-      </figure>
-      <figure class="shot-web">
-        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><div class="shot-pending">Screenshot pending: audit log</div></div>
-        <figcaption><b>Audit log</b>Who did what, to which account, why, and what changed.</figcaption>
-      </figure>
-    </div>
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/admin/diagnostics-workflows.jpg" width="1432" height="800" alt="Diagnostics workflows tab with a chart per workflow probe showing verdicts reported and none broken, plus a deliberate canary"></div>
+      <figcaption><b>Diagnostics: workflow probes</b>Each chart is a robot customer exercising one workflow around the clock. One probe, the canary, is broken on purpose: if it ever reports healthy, the monitoring itself has failed. Other tabs cover services, the database, alarms, usage and cost.</figcaption>
+    </figure>
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/admin/contractor-360.jpg" width="1432" height="800" alt="Contractor 360 page for the demo business showing plan, usage, members, billing actions and a View as button"></div>
+      <figcaption><b>Contractor 360</b>One page per business: plan, usage against limits, members, billing actions and complimentary grants. "View as" opens a read-only view of exactly what that customer sees, which is how most support questions get answered.</figcaption>
+    </figure>
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/admin/prompt-editor.jpg" width="1432" height="600" alt="AI prompt page for plumbing bid generation showing how the prompt is used, when a change takes effect and its active status"></div>
+      <figcaption><b>AI prompt editor</b>The instructions given to the AI are managed like code: versioned, compared against the live version before saving, and activated deliberately. The page states where the prompt is read and exactly when a change takes effect. The prompt text itself is cropped out here.</figcaption>
+    </figure>
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/admin/audit-log.jpg" width="1432" height="800" alt="Audit log listing operator actions with time, action and target, with export to CSV"></div>
+      <figcaption><b>Audit log</b>Every operator action, newest first, with who did it, to what, and why. It can be filtered and exported. Operator emails are hidden in this screenshot.</figcaption>
+    </figure>
     <h3>What is in it</h3>
     <div class="cards">
       <div class="card"><h4>Tenants</h4><p>Contractors, users, billing queues, card payments and Stripe Connect accounts, license checks, profile-photo approval and reported messages.</p></div>
