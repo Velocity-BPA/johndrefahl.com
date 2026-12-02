@@ -57,3 +57,14 @@ Screenshot rules:
 - Dark/light mode toggle persists via localStorage
 - No frameworks, no build step. Edit HTML directly.
 - Infrastructure: S3 static hosting + CloudFront CDN + Route 53 DNS + ACM TLS certificate
+
+## Adding a case study
+
+Every case study is wired into the site the same way, so do all four when adding one:
+
+1. The page itself at `projects/<name>.html`, copied from `projects/bidline.html`, with its images in `projects/<name>/img/<section>/`. Its back link at the top points to `/case-studies.html`.
+2. A section on `case-studies.html` with the title, one paragraph, one screenshot and a link.
+3. On `index.html`, the project card gets the blue `case-cta` button under its lede and a "Read the full case study" link in `project-links`.
+4. The "case studies" item in the home-page nav points to `/case-studies.html` and does not change.
+
+Screenshots should be captured at double resolution and saved at 1800 pixels wide or more, so node names and small text are readable when enlarged.

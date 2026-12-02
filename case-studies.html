@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Studies | John Drefahl</title>
+<meta name="description" content="Project case studies by John Drefahl: what each product is, how it was built and what it took, with screens of every part.">
+<meta name="author" content="John Drefahl">
+<link rel="canonical" href="https://johndrefahl.com/case-studies.html" />
+<meta property="og:title" content="Case Studies | John Drefahl" />
+<meta property="og:description" content="Project case studies with screens: BIDLINE, a two-sided marketplace, and the Node Development Pipeline, an AI workflow that builds and repairs integrations." />
+<meta property="og:url" content="https://johndrefahl.com/case-studies.html" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://johndrefahl.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/project.css">
+</head>
+<body>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-name" href="/">jd <span>/ case studies</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-link"><a href="#bidline">BIDLINE</a></li>
+      <li class="nav-link"><a href="#node-pipeline">Node pipeline</a></li>
+      <li class="nav-link"><a href="/#projects">All projects</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
+      <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="p-back" href="/">&larr; home</a>
+    <div><span class="p-badge">Case studies</span></div>
+    <h1 class="p-title">Case studies</h1>
+    <p class="p-lede">The home page lists what I have built. These pages show it: each one walks through a project screen by screen, explains how it works in plain language, and says what it took to build.</p>
+    <div class="toc"><span>On this page:</span><a href="#bidline">BIDLINE</a><a href="#node-pipeline">Node Development Pipeline</a></div>
+  </div>
+</header>
+
+<main>
+
+<section id="bidline">
+  <div class="container">
+    <div class="section-label">Case study 1</div>
+    <h2><a href="/projects/bidline.html">BIDLINE: a two-sided marketplace for home services</a></h2>
+    <p class="surface-kicker">Founder and sole engineer &nbsp;|&nbsp; 2026 to present &nbsp;|&nbsp; Live on the App Store, Google Play and the web</p>
+    <p>Homeowners post a job and collect sealed bids. Contractors run their whole business and bid by voice. Two mobile apps, two web apps, a platform console and a private operations app on one AWS backend, with an AI pipeline that turns a spoken description into a priced bid.</p>
+    <div class="p-links"><a class="chip" href="/projects/bidline.html">Read the BIDLINE case study &rarr;</a></div>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>app.bidlineapp.com</span></div>
+        <a href="/projects/bidline.html"><img loading="lazy" src="/projects/bidline/img/pro-web/home.jpg" width="1175" height="1146" alt="The Bidline Pro web app home screen for a demo plumbing business, with quick actions, today's schedule, active jobs, open invoices and follow-ups."></a>
+      </div>
+      <figcaption><b>Bidline Pro on the web</b>One of six surfaces covered in the case study, shown with seeded demo data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="node-pipeline">
+  <div class="container">
+    <div class="section-label">Case study 2</div>
+    <h2><a href="/projects/node-pipeline.html">Node Development Pipeline: integrations that build, test and repair themselves</a></h2>
+    <p class="surface-kicker">Designer and sole engineer &nbsp;|&nbsp; 2024 to present &nbsp;|&nbsp; 162 packages on npm</p>
+    <p>A 95-step workflow that takes the name of a service and produces a tested n8n integration. It recalls similar past builds from a vector database before it starts, repairs its own failed builds, and stores what it learned. The page includes the audit that found half the original catalog could not load, and what I changed.</p>
+    <div class="p-links"><a class="chip" href="/projects/node-pipeline.html">Read the Node Development Pipeline case study &rarr;</a></div>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <a href="/projects/node-pipeline.html"><img loading="lazy" src="/projects/node-pipeline/img/repair/repair-loop.jpg" width="2800" height="627" alt="The repair loop on the n8n canvas: steps that wait for the automated checks, read the result, and either finish or fetch the error log, ask for a patch, apply it and try again."></a>
+      </div>
+      <figcaption><b>The repair loop</b>The part of the workflow that reads a failed build, patches it and tries again.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="p-next"><a href="/">&larr; Home</a><a href="/#projects">All projects &rarr;</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-links"><a href="mailto:john@velobpa.com">john@velobpa.com</a><a href="https://linkedin.com/in/johndrefahl">LinkedIn</a><a href="https://github.com/Velocity-BPA">GitHub</a></div>
+      <div class="footer-copy">&copy; 2026 John Drefahl</div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/project.js"></script>
+</body>
+</html>
