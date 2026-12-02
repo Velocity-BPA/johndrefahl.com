@@ -281,15 +281,15 @@ p:last-child{margin-bottom:0;}
     <div class="project">
       <h3>Node Development Pipeline</h3>
       <span class="project-date">February 2024 - Present &nbsp;|&nbsp; Velocity BPA</span>
-      <p class="project-lede">n8n is a popular workflow-automation platform, and a "node" is an integration that connects it to another service. Writing one by hand takes days. This pipeline writes, tests and publishes one in 4 to 11 minutes from nothing but the service's name.</p>
+      <p class="project-lede">n8n is a popular workflow-automation platform, and a "node" is an integration that connects it to another service. Writing one by hand takes days. This pipeline takes the name of a service and produces a tested integration in about ten minutes, fixing its own failed builds along the way.</p>
       <ul>
-        <li>A 45-step n8n workflow drives the whole job: Claude writes the code (many parts in parallel), a GitHub repository is created, automated tests run, and the finished package is published to npm under @velocity-bpa</li>
-        <li>It has shipped 162 production integrations: blockchain and DeFi (Uniswap, Aave, XRPL, Solana, Kraken and 80-plus more), enterprise software (Auth0, Braze, Amplitude, Segment, Bitwarden), fintech (Dwolla, Square, Klarna, Adyen) and healthcare (Epic FHIR, Change Healthcare, Availity)</li>
-        <li>Two Claude models share the work: one for architecture decisions, one for code. Prompt caching keeps the cost per build low</li>
-        <li>The pipeline learns from itself. Before each build it looks up the five most similar past builds in a vector database (Qdrant) and feeds their lessons, authentication patterns and gotchas into the prompts. After each build it stores what it learned, so every run improves the next</li>
+        <li>A 95-step n8n workflow drives the whole job: Claude researches the service and writes the code (many parts in parallel), the result is pushed to a GitHub repository, automated checks build and test it, and an approved release is published to npm under @velocity-bpa</li>
+        <li>It has published 162 packages: blockchain and DeFi (Uniswap, Aave, XRPL, Solana, Kraken and more), enterprise software (Auth0, Braze, Amplitude), fintech (Dwolla, Square, Klarna, Adyen) and healthcare (Epic FHIR, Change Healthcare, Availity). A rebuild is under way after my own audit found half could not load</li>
+        <li>It repairs itself. When the checks fail, the pipeline reads the error log, writes a small patch and tries again. The pilot rebuild went from two failures to 166 passing tests with nobody watching</li>
+        <li>It learns from itself. Before each build it looks up the five most similar past builds in a vector database (Qdrant) and feeds their lessons into the prompts. After each build it stores what it learned, including what had to be repaired</li>
       </ul>
-      <div class="project-stack">Stack: n8n, Claude AI API (Sonnet, Opus), TypeScript, Node.js, Qdrant, Voyage AI, GitHub Actions, npm (@velocity-bpa), pnpm, Jest</div>
-      <div class="project-links"><a href="https://velobpa.com" target="_blank" rel="noopener">velobpa.com</a></div>
+      <div class="project-stack">Stack: n8n, Claude AI API (Opus, Sonnet), TypeScript, Node.js, Qdrant, Voyage AI, GitHub Actions, npm (@velocity-bpa), Jest, Airtable</div>
+      <div class="project-links"><a href="/projects/node-pipeline.html">Read the full case study, with screens &rarr;</a><a href="https://velobpa.com" target="_blank" rel="noopener">velobpa.com</a></div>
     </div>
     <div class="project">
       <h3>Claude Conductor: Open Source Desktop App</h3>
