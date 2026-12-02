@@ -73,7 +73,7 @@
     <div class="section-label">Overview</div>
     <h2>Six things a user can open, one platform underneath</h2>
     <p>Most of what makes a product like this work is invisible from the App Store listing. A marketplace needs two customer-facing apps, but it also needs a way to support those customers, check contractor licenses, handle billing problems, meet privacy law, and know within minutes when something breaks. This page walks through every surface, in the order a hiring manager would likely ask about them, and then through the systems behind them.</p>
-    <p>Every screenshot here was taken on the staging environment with a seeded demo business, Lakeshore Plumbing &amp; Heating. No real customer data appears anywhere on this page.</p>
+    <p>The app screenshots here were taken on the staging environment with a seeded demo business, Lakeshore Plumbing &amp; Heating. The mobile console screens show the live platform's service status and its test account. No real customer data appears anywhere on this page.</p>
     <div class="metrics-grid" style="margin-top:28px">
       <div class="metric"><div class="metric-value">6</div><div class="metric-label">surfaces: 2 mobile apps, 2 web apps, 2 operator consoles</div></div>
       <div class="metric"><div class="metric-value">50</div><div class="metric-label">states live, with per-state contract rules</div></div>
@@ -280,13 +280,23 @@
     <p>Because it reaches production, it was built conservatively. It talks only to the existing admin API and holds no cloud credentials of its own. It locks behind the phone's biometrics and asks for the password again after twelve hours. Every write still demands a reason. A home-screen widget shows platform health without opening the app, and by design it carries service status only, never customer data.</p>
   </div>
   <div class="container-wide">
-    <!-- PENDING CAPTURE: console/{health,alarms,stats,queues,contractor-360,widget}.png from the staging build -->
     <div class="shots-phone" aria-label="Bidline Console screenshots">
-      <figure><div class="phone"><div class="shot-pending">Screenshot pending: Health overview</div></div><figcaption><b>Health</b>One status line, then services, database, workflows and alarms.</figcaption></figure>
-      <figure><div class="phone"><div class="shot-pending">Screenshot pending: Alarms</div></div><figcaption><b>Alarms</b>What is firing, since when, and the detail behind it. Push notifications open straight to the alarm.</figcaption></figure>
-      <figure><div class="phone"><div class="shot-pending">Screenshot pending: Stats</div></div><figcaption><b>Stats</b>Usage, AI cost, referrals and service fees over a chosen range.</figcaption></figure>
-      <figure><div class="phone"><div class="shot-pending">Screenshot pending: Queues</div></div><figcaption><b>Queues</b>License checks, photo approvals, reports, erasure requests and leads, each decided with a reason.</figcaption></figure>
-      <figure><div class="phone"><div class="shot-pending">Screenshot pending: Contractor 360</div></div><figcaption><b>Directory</b>Look up any business or user while on a support call.</figcaption></figure>
+      <figure>
+        <div class="phone phone-android"><img data-zoom loading="lazy" src="/projects/bidline/img/console/health.jpg" width="780" height="1596" alt="Console health screen reading All healthy, with a status tile for each of eight services and a request chart"></div>
+        <figcaption><b>Health</b>One line first: all healthy, or what is not. Then a tile per service, from the API and database to email and payments, and the traffic behind them.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone phone-android"><img data-zoom loading="lazy" src="/projects/bidline/img/console/alarms.jpg" width="780" height="1596" alt="Alarms screen listing 95 CloudWatch alarms, none in alarm, with filters by state"></div>
+        <figcaption><b>Alarms</b>Every alarm on the platform with its current state, filterable to what is firing. A push notification opens straight to the alarm concerned.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone phone-android"><img data-zoom loading="lazy" src="/projects/bidline/img/console/queues.jpg" width="780" height="1596" alt="Queues screen listing billing, license checks, profile photos, reports, erasures, leads and more with counts"></div>
+        <figcaption><b>Queues</b>The decisions waiting for an operator, with counts: license checks, photo approvals, reports, erasure requests and leads. Each one is decided with a written reason.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone phone-android"><img data-zoom loading="lazy" src="/projects/bidline/img/console/contractor-360.jpg" width="780" height="1596" alt="Console page for the demo business showing owner, trade, onboarding progress, plan, usage and members"></div>
+        <figcaption><b>Contractor 360</b>Any business looked up in a few taps during a support call: who owns it, how far through onboarding it is, its plan and usage, and the actions an operator may take. This is the test account used for app store review.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
