@@ -89,6 +89,8 @@ p:last-child{margin-bottom:0;}
 .surface h4 span{font-weight:400;font-size:11.5px;color:var(--text-muted);}
 .surface ul{margin-top:2px;}
 .surface li{font-size:14.5px;}
+.case-cta{display:inline-flex;align-items:center;gap:8px;margin:4px 0 20px;font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--bg-primary);background:var(--accent);padding:11px 18px;border-radius:8px;text-decoration:none;transition:background var(--transition-speed),transform 0.15s;}
+.case-cta:hover,.case-cta:focus{background:var(--accent-hover);color:var(--bg-primary);transform:translateY(-1px);}
 .project-links{margin-top:14px;font-family:var(--font-mono);font-size:12.5px;display:flex;flex-wrap:wrap;gap:18px;}
 .project-stack{margin-top:16px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted);line-height:1.8;}
 .timeline{position:relative;padding-left:0;}
@@ -117,7 +119,7 @@ p:last-child{margin-bottom:0;}
 .cert-org{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);white-space:nowrap;}
 .footer{padding:48px 0;border-top:1px solid var(--border);}
 .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
-.footer-links{display:flex;gap:20px;font-family:var(--font-mono);font-size:13px;}
+.footer-links{display:flex;gap:20px;font-family:var(--font-mono);font-size:13px;flex-wrap:wrap;}
 .footer-links a{color:var(--text-secondary);transition:color var(--transition-speed);}
 .footer-links a:hover{color:var(--accent);}
 .footer-copy{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);}
@@ -187,6 +189,7 @@ p:last-child{margin-bottom:0;}
       <h3>BIDLINE: A Two-Sided Marketplace for Home Services</h3>
       <span class="project-date">2026 - Present &nbsp;|&nbsp; Founder and Sole Engineer &nbsp;|&nbsp; bidlineapp.com</span>
       <p class="project-lede">Homeowners struggle to get a straight price, and contractors lose jobs because quoting happens at night, after the work. BIDLINE fixes both sides with two apps on one platform. <strong>Bidline</strong> lets a homeowner post a job and collect sealed bids from local pros. <strong>Bidline Pro</strong> lets a contractor run the whole business and bid on those jobs, with a voice-to-bid engine that turns a spoken job description into a priced quote the customer can sign the same day. One person designed and built all of it: four product surfaces and a platform console on one API, with the infrastructure, AI pipeline and operations behind them. Live nationwide.</p>
+      <a class="case-cta" href="/projects/bidline.html">See the full case study, with screens of every app &rarr;</a>
       <div class="surface-grid">
         <div class="surface">
           <h4>Bidline: Customer App <span>iOS, Android and web &nbsp;|&nbsp; React Native, Expo</span></h4>
