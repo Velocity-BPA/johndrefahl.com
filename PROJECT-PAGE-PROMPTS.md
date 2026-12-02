@@ -4,7 +4,7 @@ Suggested order: Node Development Pipeline, MCP Servers, Sales Pipeline, CEO Age
 
 ## Octane: Fuel Retail Integration Platform
 
-Decided 2026-12-01: no case-study page. This was employer work and cannot be shown. The home page card links to the company site, https://getoctane.ai/, instead.
+Decided 2026-12-01: no case-study page, no screenshots and no documentation of any kind. Octane is a startup in stealth mode. The home page card links to the company site, https://getoctane.ai/, and that is all. Do not add detail about Octane anywhere on the site.
 
 ## Automated Sales and Client Delivery Pipeline
 
