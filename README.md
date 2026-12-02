@@ -5,7 +5,10 @@ Personal resume/promotional website. Static HTML/CSS/JS hosted on AWS (S3 + Clou
 ## Files
 
 ```
-index.html                     - Main site (single page, everything inline)
+index.html                     - Home page (everything inline)
+projects/<name>.html           - One case-study page per project (bidline.html is the reference)
+projects/<name>/img/           - That project's screenshots
+assets/project.css, project.js - Shared styles and behaviour for every project page
 error.html                     - 404 error page
 John_Drefahl_Resume_2026.docx  - Resume served by the Resume button
 og-image.jpg                   - Social share image (og:image, twitter:image)
@@ -28,6 +31,25 @@ This syncs files to S3 and invalidates the CloudFront cache. Changes show up wit
 The Resume button downloads `John_Drefahl_Resume_2026.docx`. Replace that file here and run `./deploy.sh sync`. If the file name changes, update the `resume-fab` link in `index.html` too.
 
 `deploy.sh sync` never deletes from the bucket, so older resume URLs keep working. `John_Drefahl_Automation_Engineer_Resume.docx` in the bucket is an alias for links already sent out and is not in this repo.
+
+## Project pages
+
+Each project on the home page links to `/projects/<name>.html`. Link with the full
+`.html` file name: the CloudFront origin does not resolve directory index files.
+
+To add one, copy `projects/bidline.html` and keep its structure: hero with facts,
+overview with metrics, one section per surface (phone screenshots in `.shots-phone`,
+web screenshots in `.browser` frames), how it works, operations, what I did. Colors
+and type come from `assets/project.css`, which mirrors the tokens inlined in
+`index.html`; change a token in both.
+
+Screenshot rules:
+- Demo or staging data only. Never a production tenant.
+- Check every image for real emails, account ids, cloud identifiers and customer
+  names before it goes in the repo.
+- Phone shots: 780px wide JPEG. Web shots: 1440px wide, PNG or JPEG.
+- A `.shot-pending` box marks a screenshot not captured yet. Do not deploy a page
+  that still has one: `grep -c shot-pending projects/*.html` should print 0 for each.
 
 ## Notes
 

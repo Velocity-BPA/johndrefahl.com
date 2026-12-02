@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIDLINE: Project Case Study | John Drefahl</title>
+<meta name="description" content="How one engineer designed and built BIDLINE: two mobile apps, two web apps, a Super Admin console and a private operations app, on one AWS backend with an AI voice-to-bid pipeline. Screens and explanations for each part.">
+<meta name="author" content="John Drefahl">
+<link rel="canonical" href="https://johndrefahl.com/projects/bidline.html" />
+<meta property="og:title" content="BIDLINE: Project Case Study | John Drefahl" />
+<meta property="og:description" content="Two mobile apps, two web apps, a platform console and the AWS and AI systems behind them, built end to end by one engineer." />
+<meta property="og:url" content="https://johndrefahl.com/projects/bidline.html" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://johndrefahl.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/project.css">
+</head>
+<body>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-name" href="/">jd <span>/ projects / bidline</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-link"><a href="#pro">bidline pro</a></li>
+      <li class="nav-link"><a href="#bidline">bidline</a></li>
+      <li class="nav-link"><a href="#admin">super admin</a></li>
+      <li class="nav-link"><a href="#console">console</a></li>
+      <li class="nav-link"><a href="#engine">how it works</a></li>
+      <li class="nav-link"><a href="#ops">operations</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
+      <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="p-back" href="/#projects">&larr; all projects</a>
+    <div><span class="p-badge">Case study</span></div>
+    <h1 class="p-title">BIDLINE: a two-sided marketplace for home services</h1>
+    <p class="p-lede">Homeowners struggle to get a straight price, and contractors lose work because quoting happens at night, after the job. BIDLINE addresses both with two apps on one platform: <strong>Bidline Pro</strong>, where a contractor runs the business and bids by voice, and <strong>Bidline</strong>, where a homeowner posts a job and collects sealed bids. I designed and built all of it, including the parts customers never see.</p>
+    <dl class="p-facts">
+      <div class="p-fact"><dt>Role</dt><dd>Founder and sole engineer</dd></div>
+      <div class="p-fact"><dt>Period</dt><dd>2026 to present</dd></div>
+      <div class="p-fact"><dt>Status</dt><dd>Live on the App Store, Google Play and the web</dd></div>
+      <div class="p-fact"><dt>Scope</dt><dd>Product, design, apps, backend, AI, operations</dd></div>
+    </dl>
+    <div class="p-links">
+      <a class="chip" href="https://www.bidlineapp.com" target="_blank" rel="noopener">bidlineapp.com</a>
+      <a class="chip" href="https://www.linkedin.com/company/bidline-apps/" target="_blank" rel="noopener">BIDLINE on LinkedIn</a>
+      <a class="chip" href="/John_Drefahl_Resume_2026.docx" download>Resume</a>
+    </div>
+    <div class="toc">
+      <span>On this page:</span>
+      <a href="#overview">Overview</a>
+      <a href="#pro">Bidline Pro</a>
+      <a href="#bidline">Bidline</a>
+      <a href="#admin">Super Admin</a>
+      <a href="#console">Mobile console</a>
+      <a href="#engine">How it works</a>
+      <a href="#ops">Operations</a>
+      <a href="#role">What I did</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <div class="container">
+    <div class="section-label">Overview</div>
+    <h2>Six things a user can open, one platform underneath</h2>
+    <p>Most of what makes a product like this work is invisible from the App Store listing. A marketplace needs two customer-facing apps, but it also needs a way to support those customers, check contractor licenses, handle billing problems, meet privacy law, and know within minutes when something breaks. This page walks through every surface, in the order a hiring manager would likely ask about them, and then through the systems behind them.</p>
+    <p>Every screenshot here was taken on the staging environment with a seeded demo business, Lakeshore Plumbing &amp; Heating. No real customer data appears anywhere on this page.</p>
+    <div class="metrics-grid" style="margin-top:28px">
+      <div class="metric"><div class="metric-value">6</div><div class="metric-label">surfaces: 2 mobile apps, 2 web apps, 2 operator consoles</div></div>
+      <div class="metric"><div class="metric-value">50</div><div class="metric-label">states live, with per-state contract rules</div></div>
+      <div class="metric"><div class="metric-value">2&cent;</div><div class="metric-label">measured AI cost per bid</div></div>
+      <div class="metric"><div class="metric-value">2,500+</div><div class="metric-label">automated tests</div></div>
+      <div class="metric"><div class="metric-value">~1,200</div><div class="metric-label">merged pull requests</div></div>
+      <div class="metric"><div class="metric-value">1</div><div class="metric-label">engineer</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pro">
+  <div class="container">
+    <div class="section-label">Surface 1 and 2</div>
+    <h2>Bidline Pro: the contractor's app</h2>
+    <p class="surface-kicker">iOS and Android (React Native, Expo) &nbsp;|&nbsp; Web (React, Vite)</p>
+    <p>Bidline Pro is the product the business is built on. A plumber, electrician or HVAC tech runs the whole operation from it: bids, jobs, the calendar, customers, invoices, follow-ups, crew and a price book. It supports eleven trades and is fully bilingual in English and Spanish.</p>
+    <p>The design problem was the truck. A contractor's hands are busy and the phone is on the dash, so the main action had to be one large button. The center of the tab bar is a microphone: describe the job out loud and a priced bid comes back.</p>
+  </div>
+  <div class="container-wide">
+    <div class="shots-phone" aria-label="Bidline Pro mobile screenshots">
+      <figure>
+        <div class="phone"><img data-zoom loading="lazy" src="/projects/bidline/img/pro-mobile/home.jpg" width="780" height="1691" alt="Bidline Pro home screen with today's schedule, follow-ups due and active jobs"></div>
+        <figcaption><b>Home</b>The day at a glance: today's appointments, follow-ups that are due and every active job with its status. The voice button sits in the middle of the tab bar on every screen.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img data-zoom loading="lazy" src="/projects/bidline/img/pro-mobile/voice.jpg" width="780" height="1691" alt="Voice Bid recording screen with a timer and a large Stop button"></div>
+        <figcaption><b>Voice bid</b>Pick the customer, press record and describe the work. The screen does one thing on purpose, so it can be used with one thumb.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img data-zoom loading="lazy" src="/projects/bidline/img/pro-mobile/bid.jpg" width="780" height="1691" alt="Generated bid with line items priced from the price book and one line flagged as needing review"></div>
+        <figcaption><b>The generated bid</b>Each line shows where its price came from. When nothing in the price book matches, the line is left unpriced and flagged, because the AI is never allowed to guess a number.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img data-zoom loading="lazy" src="/projects/bidline/img/pro-mobile/prices.jpg" width="780" height="1691" alt="Price book list showing parts with SKU, cost, stock on hand and sell price"></div>
+        <figcaption><b>Price book</b>The contractor's own parts, tasks and labor rates, with cost and stock on hand. This is the only source of prices for a bid. Items can be imported or scanned from a supplier invoice.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img data-zoom loading="lazy" src="/projects/bidline/img/pro-mobile/jobs.jpg" width="780" height="1691" alt="Jobs list filtered by status, showing customer, address, time window and assigned worker"></div>
+        <figcaption><b>Jobs</b>Every job from bidding to completed, with the address, the time window and who is assigned.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img data-zoom loading="lazy" src="/projects/bidline/img/pro-mobile/cal.jpg" width="780" height="1691" alt="Calendar agenda listing scheduled jobs by day with assigned crew member"></div>
+        <figcaption><b>Calendar</b>An agenda across the crew. Jobs are scheduled from here and each one shows the worker responsible.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img data-zoom loading="lazy" src="/projects/bidline/img/pro-mobile/inv.jpg" width="780" height="1691" alt="Invoices list with draft, sent, paid and overdue statuses"></div>
+        <figcaption><b>Invoices</b>Draft, sent, partly paid, paid and overdue. Customers pay online through Stripe from a hosted invoice page.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><img data-zoom loading="lazy" src="/projects/bidline/img/pro-mobile/follow.jpg" width="780" height="1691" alt="Follow-ups queue showing bids sent with no response and options to write, dismiss or snooze"></div>
+        <figcaption><b>Follow-ups</b>Bids that went quiet come back as a queue. The contractor can write a nudge, snooze it or dismiss it, so won work is not lost to forgetting.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="container">
+    <h3>The web app</h3>
+    <p>The same business, on a bigger screen, for the work that suits a desk: building a bid line by line, managing the price book and markup rules, reconciling supplier invoices, running seasonal campaigns, and reading the analytics. Access follows the person's role in the workspace, so an owner, an admin and a manager each see what they are allowed to act on.</p>
+    <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>app.bidlineapp.com</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/pro-web/home.jpg" width="1175" height="1146" alt="Bidline Pro web home with quick actions, active jobs, open invoices and follow-ups"></div>
+        <figcaption><b>Home</b>Quick actions, then the state of the business: active jobs, open and overdue invoices, supplier invoices waiting for review and follow-ups due.</figcaption>
+      </figure>
+    <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>app.bidlineapp.com</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/pro-web/bid-detail.jpg" width="1175" height="1195" alt="Bid detail with summary, customer and five line items, four priced from the price book and one marked needs review"></div>
+        <figcaption><b>A bid, line by line</b>The same bid shown in the mobile screens above. Every line names its source. The fifth had no match in the price book, so it is flagged and the bid warns before it can be sent.</figcaption>
+      </figure>
+    <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>app.bidlineapp.com</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/pro-web/analytics-cash.jpg" width="1175" height="1195" alt="Cash and receivables analytics with billed, collected, outstanding and overdue totals, a billed versus collected chart and receivables aging"></div>
+        <figcaption><b>Analytics: cash and receivables</b>One of six reports. Each explains itself in plain words, because a contractor is not an accountant: what was billed, what arrived and who owes what.</figcaption>
+      </figure>
+    <div class="shots-web-2">
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>app.bidlineapp.com</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/pro-web/jobs-map.jpg" width="1175" height="690" alt="Job map showing four active jobs across Lake County, Illinois, colored by status"></div>
+        <figcaption><b>Job map</b>Active jobs on Google Maps, colored by status, so the day can be planned by geography.</figcaption>
+      </figure>
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>app.bidlineapp.com</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/pro-web/price-book.jpg" width="1175" height="737" alt="Price book list with SKU, kind, department, stock on hand and retail price"></div>
+        <figcaption><b>Price book</b>Parts, tasks and labor with stock on hand, plus departments, distributors, markup rules and import.</figcaption>
+      </figure>
+    </div>
+    <h3>What it took to build</h3>
+    <ul class="dots">
+      <li><strong>Workspaces and roles.</strong> One login can own a business and also work on someone else's crew. Owner, Admin, Manager and Worker roles decide what each person sees, and the server checks every request against the database, never against what the app claims.</li>
+      <li><strong>Supplier invoices into inventory.</strong> A photo of a supplier invoice is read by AI, matched line by line to the price book, and committed to stock and a cost ledger after the contractor confirms it.</li>
+      <li><strong>Billing that is simple to explain.</strong> Plans are metered on jobs created per month. Every feature is on every plan and seats are unlimited, so there is one number to understand.</li>
+      <li><strong>Payments.</strong> Stripe Billing for subscriptions and Stripe Connect so contractors are paid directly, with Apple Pay and Google Pay.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="bidline">
+  <div class="container">
+    <div class="section-label">Surface 3 and 4</div>
+    <h2>Bidline: the homeowner's app</h2>
+    <p class="surface-kicker">iOS, Android and web from one codebase (React Native, Expo)</p>
+    <p>Bidline is the other side of the marketplace. A homeowner posts a job with photos, local contractors on Bidline Pro send sealed bids, and the homeowner compares them, awards one with a signature and follows the job to sign-off and payment.</p>
+    <p>The rules that make a marketplace trustworthy are enforced by the platform, not left to the screens: contractors never see each other's bids, the street address reaches only the contractor who wins and only after the homeowner signs, and no work can be scheduled until the deposit is paid.</p>
+  </div>
+  <div class="container-wide">
+    <!-- PENDING CAPTURE: bidline-mobile/{post-job,fair-price,compare-bids,my-jobs,timeline,profile}.jpg -->
+    <div class="shots-phone" aria-label="Bidline mobile screenshots">
+      <figure><div class="phone"><div class="shot-pending">Screenshot pending: post a job</div></div><figcaption><b>Post a job</b>Guided prompts and photos turn "my water heater is leaking" into a description a contractor can price.</figcaption></figure>
+      <figure><div class="phone"><div class="shot-pending">Screenshot pending: Fair Price Range</div></div><figcaption><b>Fair Price Range</b>A range computed from comparable awarded jobs. It is plain statistics, not an AI estimate, so it can be explained and defended.</figcaption></figure>
+      <figure><div class="phone"><div class="shot-pending">Screenshot pending: compare bids</div></div><figcaption><b>Compare bids</b>Sealed bids side by side, with ratings and a badge for licensed contractors. The homeowner decides.</figcaption></figure>
+      <figure><div class="phone"><div class="shot-pending">Screenshot pending: my jobs</div></div><figcaption><b>My jobs</b>Everything the household has posted, and where each job stands.</figcaption></figure>
+      <figure><div class="phone"><div class="shot-pending">Screenshot pending: job timeline</div></div><figcaption><b>Job timeline</b>From booked, through the site visit and the work, to sign-off and the final payment.</figcaption></figure>
+      <figure><div class="phone"><div class="shot-pending">Screenshot pending: contractor profile</div></div><figcaption><b>Contractor profile</b>Reviews, verified licenses and photos of past work. Photos are approved by a platform operator before they appear.</figcaption></figure>
+    </div>
+  </div>
+  <div class="container">
+    <h3>The web app</h3>
+    <p>The same app, compiled for the browser, so a homeowner who gets a link on a laptop is not sent to an app store first. These three screens are the web version.</p>
+    <div class="shots-web-3">
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>customer.bidlineapp.com</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/bidline-web/my-jobs.jpg" width="780" height="758" alt="Bidline web My jobs list with draft, expired and awarded jobs and bid counts"></div>
+        <figcaption><b>My jobs</b>Every job the household has posted, with its bid count and status.</figcaption>
+      </figure>
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>customer.bidlineapp.com</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/bidline-web/timeline.jpg" width="780" height="758" alt="Job timeline from posted through awarded and scheduled to on the way, with later steps still to come"></div>
+        <figcaption><b>Job timeline</b>One job from posted to reviewed. The homeowner always knows what happens next.</figcaption>
+      </figure>
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>customer.bidlineapp.com</span></div><img data-zoom loading="lazy" src="/projects/bidline/img/bidline-web/fair-price.jpg" width="780" height="758" alt="Fair Price Range card explaining the range, confidence and how it was calculated, followed by what to expect"></div>
+        <figcaption><b>Fair Price Range</b>The range, how confident it is, and exactly how it was worked out, followed by what to expect from the visit.</figcaption>
+      </figure>
+    </div>
+    <h3>A marketplace an AI assistant can use</h3>
+    <p>Bidline also ships an MCP server, the open standard that lets an AI assistant use real software. A homeowner can ask an assistant to draft a job, post it, check on bids and shortlist them. The assistant works through the same public API as the app, with the same limits: it can prepare and chase, but only the homeowner can award a job, with a signature.</p>
+  </div>
+</section>
+
+<section id="admin">
+  <div class="container">
+    <div class="section-label">Surface 5</div>
+    <h2>Super Admin: the console that runs the platform</h2>
+    <p class="surface-kicker">Web (React, Vite) &nbsp;|&nbsp; Role-gated, operators only</p>
+    <p>This is the part of a product nobody sees in a demo, and the part that decides whether one person can actually run it. Super Admin is where I support customers, check licenses, resolve billing problems, moderate content, answer privacy requests and watch the health of every service.</p>
+    <p>Two rules shaped it. Every change an operator makes requires a written reason and is recorded in an audit log that can only be added to. And anything that can be changed safely at runtime, such as a feature flag or the wording of an AI prompt, can be changed here without shipping new code.</p>
+    <!-- PENDING CAPTURE: admin/dashboard.png, admin/contractor-360.png, admin/diagnostics.png, admin/prompt-editor.png, admin/audit-log.png, admin/licenses.png -->
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><div class="shot-pending">Screenshot pending: platform dashboard</div></div>
+      <figcaption><b>Platform dashboard</b>Tenants, activity and the queues that need a decision.</figcaption>
+    </figure>
+    <div class="shots-web-2">
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><div class="shot-pending">Screenshot pending: Contractor 360</div></div>
+        <figcaption><b>Contractor 360</b>One page per business: bids, jobs, users, invitations, billing and notes, with a read-only "view as" mode so I can see exactly what a customer sees while helping them.</figcaption>
+      </figure>
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><div class="shot-pending">Screenshot pending: Diagnostics</div></div>
+        <figcaption><b>Diagnostics</b>Services, database, workflows, alarms, usage and cost in one place, including what each AI-generated bid costs.</figcaption>
+      </figure>
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><div class="shot-pending">Screenshot pending: AI prompt editor</div></div>
+        <figcaption><b>AI prompt editor</b>The instructions given to the AI are versioned, compared side by side and activated deliberately, the way code is.</figcaption>
+      </figure>
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Super Admin</span></div><div class="shot-pending">Screenshot pending: audit log</div></div>
+        <figcaption><b>Audit log</b>Who did what, to which account, why, and what changed.</figcaption>
+      </figure>
+    </div>
+    <h3>What is in it</h3>
+    <div class="cards">
+      <div class="card"><h4>Tenants</h4><p>Contractors, users, billing queues, card payments and Stripe Connect accounts, license checks, profile-photo approval and reported messages.</p></div>
+      <div class="card"><h4>Compliance</h4><p>The audit log, a consent log with export, an account-erasure queue, and state-by-state rules for deposits, cancellation windows and contract terms.</p></div>
+      <div class="card"><h4>Platform</h4><p>AI prompts, feature flags, platform settings, and operator accounts that can be added, renamed and deactivated.</p></div>
+      <div class="card"><h4>Growth</h4><p>Inbound leads from the marketing site, the referral program and marketplace service fees.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="console">
+  <div class="container">
+    <div class="section-label">Surface 6</div>
+    <h2>Bidline Console: the platform in my pocket</h2>
+    <p class="surface-kicker">Android (React Native, Expo) &nbsp;|&nbsp; Private, sideloaded, never in a store</p>
+    <p>A one-person company cannot be at a desk every time an alarm fires. Bidline Console is a private Android app that gives a signed-in operator the Super Admin console on a phone, with health and numbers first: is everything up, what is in alarm, what needs a decision.</p>
+    <p>Because it reaches production, it was built conservatively. It talks only to the existing admin API and holds no cloud credentials of its own. It locks behind the phone's biometrics and asks for the password again after twelve hours. Every write still demands a reason. A home-screen widget shows platform health without opening the app, and by design it carries service status only, never customer data.</p>
+  </div>
+  <div class="container-wide">
+    <!-- PENDING CAPTURE: console/{health,alarms,stats,queues,contractor-360,widget}.png from the staging build -->
+    <div class="shots-phone" aria-label="Bidline Console screenshots">
+      <figure><div class="phone"><div class="shot-pending">Screenshot pending: Health overview</div></div><figcaption><b>Health</b>One status line, then services, database, workflows and alarms.</figcaption></figure>
+      <figure><div class="phone"><div class="shot-pending">Screenshot pending: Alarms</div></div><figcaption><b>Alarms</b>What is firing, since when, and the detail behind it. Push notifications open straight to the alarm.</figcaption></figure>
+      <figure><div class="phone"><div class="shot-pending">Screenshot pending: Stats</div></div><figcaption><b>Stats</b>Usage, AI cost, referrals and service fees over a chosen range.</figcaption></figure>
+      <figure><div class="phone"><div class="shot-pending">Screenshot pending: Queues</div></div><figcaption><b>Queues</b>License checks, photo approvals, reports, erasure requests and leads, each decided with a reason.</figcaption></figure>
+      <figure><div class="phone"><div class="shot-pending">Screenshot pending: Contractor 360</div></div><figcaption><b>Directory</b>Look up any business or user while on a support call.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="engine">
+  <div class="container">
+    <div class="section-label">How it works</div>
+    <h2>Voice to bid, and why the AI never sets a price</h2>
+    <p>The headline feature is also the riskiest one. An AI that invents a price can cost a contractor real money, so the system is designed so that it cannot. The AI's job is to understand the work and find the right items. The prices come from the contractor's own price book, filled in by ordinary code.</p>
+    <ol class="flow">
+      <li><b>Record.</b> The contractor describes the job. The audio is uploaded and kept only briefly.</li>
+      <li><b>Transcribe.</b> AssemblyAI turns the recording into text.</li>
+      <li><b>Search.</b> The transcript is compared against the contractor's price book using a search layer (Voyage AI embeddings in a Qdrant vector database) to find the parts, tasks and labor that match.</li>
+      <li><b>Draft.</b> Claude writes the bid's structure and picks items from those search results by their catalogue id. It is never asked for a number.</li>
+      <li><b>Price.</b> The platform looks up each chosen item and fills in the real price. Anything without a match is left blank and flagged for the contractor.</li>
+      <li><b>Send.</b> A branded PDF is generated, and the customer gets a link to review and sign the same day.</li>
+    </ol>
+    <h3>The architecture</h3>
+    <div class="arch" role="img" aria-label="Architecture: client apps call one API, which uses data stores, workflows and AI services">
+      <div class="arch-tier"><span>What people use</span>
+        <div class="arch-row">
+          <div class="arch-box">Bidline Pro<small>iOS, Android, web</small></div>
+          <div class="arch-box">Bidline<small>iOS, Android, web</small></div>
+          <div class="arch-box">Super Admin<small>web</small></div>
+          <div class="arch-box">Console<small>Android</small></div>
+          <div class="arch-box">AI assistants<small>MCP server</small></div>
+        </div>
+      </div>
+      <div class="arch-link">&darr; one versioned API &darr;</div>
+      <div class="arch-tier"><span>Platform</span>
+        <div class="arch-row">
+          <div class="arch-box">API<small>TypeScript, Express on AWS ECS Fargate</small></div>
+          <div class="arch-box">Sign-in<small>Amazon Cognito, separate pools per app</small></div>
+          <div class="arch-box">Workflows<small>self-hosted n8n</small></div>
+          <div class="arch-box">Functions<small>AWS Lambda: PDFs, retention, alerts</small></div>
+        </div>
+      </div>
+      <div class="arch-link">&darr;</div>
+      <div class="arch-tier"><span>Data and services</span>
+        <div class="arch-row">
+          <div class="arch-box">Aurora PostgreSQL<small>system of record</small></div>
+          <div class="arch-box">DynamoDB, Valkey<small>events and cache</small></div>
+          <div class="arch-box">Qdrant<small>price-book search</small></div>
+          <div class="arch-box">S3, CloudFront<small>files and web hosting</small></div>
+          <div class="arch-box">Claude, AssemblyAI, Voyage AI<small>AI services</small></div>
+          <div class="arch-box">Stripe<small>billing and payouts</small></div>
+        </div>
+      </div>
+    </div>
+    <h3>Decisions worth explaining</h3>
+    <div class="cards">
+      <div class="card"><h4>One API for everything</h4><p>Both apps, both consoles and the AI connector use the same API. If the app can do something, an assistant can too, and a rule enforced once is enforced everywhere.</p></div>
+      <div class="card"><h4>The database decides access</h4><p>A person's business and role are looked up on every request. Nothing security-related is trusted from the login token, so revoking access takes effect immediately.</p></div>
+      <div class="card"><h4>Workflows for the slow parts</h4><p>Intake, voice-to-bid, PDF generation, sending, notifications and supplier-invoice reading run as n8n workflows. Every call between the API and a workflow is cryptographically signed.</p></div>
+      <div class="card"><h4>A human always decides</h4><p>AI drafts and suggests. Sending a bid, awarding a job and moving money each need a person, and awarding needs a captured signature.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ops">
+  <div class="container">
+    <div class="section-label">Operations</div>
+    <h2>Built to be run by one person</h2>
+    <p>Shipping is half of it. The other half is knowing the product still works on a Tuesday night without watching it. The operations side was designed with the same care as the apps.</p>
+    <ul class="dots">
+      <li><strong>Separate staging and production.</strong> Each has its own database, sign-in pools and network boundaries, so a staging mistake cannot reach real customers. Changes go to staging automatically and to production deliberately.</li>
+      <li><strong>Tests as the safety net.</strong> More than 2,500 automated tests run on every change, and the data contracts between the API and the workflows are verified on every build.</li>
+      <li><strong>A robot customer.</strong> A scheduled prober exercises every workflow end to end, so a silent failure is found by the system before a contractor finds it.</li>
+      <li><strong>Alarms with a first responder.</strong> Alarms cover the things that matter. When one fires, an automated responder investigates, attempts a safe fix where one exists, and reports to me on Telegram with what it found.</li>
+      <li><strong>Privacy and compliance built in.</strong> Consent is logged before any message is sent, erasure requests have their own queue, recordings and documents expire on a schedule, and contract rules follow the customer's state.</li>
+      <li><strong>Cost is measured.</strong> The platform records what each AI-generated bid costs, about two cents, and shows it beside usage in Diagnostics.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="role">
+  <div class="container">
+    <div class="section-label">What I did</div>
+    <h2>Everything, which is the point</h2>
+    <p>BIDLINE is the most complete example of how I work. I took it from an idea to two published apps and a running business system, alone, using AI coding tools the way a lead uses a team: writing the specification, reviewing the work, and holding the standard.</p>
+    <div class="cards">
+      <div class="card"><h4>Product and design</h4><p>Defined the product, designed both apps and both consoles, wrote the design system, and made the calls on pricing, trust rules and scope.</p></div>
+      <div class="card"><h4>Engineering</h4><p>Built the API, four client apps, two operator consoles, the workflow layer and the AI pipeline, in TypeScript throughout.</p></div>
+      <div class="card"><h4>Infrastructure</h4><p>Provisioned and secured AWS, set up continuous delivery, and built the monitoring, alarms and automated incident response.</p></div>
+      <div class="card"><h4>Release and compliance</h4><p>Took both apps through Apple and Google review, and wrote the terms, privacy policy and state-by-state contract rules into the product.</p></div>
+    </div>
+    <h3>Stack</h3>
+    <p class="p-stack">TypeScript, Node.js, Express, React, Vite, React Native, Expo, AWS (ECS Fargate, Aurora PostgreSQL Serverless v2, DynamoDB, Valkey, Cognito, Lambda, S3, CloudFront, SES, SNS), n8n (self-hosted), Claude, AssemblyAI, Voyage AI, Qdrant, Stripe Billing and Connect, Google Maps, Model Context Protocol, GitHub Actions</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="p-next">
+      <a href="/#projects">&larr; All projects</a>
+      <a href="https://www.bidlineapp.com" target="_blank" rel="noopener">Visit bidlineapp.com &rarr;</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="mailto:john@velobpa.com">john@velobpa.com</a>
+        <a href="https://linkedin.com/in/johndrefahl" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Velocity-BPA" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="footer-copy">&copy; 2026 John Drefahl</div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/project.js"></script>
+</body>
+</html>
