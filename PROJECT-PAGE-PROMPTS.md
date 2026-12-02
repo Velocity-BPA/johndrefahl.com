@@ -1,72 +1,10 @@
 # Build prompts for the remaining project pages
 One prompt per project on the home page, written to be pasted into a fresh session. Each is self-contained. The BIDLINE page (`projects/bidline.html`) is the reference they all point to.
-Suggested order: Node Development Pipeline, MCP Servers, Sales Pipeline, CEO Agent Suite, Claude Conductor, API Change Monitor, Arbitrage, Treasury, then Octane and Hello Crypto, which both need a decision from John before any work starts.
+Suggested order: Node Development Pipeline, MCP Servers, Sales Pipeline, CEO Agent Suite, Claude Conductor, API Change Monitor, Arbitrage, Treasury. Octane and Hello Crypto get no page (see their entries).
 
 ## Octane: Fuel Retail Integration Platform
 
-Page: `projects/octane.html`
-
-```
-You are adding one project case-study page to johndrefahl.com, John Drefahl's personal resume site.
-
-REPO
-- ~/Projects/johndrefahl.com (GitHub: Velocity-BPA/johndrefahl.com). Static HTML, no framework, no build step.
-- Deploy is `./deploy.sh sync` (S3 + CloudFront). John runs commits, pushes and deploys himself. Do not deploy.
-- Work on a branch named `page-octane` cut from `main`.
-
-WHAT ALREADY EXISTS (read these first)
-- `projects/bidline.html` is the reference page. Copy its structure and class names exactly.
-- `assets/project.css` and `assets/project.js` are shared by every project page. Reuse them. Add a class only if no existing one fits.
-- `README.md` has the "Project pages" section with the screenshot rules.
-- `index.html` is the home page. Its project card for this project is the approved summary; the new page expands it, never contradicts it.
-
-PAGE TO BUILD
-- File: `projects/octane.html`. Images: `projects/octane/img/<section>/`.
-- Link to it from this project's card on the home page with `<a href="/projects/octane.html">Read the full case study, with screens &rarr;</a>`. Use the full .html name: the CloudFront origin does not resolve directory indexes.
-- Sections, in this order: hero (badge, title, lede, facts, links, on-page contents), overview with metrics, one section per surface or component, how it works (numbered flow and an architecture diagram built from the `.arch` classes), operations or results, what I did, stack.
-- Phone screenshots go in `.shots-phone` with `.phone` frames (780px wide JPEG). Web screenshots go in `.browser` frames (about 1200 to 1440px wide JPEG). Every image gets `data-zoom`, `loading="lazy"`, width, height and real alt text.
-
-AUDIENCE AND VOICE
-- Hiring managers: technical background, not necessarily developers. Explain what each thing is and why it was built that way before naming the technology.
-- First person, plain sentences, no hype, no em dashes. Match the tone of bidline.html.
-- Every caption says what the screen shows and why it matters. Write captions after you have looked at the image.
-
-SCREENSHOT RULES (not negotiable)
-- Demo, test or staging data only. Never a real client, customer, tenant or employer record.
-- Before any image goes in the repo, check it for real names, emails, phone numbers, account ids, API keys, cloud identifiers, invoice amounts and client names. Mask in the page before capture where you can; otherwise crop or paint over and say "hidden".
-- Crop phone status bars that show personal notifications.
-- If a screen cannot be shown safely, describe it or draw a diagram instead. Do not fake a screenshot.
-- Drive the browser yourself for captures. Hand back to John only for sign-ins.
-
-ACCURACY
-- Every number and claim must be checked against the source (code, workflow, registry, database) in this session. If you cannot verify one, either leave it out or carry the home page's wording and tell John it was not re-measured.
-- Never put secrets, keys, tokens or base ids in the page, the repo or the chat.
-
-DONE MEANS
-- Page renders with no sideways scroll at 1280px and 390px, in light and dark theme.
-- All images load, all on-page links resolve, click-to-zoom works.
-- `grep -c shot-pending projects/octane.html` prints 0.
-- You tell John what was verified, what was carried over unverified, and what you left out and why.
-- Give John the git commands one step at a time and wait for the output of each.
-
-THIS PROJECT
-- Role: Founding Engineer at Octane (Houston, TX), June to July 2026. The integration layer that pulls point-of-sale, fuel-pump and accounting data from independent gas stations into one clean, standard model.
-- Sources: the Octane card in index.html; `~/Projects/octane-work-os` (and its copies) on John's Mac; John's resume file in the site repo.
-
-STOP AND ASK FIRST
-- This was work for an employer. Before building, ask John what he is allowed to show: product screens, code, connector names, customer names. Assume nothing is shareable until he says so.
-- Default plan if screens are not shareable: no product screenshots at all. Use architecture diagrams (`.arch`), a numbered data flow, and sanitized descriptions.
-
-WHAT TO COVER
-- The ingestion spine: source artifact, import run, staging record, canonical model, and why it is source-neutral.
-- Pluggable transports (file and API) and the storage abstraction.
-- Per-tenant secret rotation and the rules for handling card and personal data.
-- The connector manifest system and its CI gates.
-- The three production connectors, named only if John confirms they can be.
-
-WATCH FOR
-- No station names, no customer data, no employer-internal metrics unless John supplies and approves them.
-```
+Decided 2026-12-01: no case-study page. This was employer work and cannot be shown. The home page card links to the company site, https://getoctane.ai/, instead.
 
 ## Automated Sales and Client Delivery Pipeline
 
@@ -114,6 +52,12 @@ DONE MEANS
 - `grep -c shot-pending projects/sales-pipeline.html` prints 0.
 - You tell John what was verified, what was carried over unverified, and what you left out and why.
 - Give John the git commands one step at a time and wait for the output of each.
+
+N8N ACCESS
+- The workflows live in John's n8n Cloud workspace. The n8n-controller MCP can list and read them; screenshots need the n8n editor open in the browser.
+- Ask John to sign in to n8n Cloud in the browser at the start. That sign-in is the only thing to hand back; drive the browser yourself after it.
+- Screenshot the canvas only, zoomed to fit, plus one or two zoomed-in sections. Do not open nodes that show credentials, API keys, webhook URLs or execution data. Check sticky notes for anything private before capturing.
+- Do not activate, run or edit any workflow. They are all inactive today; leave them that way.
 
 THIS PROJECT
 - Velocity BPA's sale-to-delivery system: website form, Claude qualification and quoting, Stripe payment, approval gate, build pipeline, then client setup in Airtable and Notion and a welcome email.
@@ -181,6 +125,12 @@ DONE MEANS
 - `grep -c shot-pending projects/ceo-agent-suite.html` prints 0.
 - You tell John what was verified, what was carried over unverified, and what you left out and why.
 - Give John the git commands one step at a time and wait for the output of each.
+
+N8N ACCESS
+- The workflows live in John's n8n Cloud workspace. The n8n-controller MCP can list and read them; screenshots need the n8n editor open in the browser.
+- Ask John to sign in to n8n Cloud in the browser at the start. That sign-in is the only thing to hand back; drive the browser yourself after it.
+- Screenshot the canvas only, zoomed to fit, plus one or two zoomed-in sections. Do not open nodes that show credentials, API keys, webhook URLs or execution data. Check sticky notes for anything private before capturing.
+- Do not activate, run or edit any workflow. They are all inactive today; leave them that way.
 
 THIS PROJECT
 - The workflows that run Velocity BPA's daily administration and report to John on Telegram: twice-daily briefings, overdue-invoice chasing with drafts staged in Outlook, one-tap approvals, and client setup on payment.
@@ -312,6 +262,23 @@ DONE MEANS
 - `grep -c shot-pending projects/node-pipeline.html` prints 0.
 - You tell John what was verified, what was carried over unverified, and what you left out and why.
 - Give John the git commands one step at a time and wait for the output of each.
+
+START HERE (John's instruction, 2026-12-01)
+- Begin with screenshots of the relevant n8n workflows. Build the page around them; add the GitHub and npm results afterwards.
+- Workflows found on 2026-12-01 (name, id, node count):
+  - Node Development Pipeline v3.9 [PRODUCTION], qRShEYkKoweyOeYC, 68 nodes (the centrepiece)
+  - Batch Rebuild Scheduler v3.1, fzeTPeIx76A60KiJ, 19
+  - Auto-Publish to npm, AdjmcgtfSRRlmsQw, 8
+  - Batch Publish to npm, rWqyWuE7nDgxRVaT, 9
+  - Custom Node Intake Processor, o9MJRFoXDF3La18H, 14
+  - Sibling pipelines worth one line on the page, if John wants them: MCP Server Build Pipeline v1.0 (IjnQCGS9BI9MhiaP, 50), Workflow Template Build Pipeline v1.0 (5SCaWaBIqEx4DHfQ, 53), Make.com Module Build Pipeline (mk4y1YmyFr9EUjMl, 18)
+- Things to reconcile with the home page card before writing: it says "a 45-step n8n workflow" and the current pipeline has 68 nodes; the pipeline is marked production but inactive in n8n. Re-measure and ask John before repeating either.
+
+N8N ACCESS
+- The workflows live in John's n8n Cloud workspace. The n8n-controller MCP can list and read them; screenshots need the n8n editor open in the browser.
+- Ask John to sign in to n8n Cloud in the browser at the start. That sign-in is the only thing to hand back; drive the browser yourself after it.
+- Screenshot the canvas only, zoomed to fit, plus one or two zoomed-in sections. Do not open nodes that show credentials, API keys, webhook URLs or execution data. Check sticky notes for anything private before capturing.
+- Do not activate, run or edit any workflow. They are all inactive today; leave them that way.
 
 THIS PROJECT
 - The n8n workflow that writes, tests and publishes an n8n community node from a service name, using Claude, GitHub and npm under @velocity-bpa.
@@ -445,6 +412,12 @@ DONE MEANS
 - You tell John what was verified, what was carried over unverified, and what you left out and why.
 - Give John the git commands one step at a time and wait for the output of each.
 
+N8N ACCESS
+- The workflows live in John's n8n Cloud workspace. The n8n-controller MCP can list and read them; screenshots need the n8n editor open in the browser.
+- Ask John to sign in to n8n Cloud in the browser at the start. That sign-in is the only thing to hand back; drive the browser yourself after it.
+- Screenshot the canvas only, zoomed to fit, plus one or two zoomed-in sections. Do not open nodes that show credentials, API keys, webhook URLs or execution data. Check sticky notes for anything private before capturing.
+- Do not activate, run or edit any workflow. They are all inactive today; leave them that way.
+
 THIS PROJECT
 - The system that watches the services behind every published integration for API changes (spec diffs, documentation changes, GitHub releases), has Claude score the breaking risk from 0 to 100, and triggers an automatic rebuild at 60 or above.
 - Sources: n8n workflows (n8n-controller MCP), Airtable monitor tables (airtable MCP: monitored projects and monitor settings), the home page card.
@@ -509,6 +482,27 @@ DONE MEANS
 - `grep -c shot-pending projects/arbitrage-research.html` prints 0.
 - You tell John what was verified, what was carried over unverified, and what you left out and why.
 - Give John the git commands one step at a time and wait for the output of each.
+
+START HERE (John's instruction, 2026-12-01)
+- Begin with screenshots of the relevant n8n workflows. Build the page around them; add the dashboard and Airtable views afterwards.
+- Workflows found on 2026-12-01 (name, id, node count). Use these, not the "- Github" duplicates or the older snapshots:
+  - [Arbitrage] Cross-DEX Monitor Main, F6oCcWz2fZcQbJ2y, 55 nodes (the centrepiece)
+  - [Arbitrage] Gas Threshold Optimizer, DDA65YqgR0lGHgSv, 6
+  - [Arbitrage] Portfolio Risk Manager, f3g5BMRzwXusSYrq, 8
+  - [Arbitrage] Exchange Performance Analyzer, xH6uvubLrpVS4ycn, 7
+  - [Arbitrage] Daily Performance Aggregator, xahUZjvL3HBUBW6m, 6
+  - [Arbitrage] ML Threshold, WqilSqgFKiM8tems, 4
+  - [Arbitrage] Historical Data Generator for ML, 1E7OjB65TuUiKcno, 11
+  - [Arbitrage] Advanced Dashboard, EVJVft5yxPa9cmVi, 13
+  - [Arbitrage] Dashboard API - Airtable, QSx8nIbIyatm3iT3, 6
+  - [Arbitrage] Frontend Host, spkdPlYl0R5rBgaF, 8
+- Things to reconcile with the home page card before writing: it says "eight workflows" (ten distinct ones are listed above), dates the project March 2026 (these were created September to October 2025), and describes the checks in the present tense (every workflow is inactive). Ask John which wording he wants; do not repeat a claim the workflows do not support.
+
+N8N ACCESS
+- The workflows live in John's n8n Cloud workspace. The n8n-controller MCP can list and read them; screenshots need the n8n editor open in the browser.
+- Ask John to sign in to n8n Cloud in the browser at the start. That sign-in is the only thing to hand back; drive the browser yourself after it.
+- Screenshot the canvas only, zoomed to fit, plus one or two zoomed-in sections. Do not open nodes that show credentials, API keys, webhook URLs or execution data. Check sticky notes for anything private before capturing.
+- Do not activate, run or edit any workflow. They are all inactive today; leave them that way.
 
 THIS PROJECT
 - A research system (paper trading only) that compares prices across decentralized and centralized exchanges, adjusts for changing network fees, tunes its thresholds against history and tracks a simulated portfolio.
@@ -576,6 +570,12 @@ DONE MEANS
 - You tell John what was verified, what was carried over unverified, and what you left out and why.
 - Give John the git commands one step at a time and wait for the output of each.
 
+N8N ACCESS
+- The workflows live in John's n8n Cloud workspace. The n8n-controller MCP can list and read them; screenshots need the n8n editor open in the browser.
+- Ask John to sign in to n8n Cloud in the browser at the start. That sign-in is the only thing to hand back; drive the browser yourself after it.
+- Screenshot the canvas only, zoomed to fit, plus one or two zoomed-in sections. Do not open nodes that show credentials, API keys, webhook URLs or execution data. Check sticky notes for anything private before capturing.
+- Do not activate, run or edit any workflow. They are all inactive today; leave them that way.
+
 THIS PROJECT
 - A working prototype of corporate treasury systems settling payments over the XRP Ledger: supplier payments, cash movement, escrow, hedging, netting and reconciliation, each behind an approval step with an audit trail.
 - Sources: the eight n8n workflows (n8n-controller MCP), Airtable tables, the home page card.
@@ -597,62 +597,4 @@ WATCH FOR
 
 ## Client: Hello Crypto
 
-Page: `projects/hello-crypto.html`
-
-```
-You are adding one project case-study page to johndrefahl.com, John Drefahl's personal resume site.
-
-REPO
-- ~/Projects/johndrefahl.com (GitHub: Velocity-BPA/johndrefahl.com). Static HTML, no framework, no build step.
-- Deploy is `./deploy.sh sync` (S3 + CloudFront). John runs commits, pushes and deploys himself. Do not deploy.
-- Work on a branch named `page-hello-crypto` cut from `main`.
-
-WHAT ALREADY EXISTS (read these first)
-- `projects/bidline.html` is the reference page. Copy its structure and class names exactly.
-- `assets/project.css` and `assets/project.js` are shared by every project page. Reuse them. Add a class only if no existing one fits.
-- `README.md` has the "Project pages" section with the screenshot rules.
-- `index.html` is the home page. Its project card for this project is the approved summary; the new page expands it, never contradicts it.
-
-PAGE TO BUILD
-- File: `projects/hello-crypto.html`. Images: `projects/hello-crypto/img/<section>/`.
-- Link to it from this project's card on the home page with `<a href="/projects/hello-crypto.html">Read the full case study, with screens &rarr;</a>`. Use the full .html name: the CloudFront origin does not resolve directory indexes.
-- Sections, in this order: hero (badge, title, lede, facts, links, on-page contents), overview with metrics, one section per surface or component, how it works (numbered flow and an architecture diagram built from the `.arch` classes), operations or results, what I did, stack.
-- Phone screenshots go in `.shots-phone` with `.phone` frames (780px wide JPEG). Web screenshots go in `.browser` frames (about 1200 to 1440px wide JPEG). Every image gets `data-zoom`, `loading="lazy"`, width, height and real alt text.
-
-AUDIENCE AND VOICE
-- Hiring managers: technical background, not necessarily developers. Explain what each thing is and why it was built that way before naming the technology.
-- First person, plain sentences, no hype, no em dashes. Match the tone of bidline.html.
-- Every caption says what the screen shows and why it matters. Write captions after you have looked at the image.
-
-SCREENSHOT RULES (not negotiable)
-- Demo, test or staging data only. Never a real client, customer, tenant or employer record.
-- Before any image goes in the repo, check it for real names, emails, phone numbers, account ids, API keys, cloud identifiers, invoice amounts and client names. Mask in the page before capture where you can; otherwise crop or paint over and say "hidden".
-- Crop phone status bars that show personal notifications.
-- If a screen cannot be shown safely, describe it or draw a diagram instead. Do not fake a screenshot.
-- Drive the browser yourself for captures. Hand back to John only for sign-ins.
-
-ACCURACY
-- Every number and claim must be checked against the source (code, workflow, registry, database) in this session. If you cannot verify one, either leave it out or carry the home page's wording and tell John it was not re-measured.
-- Never put secrets, keys, tokens or base ids in the page, the repo or the chat.
-
-DONE MEANS
-- Page renders with no sideways scroll at 1280px and 390px, in light and dark theme.
-- All images load, all on-page links resolve, click-to-zoom works.
-- `grep -c shot-pending projects/hello-crypto.html` prints 0.
-- You tell John what was verified, what was carried over unverified, and what you left out and why.
-- Give John the git commands one step at a time and wait for the output of each.
-
-THIS PROJECT
-- 2024 consulting work for a Brazilian blockchain startup: dashboards tracking trading opportunities across decentralized exchanges, and trading bots driven by n8n workflows, with market analysis from OpenAI and Claude.
-- Sources: the home page card; whatever John still holds from the engagement.
-
-STOP AND ASK FIRST
-- This is client work. Ask John whether the client has agreed to be shown, and what material he still has. If there is no permission or no material, recommend keeping this as a home page card only and do not build a page.
-
-IF IT GOES AHEAD
-- Show the dashboards with invented data, a workflow canvas, and a short description of the engagement: the problem, what was delivered, the outcome.
-
-WATCH FOR
-- No client credentials, wallet addresses, trading results or internal business data.
-- Do not state outcomes John cannot support.
-```
+Decided 2026-12-01: no case-study page. This was client work. The home page card links to the client site, https://hellocrypto.app/, instead.
