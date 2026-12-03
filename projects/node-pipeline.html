@@ -46,7 +46,7 @@
     <dl class="p-facts">
       <div class="p-fact"><dt>Role</dt><dd>Designer and sole engineer</dd></div>
       <div class="p-fact"><dt>Period</dt><dd>2024 to present, rebuilt December 2026</dd></div>
-      <div class="p-fact"><dt>Status</dt><dd>162 packages on npm, version 4.2 self-hosted, build-to-order product in private preview</dd></div>
+      <div class="p-fact"><dt>Status</dt><dd>162 packages on npm, version 4.2 self-hosted, build-to-order product open to the public since 3 December 2026</dd></div>
       <div class="p-fact"><dt>Scope</dt><dd>Workflow, prompts, vector memory, CI, publishing</dd></div>
     </dl>
     <div class="p-links">
@@ -297,7 +297,7 @@
   <div class="container">
     <div class="section-label">Part 7</div>
     <h2>From pipeline to product: a node built to order</h2>
-    <p class="surface-kicker">December 2026  |  private preview, test payments only</p>
+    <p class="surface-kicker">December 2026  |  open to the public since 3 December, live payments</p>
     <p>A pipeline that only I can run is a tool. In the first days of December 2026 I moved it onto my own server and put a small web application in front of it, so that someone who has never seen the workflow can order a node for the API they use, pay a fixed price, and download it.</p>
     <p>The product sells the service of building a node. The workflow itself never leaves my server: the customer site can only ask it for three files from that customer's own repository.</p>
     <h3>What a customer does</h3>
@@ -322,16 +322,17 @@
     <p>The first audit taught me that a green tick is not the same as a working package. So before calling the product ready, I installed a delivered node into a clean copy of n8n, imported its test workflow and ran it against the live API. It could not run.</p>
     <ul class="dots">
       <li><strong>The fault.</strong> The node asked n8n for a credential type under one name and the package declared it under another. They differed only in capital letters. The code compiled and every test passed, because the tests replaced n8n with a stand-in.</li>
-      <li><strong>Who it affected.</strong> Any service with a capital letter inside its name. That includes the Kraken Exchange pilot described above. Its repository now carries the fix as version 1.1.1, with the new test, and passes the install test: the nine public market-data steps returned live data from Kraken. The copy on npm stays at 1.1.0 until I approve the release.</li>
+      <li><strong>Who it affected.</strong> Any service with a capital letter inside its name. That includes the Kraken Exchange pilot described above. Its repository now carries the fix as version 1.1.1, with the new test, and passes the install test: the nine public market-data steps returned live data from Kraken. A second run with a real read-only key proved the signed private calls as well. The copy on npm stays at 1.1.0 until I approve the release.</li>
       <li><strong>The fix.</strong> The name is now set by code after the model finishes, and every build carries a test that fails if the two names differ.</li>
       <li><strong>The lasting change.</strong> A script now installs any delivered package into a throwaway n8n and runs its test workflow against the real service. After the fix, the same order installed, accepted a credential and reached the live API.</li>
       <li><strong>The first full-size build on version 4.2.</strong> I then rebuilt the XRP Ledger integration from scratch: 8 resources, 59 operations and 155 tests, with one repair by the pipeline, in about 16 minutes and about $8 of model usage. Installed in a clean n8n, 17 of its read steps returned live ledger data. The others were refused by the ledger because the script fills in placeholder addresses. It is not published yet.</li>
+      <li><strong>A third fault, found by reading that build.</strong> Its eight sections are generated separately, and each one guessed its own names for the fields of the credential. No section read the custom-server field, and four never read the wallet seed, so the custom network setting was ignored and those four could not sign a transaction. Every test passed, because each section's tests handed it the names it expected. The repository is fixed. In the pipeline, every section is now shown the credentials file, and every build carries a test that fails if the code reads a field the credential does not declare.</li>
     </ul>
     <h3>Where it stands</h3>
     <ul class="dots">
-      <li><strong>Two orders have gone end to end</strong> in Stripe's test mode: research, quote, payment, build, download, and one refund.</li>
-      <li><strong>A small build costs about 35 cents</strong> in model usage and takes about six minutes from payment to download.</li>
-      <li><strong>Not yet public.</strong> Live payments are waiting on account review, and the terms are in draft.</li>
+      <li><strong>Three orders have gone end to end.</strong> Two in Stripe's test mode and one live, paid with a real card: research, quote, payment, build, download and refund.</li>
+      <li><strong>A small build costs about 40 cents</strong> in model usage and takes about six minutes from payment to download. The live order was built on the first attempt with no repair.</li>
+      <li><strong>Open since 3 December 2026</strong> at <a href="https://nodes.velobpa.com" target="_blank" rel="noopener">nodes.velobpa.com</a>, with live payments, terms, a privacy page and a support page. Every order so far is mine. The next proof is an order from someone I have never met.</li>
     </ul>
   </div>
 </section>
@@ -414,7 +415,7 @@
       <li><strong>Rebuild the catalog</strong> through version 4.2, starting with the packages that cannot load.</li>
       <li><strong>Prevent, then repair.</strong> The doubled-comma fault is fixed by the repair loop today. It should be removed in the assembly step so it never reaches the checks.</li>
       <li><strong>Put the install test in the loop.</strong> Today I run it by hand after a build. It should run on every build, so a package that cannot work in n8n never reaches a customer.</li>
-      <li><strong>Open the product.</strong> Live payments, final terms, and the first orders from people who are not me.</li>
+      <li><strong>First orders from people who are not me.</strong> The product is open. What it has not had yet is a stranger's order.</li>
       <li><strong>Keyless publishing.</strong> Replace stored npm tokens with short-lived credentials issued per release.</li>
     </ul>
     <h3>Stack</h3>
