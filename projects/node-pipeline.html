@@ -29,6 +29,7 @@
       <li class="nav-link"><a href="#repair">Self-repair</a></li>
       <li class="nav-link"><a href="#run">A run</a></li>
       <li class="nav-link"><a href="#result">Result</a></li>
+      <li class="nav-link"><a href="#product">Product</a></li>
       <li class="nav-link"><a href="#how">How it works</a></li>
       <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
       <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
@@ -45,7 +46,7 @@
     <dl class="p-facts">
       <div class="p-fact"><dt>Role</dt><dd>Designer and sole engineer</dd></div>
       <div class="p-fact"><dt>Period</dt><dd>2024 to present, rebuilt December 2026</dd></div>
-      <div class="p-fact"><dt>Status</dt><dd>162 packages on npm, version 4 piloted, catalog rebuild under way</dd></div>
+      <div class="p-fact"><dt>Status</dt><dd>162 packages on npm, version 4.2 self-hosted, build-to-order product in private preview</dd></div>
       <div class="p-fact"><dt>Scope</dt><dd>Workflow, prompts, vector memory, CI, publishing</dd></div>
     </dl>
     <div class="p-links">
@@ -54,7 +55,7 @@
       <a class="chip" href="https://velobpa.com" target="_blank" rel="noopener">velobpa.com</a>
       <a class="chip" href="/John_Drefahl_Resume_2026.docx" download>Resume</a>
     </div>
-    <div class="toc"><span>On this page:</span><a href="#overview">Overview</a><a href="#workflow">The workflow</a><a href="#memory">Build memory</a><a href="#repair">Self-repair</a><a href="#run">A run</a><a href="#result">The result</a><a href="#catalog">The catalog</a><a href="#how">How it works</a><a href="#role">What I did</a></div>
+    <div class="toc"><span>On this page:</span><a href="#overview">Overview</a><a href="#workflow">The workflow</a><a href="#memory">Build memory</a><a href="#repair">Self-repair</a><a href="#run">A run</a><a href="#result">The result</a><a href="#catalog">The catalog</a><a href="#product">The product</a><a href="#how">How it works</a><a href="#role">What I did</a></div>
   </div>
 </header>
 
@@ -288,7 +289,49 @@
       <div class="card"><h4>A cap on scope</h4><p>An uncapped trial covered 21 areas of one API and took 18 minutes. Builds are capped at eight, which brought the pilot to about 8 minutes.</p></div>
       <div class="card"><h4>Do not duplicate n8n</h4><p>Four services in the catalog now have official integrations built into n8n. The rebuild skips them.</p></div>
     </div>
-    <p>So far one package, the Kraken exchange, has been rebuilt and republished through version 4. The rest of the catalog follows, a few at a time, so each build can draw on the lessons of the ones before it.</p>
+    <p>So far one package, the Kraken exchange, has been rebuilt and republished through version 4. The rest of the catalog follows, a few at a time, so each build can draw on the lessons of the ones before it. A later check found one more fault in that pilot, described in Part 7.</p>
+  </div>
+</section>
+
+<section id="product">
+  <div class="container">
+    <div class="section-label">Part 7</div>
+    <h2>From pipeline to product: a node built to order</h2>
+    <p class="surface-kicker">December 2026  |  private preview, test payments only</p>
+    <p>A pipeline that only I can run is a tool. In the first days of December 2026 I moved it onto my own server and put a small web application in front of it, so that someone who has never seen the workflow can order a node for the API they use, pay a fixed price, and download it.</p>
+    <p>The product sells the service of building a node. The workflow itself never leaves my server: the customer site can only ask it for three files from that customer's own repository.</p>
+    <h3>What a customer does</h3>
+    <ol class="flow">
+      <li><b>Name the service.</b> Its name and a link to its API documentation.</li>
+      <li><b>See what can be built.</b> The pipeline researches the API and returns a menu of areas and operations. Nothing is built yet.</li>
+      <li><b>Choose the scope.</b> The customer ticks the operations they want, chooses a license and the owner name that goes in every file, and sees a fixed price.</li>
+      <li><b>Pay.</b> Stripe Checkout. The amount paid is checked against the quote on the server before anything is built.</li>
+      <li><b>Wait about six minutes.</b> The same pipeline builds exactly the chosen scope into a private repository, runs the checks and repairs failures.</li>
+      <li><b>Download.</b> An installable package, the full source, and a ready-made test workflow with one step for every operation ordered.</li>
+    </ol>
+    <h3>What had to change in the pipeline</h3>
+    <div class="cards">
+      <div class="card"><h4>Scope is chosen by a person</h4><p>Research and building are now two separate requests. A build is compared with the chosen scope and stops if the model added or dropped an operation.</p></div>
+      <div class="card"><h4>The customer's name, not mine</h4><p>License, owner, package scope and icon come from the order. A customer build carries none of my files, links or branding.</p></div>
+      <div class="card"><h4>No keys held</h4><p>The node is built from public documentation. The customer's API key is entered only in their own n8n, when they run the test workflow.</p></div>
+      <div class="card"><h4>Every run is accounted for</h4><p>Each completed build records its token use and cost. A run that fails is caught by a separate error workflow, so the site can tell the customer and tell me.</p></div>
+      <div class="card"><h4>One build path</h4><p>New and existing repositories now go through the same steps, so a first build gets the same checks and repair loop as a rebuild.</p></div>
+      <div class="card"><h4>My own infrastructure</h4><p>A self-hosted n8n with a Postgres database replaced the hosted instance and the spreadsheet tracker. The workflow is now 94 steps.</p></div>
+    </div>
+    <h3>The second audit: installing a delivered node for real</h3>
+    <p>The first audit taught me that a green tick is not the same as a working package. So before calling the product ready, I installed a delivered node into a clean copy of n8n, imported its test workflow and ran it against the live API. It could not run.</p>
+    <ul class="dots">
+      <li><strong>The fault.</strong> The node asked n8n for a credential type under one name and the package declared it under another. They differed only in capital letters. The code compiled and every test passed, because the tests replaced n8n with a stand-in.</li>
+      <li><strong>Who it affected.</strong> Any service with a capital letter inside its name. That includes the Kraken Exchange pilot described above, which is being rebuilt.</li>
+      <li><strong>The fix.</strong> The name is now set by code after the model finishes, and every build carries a test that fails if the two names differ.</li>
+      <li><strong>The lasting change.</strong> A script now installs any delivered package into a throwaway n8n and runs its test workflow against the real service. After the fix, the same order installed, accepted a credential and reached the live API.</li>
+    </ul>
+    <h3>Where it stands</h3>
+    <ul class="dots">
+      <li><strong>Two orders have gone end to end</strong> in Stripe's test mode: research, quote, payment, build, download, and one refund.</li>
+      <li><strong>A small build costs about 35 cents</strong> in model usage and takes about six minutes from payment to download.</li>
+      <li><strong>Not yet public.</strong> Live payments are waiting on account review, and the terms are in draft.</li>
+    </ul>
   </div>
 </section>
 
@@ -344,7 +387,8 @@
       </div>
       <div class="arch-tier"><span>Tracking</span>
         <div class="arch-row">
-          <div class="arch-box">Airtable<small>project records and approval queue</small></div>
+          <div class="arch-box">Postgres<small>projects, approvals, scopes, runs and costs</small></div>
+          <div class="arch-box">Customer site<small>orders, Stripe checkout, downloads</small></div>
         </div>
       </div>
     </div>
@@ -365,13 +409,14 @@
     </div>
     <h3>What is next</h3>
     <ul class="dots">
-      <li><strong>Rebuild the catalog</strong> through version 4, starting with the packages that cannot load.</li>
+      <li><strong>Rebuild the catalog</strong> through version 4.2, starting with the Kraken pilot and the packages that cannot load.</li>
       <li><strong>Prevent, then repair.</strong> The doubled-comma fault is fixed by the repair loop today. It should be removed in the assembly step so it never reaches the checks.</li>
-      <li><strong>Move to my own infrastructure.</strong> A self-hosted n8n with a Postgres database in place of the hosted instance and Airtable.</li>
+      <li><strong>Put the install test in the loop.</strong> Today I run it by hand after a build. It should run on every build, so a package that cannot work in n8n never reaches a customer.</li>
+      <li><strong>Open the product.</strong> Live payments, final terms, and the first orders from people who are not me.</li>
       <li><strong>Keyless publishing.</strong> Replace stored npm tokens with short-lived credentials issued per release.</li>
     </ul>
     <h3>Stack</h3>
-    <p class="p-stack">n8n, Claude API (Opus, Sonnet), TypeScript, Node.js, Qdrant, Voyage AI, GitHub Actions, npm, Jest, Airtable</p>
+    <p class="p-stack">n8n (self-hosted), Claude API (Opus, Sonnet), TypeScript, Node.js, Postgres, Qdrant, Voyage AI, GitHub Actions, npm, Jest, Fastify, Stripe, Amazon SES, Docker</p>
   </div>
 </section>
 
