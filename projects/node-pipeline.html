@@ -322,9 +322,10 @@
     <p>The first audit taught me that a green tick is not the same as a working package. So before calling the product ready, I installed a delivered node into a clean copy of n8n, imported its test workflow and ran it against the live API. It could not run.</p>
     <ul class="dots">
       <li><strong>The fault.</strong> The node asked n8n for a credential type under one name and the package declared it under another. They differed only in capital letters. The code compiled and every test passed, because the tests replaced n8n with a stand-in.</li>
-      <li><strong>Who it affected.</strong> Any service with a capital letter inside its name. That includes the Kraken Exchange pilot described above, which is being rebuilt.</li>
+      <li><strong>Who it affected.</strong> Any service with a capital letter inside its name. That includes the Kraken Exchange pilot described above. Its repository now carries the fix as version 1.1.1, with the new test, and passes the install test: the nine public market-data steps returned live data from Kraken. The copy on npm stays at 1.1.0 until I approve the release.</li>
       <li><strong>The fix.</strong> The name is now set by code after the model finishes, and every build carries a test that fails if the two names differ.</li>
       <li><strong>The lasting change.</strong> A script now installs any delivered package into a throwaway n8n and runs its test workflow against the real service. After the fix, the same order installed, accepted a credential and reached the live API.</li>
+      <li><strong>The first full-size build on version 4.2.</strong> I then rebuilt the XRP Ledger integration from scratch: 8 resources, 59 operations and 155 tests, with one repair by the pipeline, in about 16 minutes and about $8 of model usage. Installed in a clean n8n, 17 of its read steps returned live ledger data. The others were refused by the ledger because the script fills in placeholder addresses. It is not published yet.</li>
     </ul>
     <h3>Where it stands</h3>
     <ul class="dots">
@@ -409,7 +410,8 @@
     </div>
     <h3>What is next</h3>
     <ul class="dots">
-      <li><strong>Rebuild the catalog</strong> through version 4.2, starting with the Kraken pilot and the packages that cannot load.</li>
+      <li><strong>Release the two pilots.</strong> The corrected Kraken package and the rebuilt XRP Ledger package are built and checked. Each is published only after my own review.</li>
+      <li><strong>Rebuild the catalog</strong> through version 4.2, starting with the packages that cannot load.</li>
       <li><strong>Prevent, then repair.</strong> The doubled-comma fault is fixed by the repair loop today. It should be removed in the assembly step so it never reaches the checks.</li>
       <li><strong>Put the install test in the loop.</strong> Today I run it by hand after a build. It should run on every build, so a package that cannot work in n8n never reaches a customer.</li>
       <li><strong>Open the product.</strong> Live payments, final terms, and the first orders from people who are not me.</li>
