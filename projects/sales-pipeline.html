@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sale-to-Delivery Pipeline: Project Case Study | John Drefahl</title>
+<meta name="description" content="How I automated selling a custom integration, from request to paid download: a first version built as fifteen n8n workflows that never took a real order, and the small web application that replaced it and did.">
+<meta name="author" content="John Drefahl">
+<link rel="canonical" href="https://johndrefahl.com/projects/sales-pipeline.html" />
+<meta property="og:title" content="Sale-to-Delivery Pipeline: Project Case Study | John Drefahl" />
+<meta property="og:description" content="Automating a sale from request to paid download. Fifteen workflows that never took an order, and the small application that replaced them." />
+<meta property="og:url" content="https://johndrefahl.com/projects/sales-pipeline.html" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://johndrefahl.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/project.css">
+</head>
+<body>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-name" href="/">jd <span>/ projects / sales pipeline</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-link"><a href="#overview">Overview</a></li>
+      <li class="nav-link"><a href="#first">First version</a></li>
+      <li class="nav-link"><a href="#lessons">What went wrong</a></li>
+      <li class="nav-link"><a href="#site">The site</a></li>
+      <li class="nav-link"><a href="#how">How it works</a></li>
+      <li class="nav-link"><a href="#status">Where it stands</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
+      <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="p-back" href="/case-studies.html">&larr; all case studies</a>
+    <div><span class="p-badge">Case study</span></div>
+    <h1 class="p-title">Sale-to-delivery pipeline: selling a custom integration with nobody in the loop</h1>
+    <p class="p-lede">My consulting company builds integrations for n8n, a workflow-automation platform. I wanted a stranger to be able to ask for one, get a price, pay and receive it without me doing anything. I built that twice. The first version was fifteen connected workflows that never took a real order. The second is a small web application that has. This page is about both, and about what the first one taught me.</p>
+    <dl class="p-facts">
+      <div class="p-fact"><dt>Role</dt><dd>Designer and sole engineer</dd></div>
+      <div class="p-fact"><dt>Period</dt><dd>February 2026 to present, rebuilt December 2026</dd></div>
+      <div class="p-fact"><dt>Status</dt><dd>First version switched off. Second version open to the public since 3 December 2026, with live payments</dd></div>
+      <div class="p-fact"><dt>Scope</dt><dd>Intake, scoping, pricing, payment, build hand-off, delivery, refunds, operations</dd></div>
+    </dl>
+    <div class="p-links">
+      <a class="chip" href="https://nodes.velobpa.com" target="_blank" rel="noopener">nodes.velobpa.com</a>
+      <a class="chip" href="/projects/node-pipeline.html">The build pipeline behind it</a>
+      <a class="chip" href="/John_Drefahl_Resume_2026.docx" download>Resume</a>
+    </div>
+    <div class="toc"><span>On this page:</span><a href="#overview">Overview</a><a href="#first">The first version</a><a href="#lessons">What went wrong</a><a href="#site">The site that replaced it</a><a href="#how">How it works</a><a href="#money">Handling money</a><a href="#status">Where it stands</a><a href="#role">What I did</a></div>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <div class="container">
+    <div class="section-label">Overview</div>
+    <h2>The same job, built twice</h2>
+    <p>The job has six parts: take a request, work out what can be built, quote a price, take payment, start the build, and hand over the result. A separate system, the <a href="/projects/node-pipeline.html">Node Development Pipeline</a>, does the building. This project is everything around it.</p>
+    <p>In February 2026 I built it the way I build most automation, as workflows in n8n with a spreadsheet database holding the records. It ran a test order as far as payment and stopped there. I switched it off. In December 2026 I rebuilt it as one small application with its own database, and it took a real card payment and delivered a package six minutes later.</p>
+    <p>I am showing both because the difference between them is the useful part. The numbers below were counted from the workflows and the application's source for this page.</p>
+    <div class="metrics-grid" style="margin-top:28px">
+      <div class="metric"><div class="metric-value">15</div><div class="metric-label">workflows in the first version, 133 steps in all</div></div>
+      <div class="metric"><div class="metric-value">0</div><div class="metric-label">real orders the first version completed</div></div>
+      <div class="metric"><div class="metric-value">1</div><div class="metric-label">application in the second version, 45 automated tests</div></div>
+      <div class="metric"><div class="metric-value">6 min</div><div class="metric-label">from live card payment to download</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="first">
+  <div class="container">
+    <div class="section-label">Part 1</div>
+    <h2>The first version: fifteen workflows and a spreadsheet</h2>
+    <p class="surface-kicker">February and March 2026 &nbsp;|&nbsp; n8n Cloud, Airtable, Stripe, Amazon SES, Notion, Telegram &nbsp;|&nbsp; switched off</p>
+    <p>Each stage of a sale was its own workflow. A workflow finished by writing a status to a record in Airtable, and the next one found that record either by being called or by checking on a timer. The diagram is drawn from the workflows as they exist today. I have not included screenshots of them: they are switched off, and showing a run would mean switching them back on.</p>
+    <div class="arch" role="img" aria-label="Diagram of the first version. A website form feeds three separate intake workflows. A feasibility check runs every 15 minutes and a quote email workflow every 30 minutes. An approve link creates a Stripe checkout. Two workflows listen for the payment. The payment handler creates records and sends emails. Separate workflows convert a record into a build, mark approvals and publish releases.">
+      <div class="arch-tier"><span>Intake</span>
+        <div class="arch-row">
+          <div class="arch-box">Custom Build Intake<small>form to a new record, 3 steps</small></div>
+          <div class="arch-box">Build Intake to Quote<small>Claude reads the request, code prices it, quote emailed, 9 steps</small></div>
+          <div class="arch-box">Custom Node Intake Processor<small>fetches the API documentation, Claude writes a report, 14 steps</small></div>
+        </div>
+      </div>
+      <div class="arch-link">record waits in Airtable</div>
+      <div class="arch-tier"><span>Qualify and quote</span>
+        <div class="arch-row">
+          <div class="arch-box">Feasibility Check<small>every 15 minutes: Claude researches the API and marks it buildable or not, 14 steps</small></div>
+          <div class="arch-box">Preview Email<small>every 30 minutes: sends the proposal or a polite no, 10 steps</small></div>
+        </div>
+      </div>
+      <div class="arch-link">customer clicks approve</div>
+      <div class="arch-tier"><span>Payment</span>
+        <div class="arch-row">
+          <div class="arch-box">Custom Build Approve<small>maps a tier to a price and opens Stripe Checkout, 5 steps</small></div>
+          <div class="arch-box">Checkout Handler<small>on payment: client record, build record, "build started" email, a notice to me, 17 steps</small></div>
+          <div class="arch-box">Fulfillment Webhook<small>a second listener for the same payment events, 14 steps</small></div>
+        </div>
+      </div>
+      <div class="arch-link">hand-off</div>
+      <div class="arch-tier"><span>Build and after</span>
+        <div class="arch-row">
+          <div class="arch-box">Lead to Project Converter<small>starts the build pipeline when a record changes, 5 steps</small></div>
+          <div class="arch-box">Approval bridge and auto-publish<small>two timers, every 5 minutes, 18 steps</small></div>
+          <div class="arch-box">Client Onboarding<small>Airtable client, Notion page, welcome email, Telegram notice, 10 steps</small></div>
+        </div>
+      </div>
+    </div>
+    <h3>What worked</h3>
+    <ul class="dots">
+      <li><strong>The research step.</strong> Given only a service name and a link, Claude checked whether the API was documented, how it signs requests and which operations a first version should cover, and wrote that into the record. The one test request, for a Notion integration, came back marked buildable with ten proposed operations.</li>
+      <li><strong>The quote email.</strong> A request turned into a priced proposal by email, with no one writing it.</li>
+      <li><strong>Client setup.</strong> One workflow created the client record, a project page in Notion, a welcome email and a Telegram notice to me.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="container">
+    <div class="section-label">Part 2</div>
+    <h2>What went wrong, read from the workflows themselves</h2>
+    <p>I went back through all fifteen in December 2026, before deciding whether to switch them on again. I decided not to. These are the reasons.</p>
+    <div class="cards">
+      <div class="card"><h4>The paid step ended with an email to me</h4><p>The workflow that handles a payment creates the records, tells the customer the build has started, and notifies me. No step in it starts the build. The one test order was paid with a Stripe test card on 22 February 2026 and its record still says "building".</p></div>
+      <div class="card"><h4>Three ways in</h4><p>I built three intake workflows within four days, each a better idea than the last, and retired none of them. A request could take three different routes with three different emails.</p></div>
+      <div class="card"><h4>Two listeners for one payment</h4><p>Two workflows react to the same Stripe event. Switched on together, a customer could receive two welcome emails and two client records.</p></div>
+      <div class="card"><h4>Timers instead of events</h4><p>Stages found their work by checking every 5, 15 or 30 minutes. A request could wait up to 45 minutes for a quote that took seconds to produce, and a stage that failed left nothing to say so.</p></div>
+      <div class="card"><h4>No single place to see an order</h4><p>An order's state was spread across several Airtable tables and the run history of fifteen workflows. To answer "where is this order?" I had to look in several places.</p></div>
+      <div class="card"><h4>Tested in pieces, never whole</h4><p>I tested the stages one at a time. Nothing ever ran the full path from a request to a delivered package, so the missing hand-off after payment was never caught.</p></div>
+    </div>
+    <p style="margin-top:24px">None of this is a fault in n8n. Workflows are the right tool for the build itself, which is a long job with many calls to outside services, and I still use one for that. An order is different. It is one record that moves through a fixed set of states, involves money, and has to be correct when two things happen at once. That is a job for a database and a small program, and I had built it out of fifteen separate ones.</p>
+  </div>
+</section>
+
+<section id="site">
+  <div class="container">
+    <div class="section-label">Part 3</div>
+    <h2>The site that replaced it</h2>
+    <p class="surface-kicker">December 2026 &nbsp;|&nbsp; TypeScript, Fastify, Postgres, Stripe, Amazon SES &nbsp;|&nbsp; live at nodes.velobpa.com</p>
+    <p>The second version is one application in front of the build pipeline. A customer describes the service they need, sees exactly what can be built, ticks what they want, pays a fixed price and downloads the result from their account. The build pipeline never leaves my server. The site can ask it for three things only: research, a build, and that order's finished files.</p>
+    <p>The screens below are the real application running as a local copy with made-up data: a demo customer, a public test API and the live price list. No real customer or payment appears in them.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>nodes.velobpa.com (local copy, demo data)</span></div>
+        <img data-zoom loading="lazy" src="/projects/sales-pipeline/img/site/landing.jpg" width="2000" height="1128" alt="The landing page. A heading reads: A custom n8n node for the API you use, built to order. Below it, four numbered steps: describe the service, choose the scope, pay the quoted price, download your node. A note says the node is for self-hosted n8n, then a Start an order button, the guarantee and a line saying API keys are never asked for.">
+      </div>
+      <figcaption><b>The front door</b>Four steps, the guarantee and one button. It says in plain words what is sold, who it is for and what happens if the build fails.</figcaption>
+    </figure>
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>nodes.velobpa.com (local copy, demo data)</span></div>
+        <img data-zoom loading="lazy" src="/projects/sales-pipeline/img/site/scope.jpg" width="2000" height="1389" alt="The scope page for a demo order. A notice says one area named by the research is not on offer because its details could not be read. Three areas are listed with tick boxes for each operation. Four operations are ticked across two areas. A bar at the bottom shows 2 areas, 4 operations, 199 dollars and a Continue to review button.">
+      </div>
+      <figcaption><b>Choosing the scope</b>This replaces the quote email. The research comes back as a menu, the customer ticks what they want, and the price changes as they tick. Anything the research could not confirm is named and left out.</figcaption>
+    </figure>
+    <div class="shots-web-2">
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>nodes.velobpa.com (local copy, demo data)</span></div>
+          <img data-zoom loading="lazy" src="/projects/sales-pipeline/img/site/review.jpg" width="2000" height="1030" alt="The review page. A table lists what will be built: Post with get, getAll and create, and Todo with getAll. The license is MIT and the owner is a demo company. Below, a fixed price of 199 dollars with two buttons, Change the scope and Pay and start the build.">
+        </div>
+        <figcaption><b>A fixed price before paying</b>What will be built, under which license and in whose name, and one price. The price is worked out on the server and stored with the order.</figcaption>
+      </figure>
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>nodes.velobpa.com (local copy, demo data)</span></div>
+          <img data-zoom loading="lazy" src="/projects/sales-pipeline/img/site/ready.jpg" width="2000" height="940" alt="The order page after the build. A green notice says the node is ready and passed its build and tests. Three download buttons: installable package, source code and test workflow, with instructions for installing the package and running the test workflow.">
+        </div>
+        <figcaption><b>Delivery</b>Three downloads: the package, the full source, and a ready-made workflow with one step for every operation ordered, so the customer can test it in their own n8n.</figcaption>
+      </figure>
+    </div>
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>nodes.velobpa.com/admin (local copy, demo data)</span></div>
+        <img data-zoom loading="lazy" src="/projects/sales-pipeline/img/site/admin-order.jpg" width="2000" height="2365" alt="The admin page for the demo order. It shows the customer, amount and payment time, scope, license and owner, repository and documentation link. An Actions panel has a Rebuild button and a Refund button behind a tick box. Below are the builds with result and cost, the pipeline runs, and a dated event log: scope requested, scoped, quoted, paid, delivered.">
+      </div>
+      <figcaption><b>One page per order</b>This is what the first version never had. Everything about an order in one place: what was bought, what it cost me to build, every event in order, and the two actions I might need, rebuild and refund. Email is switched off in the local copy, which is why the log records the "ready" email as not sent.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="section-label">How it works</div>
+    <h2>One record, moving through fixed states</h2>
+    <ol class="flow">
+      <li><b>Sign in.</b> The customer enters an email address and gets a one-time link. There are no passwords to store.</li>
+      <li><b>Describe.</b> The service's name, a link to its API documentation and what they want it for.</li>
+      <li><b>Research.</b> The site asks the build pipeline for research only. It returns a menu of areas and operations. Nothing is built.</li>
+      <li><b>Scope and quote.</b> The customer ticks what they want. The price is $99 plus $50 for each area, calculated on the server from a price list in the database.</li>
+      <li><b>Pay.</b> Stripe Checkout takes the payment. Stripe then tells the site, and the site checks that message is really from Stripe and that the amount matches the quote.</li>
+      <li><b>Build.</b> The site asks the pipeline to build exactly the chosen scope into a private repository named for that order.</li>
+      <li><b>Deliver.</b> When the build passes its checks, the order becomes ready, the customer is emailed, and the downloads appear in their account.</li>
+    </ol>
+    <p>A background check runs every 30 seconds and moves each open order forward: it looks for finished research, starts a build that could not be started the first time, and notices a build that failed or never finished. That one loop replaces the timers and hand-offs of the first version, and it is the only thing that changes an order's state without a person clicking.</p>
+    <h3>The architecture</h3>
+    <div class="arch" role="img" aria-label="Architecture diagram. The customer uses the site. The site keeps orders in Postgres, takes payment through Stripe and sends email through Amazon SES. It reaches the build pipeline in n8n through two protected requests. The pipeline writes code to a private GitHub repository, where automated checks run and package the result.">
+      <div class="arch-tier"><span>Customer</span>
+        <div class="arch-row">
+          <div class="arch-box">Browser<small>sign in by emailed link, order, download</small></div>
+        </div>
+      </div>
+      <div class="arch-link">uses</div>
+      <div class="arch-tier"><span>The site</span>
+        <div class="arch-row">
+          <div class="arch-box">Web application<small>TypeScript, server-rendered pages, about 1,350 lines</small></div>
+          <div class="arch-box">Postgres<small>users, sessions, orders, order events, Stripe events</small></div>
+        </div>
+      </div>
+      <div class="arch-link">calls</div>
+      <div class="arch-tier"><span>Outside services</span>
+        <div class="arch-row">
+          <div class="arch-box">Stripe<small>checkout, signed payment notices, refunds</small></div>
+          <div class="arch-box">Amazon SES<small>sign-in links, ready and problem emails</small></div>
+        </div>
+      </div>
+      <div class="arch-link">two protected requests</div>
+      <div class="arch-tier"><span>Build</span>
+        <div class="arch-row">
+          <div class="arch-box">Build pipeline<small>n8n on my own server: research, then build</small></div>
+          <div class="arch-box">Delivery workflow<small>returns three files, for that order's repository only</small></div>
+        </div>
+      </div>
+      <div class="arch-link">pushes to</div>
+      <div class="arch-tier"><span>Output</span>
+        <div class="arch-row">
+          <div class="arch-box">GitHub<small>one private repository per order</small></div>
+          <div class="arch-box">Automated checks<small>build, test, package</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="money">
+  <div class="container">
+    <div class="section-label">Handling money</div>
+    <h2>The parts that only matter when something goes wrong</h2>
+    <p>Most of the second version's code is not the happy path. It is the answer to "what if" for each step that touches money or a stranger's inbox. Each item below has an automated test.</p>
+    <div class="cards">
+      <div class="card"><h4>The price cannot be set by the browser</h4><p>The quote is calculated on the server and stored. When Stripe reports a payment, the amount is compared with the stored quote. If they differ, the order is flagged and nothing is built.</p></div>
+      <div class="card"><h4>A payment notice is handled once</h4><p>Stripe can send the same notice twice. Each one is checked for Stripe's signature and recorded, and a repeat is ignored.</p></div>
+      <div class="card"><h4>A failed build tells both of us</h4><p>If the pipeline stops or the checks fail, the order moves to "failed", the customer gets a plain email, and I get the step and the error. The first version had no equivalent.</p></div>
+      <div class="card"><h4>Refunds from either side</h4><p>I can refund from the order page, once only. If I refund from Stripe's own dashboard instead, the site hears about it from Stripe and closes the order. I added that after doing exactly this on the first live order.</p></div>
+      <div class="card"><h4>Customers cannot see each other</h4><p>An order and its downloads open only for the account that placed it. The delivery workflow serves files only from a repository named for that order.</p></div>
+      <div class="card"><h4>The sign-in form cannot be used to send spam</h4><p>It emails whatever address is typed in, so it is limited per visitor and for the site as a whole. Research is limited to five requests per account per day, because each one costs me about ten cents.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="container">
+    <div class="section-label">Where it stands</div>
+    <h2>One real payment, and no strangers yet</h2>
+    <ul class="dots">
+      <li><strong>Three orders have gone end to end</strong> on the second version: two in Stripe's test mode and one live, paid with a real card on 3 December 2026. It was a one-area integration for $149. Payment arrived at 12:27, the package was ready to download at 12:33, and it passed its checks on the first attempt.</li>
+      <li><strong>A small build costs me about 40 cents</strong> in model usage.</li>
+      <li><strong>Every order so far is mine.</strong> The site has been open to the public since 3 December 2026. What it has not had yet is an order from someone I have never met, and I will not call it proven until it does.</li>
+      <li><strong>Two things have not happened live.</strong> A refund started from the order page, and a refund notice arriving from Stripe. Both are covered by tests, and the live refund so far was made from Stripe's dashboard.</li>
+      <li><strong>The first version stays off.</strong> Three of its ideas were kept: research before quoting, a fixed price before paying, and a notice to me when something needs a person.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="role">
+  <div class="container">
+    <div class="section-label">What I did</div>
+    <h2>Built it, judged it honestly and built it again</h2>
+    <div class="cards">
+      <div class="card"><h4>First version</h4><p>Designed and built fifteen workflows covering intake, research, quoting, payment and client setup.</p></div>
+      <div class="card"><h4>Review</h4><p>Read every workflow before reusing any of it, found the missing hand-off and the duplicates, and chose to replace it instead of patching it.</p></div>
+      <div class="card"><h4>Second version</h4><p>Designed the order states, the database, the pages, the pricing and the two requests that connect the site to the build pipeline.</p></div>
+      <div class="card"><h4>Payments</h4><p>Stripe Checkout, signed notices, amount checks, refunds, and a separate Stripe account for this product.</p></div>
+      <div class="card"><h4>Operations</h4><p>Hosting on my own server, email delivery, a 30-day log clean-up, terms, privacy and support pages, and the admin pages I run it from.</p></div>
+      <div class="card"><h4>Working with AI</h4><p>I used Claude as a pair programmer for the second version. The design, the decisions about money and risk, and the choice to retire the first version are mine.</p></div>
+    </div>
+    <h3>What is next</h3>
+    <ul class="dots">
+      <li><strong>A first order from a stranger.</strong></li>
+      <li><strong>Record the cost of failed builds.</strong> A build that fails before its checks run is caught, but what it cost me is not yet recorded.</li>
+      <li><strong>Limit builds running at once.</strong> Two paid orders at the same moment both build today. Nothing caps how many run together.</li>
+      <li><strong>Accept an uploaded API description.</strong> Today the customer can only give a link to the documentation.</li>
+    </ul>
+    <h3>Stack</h3>
+    <p class="p-stack">TypeScript, Node.js, Fastify, Postgres, Stripe, Amazon SES, Docker, Caddy, n8n (self-hosted), Claude API. First version: n8n Cloud, Airtable, Notion, Telegram.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="p-next"><a href="/projects/node-pipeline.html">&larr; Node Development Pipeline case study</a><a href="/case-studies.html">All case studies &rarr;</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-links"><a href="mailto:john@velobpa.com">john@velobpa.com</a><a href="https://linkedin.com/in/johndrefahl">LinkedIn</a><a href="https://github.com/Velocity-BPA">GitHub</a></div>
+      <div class="footer-copy">&copy; 2026 John Drefahl</div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/project.js"></script>
+</body>
+</html>

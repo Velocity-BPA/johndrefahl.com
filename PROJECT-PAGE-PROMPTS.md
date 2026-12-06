@@ -10,6 +10,8 @@ Decided 2026-12-01: no case-study page, no screenshots and no documentation of a
 
 Page: `projects/sales-pipeline.html`
 
+Built 2026-12-05, to a different brief from the prompt below. The n8n workflows were found switched off and had never completed a real order, so the page covers both the first version (diagram only, no canvas screenshots) and nodes.velobpa.com, which replaced it. Site screens are a local copy with demo data. The prompt is kept for reference.
+
 ```
 You are adding one project case-study page to johndrefahl.com, John Drefahl's personal resume site.
 
