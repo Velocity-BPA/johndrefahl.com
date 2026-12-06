@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise Treasury Automation: Design Study | John Drefahl</title>
+<meta name="description" content="A design study of settling a large company's internal payments over the XRP Ledger: eight specified workflows, one examined in depth, and the two faults I found when I finally ran its calculation.">
+<meta name="author" content="John Drefahl">
+<link rel="canonical" href="https://johndrefahl.com/projects/treasury.html" />
+<meta property="og:title" content="Enterprise Treasury Automation: Design Study | John Drefahl" />
+<meta property="og:description" content="Eight specified treasury workflows, one examined in depth, and the two faults I found when I ran its calculation." />
+<meta property="og:url" content="https://johndrefahl.com/projects/treasury.html" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://johndrefahl.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/project.css">
+<style>
+.call{font-family:var(--font-mono,ui-monospace,monospace);font-size:12.5px;line-height:1.6;background:var(--bg-secondary,rgba(127,127,127,.08));border:1px solid var(--border,rgba(127,127,127,.25));border-radius:8px;padding:16px 18px;overflow-x:auto;white-space:pre;margin:16px 0 8px;}
+.call-note{font-size:13px;color:var(--text-muted,#777);margin:0 0 24px;}
+</style>
+</head>
+<body>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-name" href="/">jd <span>/ projects / treasury</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-link"><a href="#overview">Overview</a></li>
+      <li class="nav-link"><a href="#eight">Eight workflows</a></li>
+      <li class="nav-link"><a href="#netting">Netting</a></li>
+      <li class="nav-link"><a href="#design">Design</a></li>
+      <li class="nav-link"><a href="#ran">When I ran it</a></li>
+      <li class="nav-link"><a href="#limits">What it is not</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
+      <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="p-back" href="/case-studies.html">&larr; all case studies</a>
+    <div><span class="p-badge">Design study</span></div>
+    <h1 class="p-title">Enterprise treasury automation: a design on paper, and what happened when I ran it</h1>
+    <p class="p-lede">A large company's subsidiaries owe each other money all the time, and settling those debts through banks is slow and costs fees on every transfer. In March 2026 I wrote a detailed design for doing it over the XRP Ledger instead, connected to the finance systems a treasury department already runs. It was a design and nothing more. In December 2026 I ran the one part of it that can be run, and found it was wrong. This page covers both.</p>
+    <dl class="p-facts">
+      <div class="p-fact"><dt>Role</dt><dd>Designer and author</dd></div>
+      <div class="p-fact"><dt>Period</dt><dd>Written March 2026, tested December 2026</dd></div>
+      <div class="p-fact"><dt>Status</dt><dd>Specification. Never connected to a real treasury system. Has never moved money</dd></div>
+      <div class="p-fact"><dt>Scope</dt><dd>Eight workflow designs, one examined here in depth</dd></div>
+    </dl>
+    <div class="p-links">
+      <a class="chip" href="/projects/node-pipeline.html">The integrations it would be built from</a>
+      <a class="chip" href="/John_Drefahl_Resume_2026.docx" download>Resume</a>
+    </div>
+    <div class="toc"><span>On this page:</span><a href="#overview">Overview</a><a href="#eight">The eight workflows</a><a href="#netting">One in depth: netting</a><a href="#design">Design decisions</a><a href="#ran">When I ran it</a><a href="#limits">What it is not</a><a href="#role">What I did</a></div>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <div class="container">
+    <div class="section-label">Overview</div>
+    <h2>Why this exists</h2>
+    <p>At AbbVie I worked on research into cross-border payments over Ripple's network for the finance organisation. The question I took from it was whether a treasury department could move money between its own entities in minutes instead of days, without giving up the controls it is audited on: who approved a payment, who holds the keys, and what the accounting entries are.</p>
+    <p>In March 2026 I wrote that idea down as eight workflows for n8n, the automation platform I build integrations for. Each connects systems a corporate treasury already has, such as SAP, GTreasury, Workday, BlackLine and Coupa, to the XRP Ledger and to RLUSD, a dollar-backed stablecoin issued on it.</p>
+    <p>I want to be exact about what this is. It is a set of specifications. No workflow here has been connected to a real finance system, signed a real transaction or moved a dollar. What is real is the design, one calculation I could run, and what running it taught me.</p>
+    <div class="metrics-grid" style="margin-top:28px">
+      <div class="metric"><div class="metric-value">8</div><div class="metric-label">workflows specified</div></div>
+      <div class="metric"><div class="metric-value">34</div><div class="metric-label">steps in the one examined here</div></div>
+      <div class="metric"><div class="metric-value">2</div><div class="metric-label">faults found when I ran its calculation</div></div>
+      <div class="metric"><div class="metric-value">0</div><div class="metric-label">real payments made</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="eight">
+  <div class="container">
+    <div class="section-label">Part 1</div>
+    <h2>The eight workflows</h2>
+    <p class="surface-kicker">All eight are marked "Spec" in the project's own index</p>
+    <div class="cards">
+      <div class="card"><h4>Cross-border supplier payments</h4><p>An approved invoice in the purchasing system is paid in RLUSD over the ledger, and the payment is recorded back in the accounting system.</p></div>
+      <div class="card"><h4>Liquidity sweep</h4><p>Idle cash reported by the treasury system is moved into a lending vault, and brought back to a bank account when it is needed.</p></div>
+      <div class="card"><h4>Milestone escrow</h4><p>Money for a project milestone is locked on the ledger and released to the vendor when the project system marks the milestone complete.</p></div>
+      <div class="card"><h4>Global contractor payroll</h4><p>Contractors are paid from the HR system, over the ledger where the contractor can receive it and by bank wire where they cannot.</p></div>
+      <div class="card"><h4>Intercompany netting</h4><p>What subsidiaries owe each other is reduced to the fewest payments, settled, and booked in each subsidiary's accounts. This is the one examined below.</p></div>
+      <div class="card"><h4>Reconciliation</h4><p>Ledger transactions are turned into the bank-statement format that reconciliation software already reads, so they match automatically.</p></div>
+      <div class="card"><h4>Currency hedging</h4><p>Foreign-currency exposure reported by the treasury system is hedged at a trading venue, and the hedge is recorded back.</p></div>
+      <div class="card"><h4>Yield on idle cash</h4><p>A cash position is placed in a lending vault and the interest is posted to the general ledger.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="netting">
+  <div class="container">
+    <div class="section-label">Part 2</div>
+    <h2>One in depth: intercompany netting</h2>
+    <p>Netting is simple to state. If the US company owes the German company $1.25 million and the German company owes the US company $800,000, only $450,000 needs to move. With several companies it becomes a puzzle: who should pay whom, and how much, so that everyone ends up exactly where they should, with the fewest transfers.</p>
+    <p>The design includes a small program that solves that puzzle. This is its real output on the example in the repository, trimmed to the parts that matter: six debts between three companies, in three currencies.</p>
+    <div class="call">GROSS MATRIX (USD):
+                   DE02          GB03          US01
+DE02                  —    $99,590.00   $800,000.00
+GB03        $300,000.00             —    $50,600.00
+US01      $1,250,000.00   $500,000.00             —
+
+SETTLEMENT LEGS:
+  LEG-001: US01 → DE02  $650,410.00 USD
+  LEG-002: US01 → GB03  $248,990.00 USD
+
+NETTING STATISTICS:
+  Gross settlement volume:     $3,000,190.00
+  Net settlement required:     $899,400.00
+  Total eliminated:            $2,100,790.00
+  Netting efficiency:          70.02%
+  Gross legs → Net legs:       6 → 2 (66.67% reduction)</div>
+    <p class="call-note">Six transfers totalling $3.0 million become two totalling $899,400. I checked this result by hand: each company's net position after the two payments equals what the six original debts would have left it with.</p>
+    <h3>The workflow around it</h3>
+    <ol class="flow">
+      <li><b>Collect.</b> At month end, read what every subsidiary owes every other from the company's in-house cash system, convert it all to dollars, and reject anything malformed or duplicated.</li>
+      <li><b>Net.</b> Work out the fewest payments that settle everything.</li>
+      <li><b>Route.</b> Decide how each payment travels. A subsidiary that is set up on the ledger is paid in RLUSD. One that is not is paid by bank wire.</li>
+      <li><b>Approve.</b> Send the proposed payments to a named approver and wait for the answer.</li>
+      <li><b>Check, then sign.</b> For each ledger payment, confirm the receiving account can accept RLUSD, that the paying account has the balance, and that both hold a current compliance credential. Then ask the custody service to sign it.</li>
+      <li><b>Settle and confirm.</b> Send the payment and wait for the ledger to confirm it. Bank-wire payments are built in the standard bank message format and submitted to the bank gateway.</li>
+      <li><b>Book.</b> Post the matching accounting entries in each subsidiary's books.</li>
+      <li><b>Record.</b> Produce the netting statement, archive it, write the audit log and notify the treasury team.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="design">
+  <div class="container">
+    <div class="section-label">Part 3</div>
+    <h2>Design decisions</h2>
+    <p>These come from the workflow and its configuration files. They are the part of this project I would stand behind in an interview, because they are the questions an auditor or a treasurer asks first.</p>
+    <div class="cards">
+      <div class="card"><h4>The workflow never holds a key</h4><p>Signing is done by a custody service under a policy. The workflow submits a payment for signing and polls for the answer. If the workflow were compromised, it still could not sign.</p></div>
+      <div class="card"><h4>A person approves before money moves</h4><p>One approver by default, and two above $5 million. An unanswered request escalates after a set number of hours. There is an emergency bypass, and it needs two people.</p></div>
+      <div class="card"><h4>A fallback rail</h4><p>Not every subsidiary can be on the ledger. The example has four companies, and the Singapore one settles by bank wire. The router decides per payment and says why.</p></div>
+      <div class="card"><h4>Compliance is checked per payment</h4><p>Both sides of a ledger payment must hold a current credential. The router also warns before one expires: run on the example today, it flags three companies whose credentials end in 24 days.</p></div>
+      <div class="card"><h4>Accounting cannot be posted twice</h4><p>Each journal entry is checked against what is already posted before it is sent, so a retry after a failure cannot double-book.</p></div>
+      <div class="card"><h4>Limits are data</h4><p>The largest single payment, the dual-approval threshold, how old an exchange rate may be and the smallest amount worth settling are settings, kept outside the workflow.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ran">
+  <div class="container">
+    <div class="section-label">Part 4</div>
+    <h2>What happened when I ran it</h2>
+    <p class="surface-kicker">6 December 2026</p>
+    <p>For nine months this project sat as documents. Its repository carried a badge reading "Production-Ready". Before writing this page I ran the only part that can be run without a bank, a custody service or SAP: the netting calculation. It exists twice, once as a standalone program and once as a step inside the workflow. Both were wrong.</p>
+    <ul class="dots">
+      <li><strong>The workflow's calculation step could not run at all.</strong> One variable was spelled two different ways. The step stops with an error on any input. Nobody had noticed, because the workflow had never been run.</li>
+      <li><strong>The standalone program gave wrong payment amounts.</strong> It printed the right answer for the example above. On other inputs it did not. I tested it on 500 random sets of debts between three and seven companies and checked one rule: after the proposed payments, is every company where its original debts would have left it? It failed 258 of the 500.</li>
+    </ul>
+    <h3>The smallest case that fails</h3>
+    <p>Four companies and four debts: D owes B $500, B owes C $100, D owes A $800, and C owes D $900. Worked out by hand, C should end up paying $800 and D $400, with A receiving $800 and B $400.</p>
+    <div class="call">Before the fix:   C → A  $600     D → A  $200     D → B  $200
+After the fix:    C → A  $800     D → B  $400</div>
+    <p class="call-note">Before the fix, C pays $200 too little and B receives $200 too little. In a real month-end run those would be real shortfalls, booked in two companies' accounts.</p>
+    <h3>Why it was wrong</h3>
+    <p>The program looks for loops, where A owes B, B owes C and C owes A, because money going round a loop need not move at all. It measured every loop first and removed them afterwards. When two loops share a debt, removing the first changes what is left for the second, and the program went on using the stale measurement. It also counted the same loop once for each company in it. The fix measures each loop at the moment it is removed and takes the same amount off every debt in it.</p>
+    <h3>What I changed</h3>
+    <ul class="dots">
+      <li><strong>Both copies of the calculation are fixed</strong>, and a test now runs the pure loop, the four-company case above and 500 random sets against each. All pass.</li>
+      <li><strong>The badge now reads "Specification".</strong></li>
+      <li><strong>The lesson is the one my <a href="/projects/node-pipeline.html">build pipeline audit</a> taught me.</strong> A design that reads as finished, with thousands of lines of specification, is not evidence that it works. The specification here ran to 28 documents and I had not executed one line of it.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="container">
+    <div class="section-label">Part 5</div>
+    <h2>What this is not</h2>
+    <ul class="dots">
+      <li><strong>Not a prototype.</strong> My home page used to call it "a working prototype". It is a specification, and the card now says so.</li>
+      <li><strong>Not connected to anything.</strong> No SAP system, custody service, bank gateway or funded ledger account has been attached to it.</li>
+      <li><strong>Seven of the eight are unexamined.</strong> I tested the netting workflow's calculation. I have not re-read or run the other seven, and after this I assume they contain faults too.</li>
+      <li><strong>The integrations underneath need work.</strong> The workflows are assembled from integrations my pipeline generated. My December audit found about half of that catalog could not load, and the project's own notes say the XRP Ledger integration must be updated before any of this is deployed.</li>
+      <li><strong>The documents were written quickly, with an AI assistant.</strong> The netting repository holds two overlapping sets of the same fourteen documents, 28 files in all, from one day's work. The domain decisions are mine. The volume is not a measure of rigour.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="role">
+  <div class="container">
+    <div class="section-label">What I did</div>
+    <h2>Designed it, then tested my own claim about it</h2>
+    <div class="cards">
+      <div class="card"><h4>Domain</h4><p>Brought the treasury questions from my time at AbbVie: approvals, custody, compliance screening and what the accounting entries must be.</p></div>
+      <div class="card"><h4>Design</h4><p>Eight workflows mapped to the systems a treasury already runs, with a fallback to bank rails wherever the ledger cannot be used.</p></div>
+      <div class="card"><h4>Verification</h4><p>Ran the calculation against a rule it must always satisfy, on 500 random cases, and found it failing more than half of them.</p></div>
+      <div class="card"><h4>Fix</h4><p>Found the cause, corrected both copies, and added a repeatable test that fails on the old code and passes on the new.</p></div>
+      <div class="card"><h4>Correction</h4><p>Changed the repository's status badge and my own home page to say what this is.</p></div>
+      <div class="card"><h4>Working with AI</h4><p>The specifications were drafted with an AI assistant, and so were the test and the fix. Deciding what the system must guarantee, and checking that it does, is my part.</p></div>
+    </div>
+    <h3>What is next</h3>
+    <ul class="dots">
+      <li><strong>Run the netting workflow end to end on test networks</strong>, with a test ledger and stand-ins for the finance systems, before describing it as anything more than a design.</li>
+      <li><strong>Put the same kind of test on the other seven.</strong> Each has a calculation at its centre that can be checked against a rule.</li>
+      <li><strong>Rebuild the integrations it depends on</strong> through the current version of my build pipeline.</li>
+    </ul>
+    <h3>Stack</h3>
+    <p class="p-stack">n8n, JavaScript, Node.js, XRP Ledger, RLUSD. Specified, not connected: SAP, GTreasury, Workday, BlackLine, Coupa, Ripple Custody, SWIFT</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="p-next"><a href="/projects/mcp-servers.html">&larr; MCP servers case study</a><a href="/case-studies.html">All case studies &rarr;</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-links"><a href="mailto:john@velobpa.com">john@velobpa.com</a><a href="https://linkedin.com/in/johndrefahl">LinkedIn</a><a href="https://github.com/Velocity-BPA">GitHub</a></div>
+      <div class="footer-copy">&copy; 2026 John Drefahl</div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/project.js"></script>
+</body>
+</html>

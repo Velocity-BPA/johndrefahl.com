@@ -335,10 +335,11 @@ p:last-child{margin-bottom:0;}
       <h3>Enterprise Treasury Automation</h3>
       <span class="project-date">March 2026 &nbsp;|&nbsp; R&D / Portfolio Project</span>
       <p class="project-lede">A design study of how a large company's finance systems could settle payments over blockchain rails, grown out of research I did with AbbVie's treasury team and conversations with Ripple.</p>
+      <a class="case-cta" href="/projects/treasury.html">See the design study, and what happened when I ran it &rarr;</a>
       <ul>
         <li>Eight workflows are specified, each connecting systems a corporate treasury already runs (SAP, GTreasury, Workday, BlackLine, Coupa) to the XRP Ledger: international supplier payments, moving cash between accounts, milestone-based escrow, contractor payroll, currency hedging, netting payments between subsidiaries, yield on idle cash, and reconciliation</li>
         <li>The design keeps signing keys in a custody service and out of the workflow, screens every counterparty before a payment, and puts an approval step in front of anything that moves money. The netting and hedging workflows also have importable n8n outlines, and netting has a standalone calculator</li>
-        <li>These are specifications, not a running system. None has been connected to a real treasury system or moved real money</li>
+        <li>These are specifications, not a running system. None has been connected to a real treasury system or moved real money. When I ran the netting calculation in December 2026 it gave wrong amounts on more than half of 500 random cases. The design study shows the fault and the fix</li>
       </ul>
       <div class="project-stack">Stack: n8n, Airtable, XRPL, RLUSD, SAP, GTreasury, Workday, BlackLine, Coupa, Alloy, Ripple Custody, BitGo</div>
     </div>
