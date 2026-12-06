@@ -321,13 +321,12 @@ p:last-child{margin-bottom:0;}
     </div>
     <div class="project">
       <h3>Cross-DEX Arbitrage Bot Suite</h3>
-      <span class="project-date">March 2026 &nbsp;|&nbsp; R&D / Portfolio Project</span>
-      <p class="project-lede">A trading research system that watches for the same cryptocurrency being priced differently on different exchanges, and tests whether those gaps could be traded profitably once fees are counted.</p>
+      <span class="project-date">September - October 2025 &nbsp;|&nbsp; R&D / Portfolio Project</span>
+      <p class="project-lede">A trading research system designed to watch for the same cryptocurrency being priced differently on different exchanges, and to test whether those gaps could be traded profitably once fees are counted.</p>
       <ul>
-        <li>Eight workflows check prices across Uniswap, SushiSwap, 1inch, OKX DEX and Kraken every 30 seconds, and simulate trades (paper trading only, no real money) with results tracked in Airtable</li>
-        <li>Because transaction fees on Ethereum change constantly, a fee engine checks them every 15 minutes and raises or lowers the minimum gap worth acting on</li>
-        <li>A learning layer tunes those thresholds against historical data for calm, normal and volatile markets, settling near a 1.5% spread</li>
-        <li>A risk manager reviews the simulated portfolio every five minutes, with a live dashboard on top</li>
+        <li>The main monitor is a 55-step workflow that compares prices across Uniswap, SushiSwap, 1inch, OKX DEX and Kraken. It was built for paper trading only, with no real money</li>
+        <li>Around it are separate workflows for transaction fees, which raise or lower the minimum gap worth acting on, for risk limits on the simulated portfolio, for comparing exchanges, for daily totals and for a dashboard</li>
+        <li>What the records show today: seven live price comparisons from 15 and 16 October 2025, none of which cleared the threshold, and thirteen generated test rows. No simulated trade is on record, and the tables for daily results, risk and tuned thresholds are empty. It is switched off</li>
       </ul>
       <div class="project-stack">Stack: n8n, Airtable, DEX Screener API, 1inch API, Etherscan Gas API V2, Kraken REST API, Bootstrap, Chart.js</div>
     </div>
