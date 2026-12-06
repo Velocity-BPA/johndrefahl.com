@@ -529,6 +529,8 @@ WATCH FOR
 
 ## Enterprise Treasury Automation
 
+Built 2026-12-06 as `projects/treasury.html`, as a design study and not a case study of a running system. All eight workflows are specifications. The page examines intercompany netting, shows the calculator's real output, and reports the two faults found when it was run (the workflow step could not execute; the standalone calculator gave wrong amounts when payment loops shared a debt). Fix and test are in `~/Projects/treasury-netting-fix.patch` for the `n8n-workflows-treasury-ic-netting` repo. The prompt below is kept for reference.
+
 Page: `projects/treasury-automation.html`
 
 ```
