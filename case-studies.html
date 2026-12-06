@@ -8,7 +8,7 @@
 <meta name="author" content="John Drefahl">
 <link rel="canonical" href="https://johndrefahl.com/case-studies.html" />
 <meta property="og:title" content="Case Studies | John Drefahl" />
-<meta property="og:description" content="Project case studies with screens: BIDLINE, a two-sided marketplace, and the Node Development Pipeline, an AI workflow that builds and repairs integrations." />
+<meta property="og:description" content="Project case studies with screens: BIDLINE, a two-sided marketplace, the Node Development Pipeline, an AI workflow that builds and repairs integrations, and the sale-to-delivery pipeline that sells them." />
 <meta property="og:url" content="https://johndrefahl.com/case-studies.html" />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="https://johndrefahl.com/og-image.jpg" />
@@ -25,6 +25,7 @@
     <ul class="nav-links" id="navLinks">
       <li class="nav-link"><a href="#bidline">BIDLINE</a></li>
       <li class="nav-link"><a href="#node-pipeline">Node pipeline</a></li>
+      <li class="nav-link"><a href="#sales-pipeline">Sales pipeline</a></li>
       <li class="nav-link"><a href="/#projects">All projects</a></li>
       <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
       <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
@@ -38,7 +39,7 @@
     <div><span class="p-badge">Case studies</span></div>
     <h1 class="p-title">Case studies</h1>
     <p class="p-lede">The home page lists what I have built. These pages show it: each one walks through a project screen by screen, explains how it works in plain language, and says what it took to build.</p>
-    <div class="toc"><span>On this page:</span><a href="#bidline">BIDLINE</a><a href="#node-pipeline">Node Development Pipeline</a></div>
+    <div class="toc"><span>On this page:</span><a href="#bidline">BIDLINE</a><a href="#node-pipeline">Node Development Pipeline</a><a href="#sales-pipeline">Sale-to-delivery pipeline</a></div>
   </div>
 </header>
 
@@ -76,6 +77,24 @@
         <a href="/projects/node-pipeline.html"><img loading="lazy" src="/projects/node-pipeline/img/repair/repair-loop.jpg" width="2800" height="627" alt="The repair loop on the n8n canvas: steps that wait for the automated checks, read the result, and either finish or fetch the error log, ask for a patch, apply it and try again."></a>
       </div>
       <figcaption><b>The repair loop</b>The part of the workflow that reads a failed build, patches it and tries again.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="sales-pipeline">
+  <div class="container">
+    <div class="section-label">Case study 3</div>
+    <h2><a href="/projects/sales-pipeline.html">Sale-to-delivery pipeline: selling a custom integration with nobody in the loop</a></h2>
+    <p class="surface-kicker">Designer and sole engineer &nbsp;|&nbsp; February 2026 to present &nbsp;|&nbsp; Open to the public with live payments</p>
+    <p>The system around the build pipeline: request, scope, price, payment and delivery. I built it twice. The first version was fifteen workflows that never took a real order. The second is one small application that took a card payment and delivered six minutes later. The page shows both and says plainly why the first one failed.</p>
+    <div class="p-links"><a class="chip" href="/projects/sales-pipeline.html">Read the sale-to-delivery case study &rarr;</a></div>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>nodes.velobpa.com (local copy, demo data)</span></div>
+        <a href="/projects/sales-pipeline.html"><img loading="lazy" src="/projects/sales-pipeline/img/site/scope.jpg" width="2000" height="1389" alt="The scope page of the ordering site with demo data: areas and operations of an API listed with tick boxes, four ticked, and a bar showing 2 areas, 4 operations and a price of 199 dollars."></a>
+      </div>
+      <figcaption><b>Choosing the scope</b>The customer ticks what they want built and sees a fixed price before paying.</figcaption>
     </figure>
   </div>
 </section>
