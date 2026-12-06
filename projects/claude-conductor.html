@@ -52,8 +52,8 @@
     <dl class="p-facts">
       <div class="p-fact"><dt>Role</dt><dd>Designer and sole engineer</dd></div>
       <div class="p-fact"><dt>Period</dt><dd>7 to 16 March 2026</dd></div>
-      <div class="p-fact"><dt>Status</dt><dd>Released at version 1.0.3 under the MIT licence. Development stopped</dd></div>
-      <div class="p-fact"><dt>Scope</dt><dd>124 commits, ten tagged versions, about 3,400 lines of Rust and TypeScript</dd></div>
+      <div class="p-fact"><dt>Status</dt><dd>Released at version 1.0.3 under the MIT licence. Development stopped, apart from one security fix in December 2026</dd></div>
+      <div class="p-fact"><dt>Scope</dt><dd>126 commits, ten tagged versions, about 3,400 lines of Rust and TypeScript</dd></div>
     </dl>
     <div class="p-links">
       <a class="chip" href="https://github.com/Velocity-BPA/claude-conductor" target="_blank" rel="noopener">Source on GitHub</a>
@@ -74,7 +74,7 @@
     <p>The screens on this page are the app's real interface code from the public repository, running with demo profiles and a stand-in for the part that talks to the Mac. I did it that way so that none of my own profiles or keys appear.</p>
     <div class="metrics-grid" style="margin-top:28px">
       <div class="metric"><div class="metric-value">10</div><div class="metric-label">days from first commit to 1.0.3</div></div>
-      <div class="metric"><div class="metric-value">124</div><div class="metric-label">commits</div></div>
+      <div class="metric"><div class="metric-value">124</div><div class="metric-label">commits in those ten days</div></div>
       <div class="metric"><div class="metric-value">10</div><div class="metric-label">tagged versions</div></div>
       <div class="metric"><div class="metric-value">MIT</div><div class="metric-label">licence</div></div>
     </div>
@@ -149,15 +149,17 @@
 <section id="secrets">
   <div class="container">
     <div class="section-label">Part 3</div>
-    <h2>Secrets, and a gap I found writing this page</h2>
+    <h2>Secrets, and a gap I found and fixed writing this page</h2>
     <p>Claude Desktop's own settings file holds every key in plain text. Conductor improves on that for the profiles it saves: a variable marked as a secret goes into the macOS Keychain, the system's encrypted store for passwords, and the saved profile holds an empty placeholder. Exporting a profile to share it therefore does not export its keys.</p>
     <p>The README goes further and says secrets are never written to disk in plain text. Reading the code again for this page, that is not true, and I want to say so here.</p>
     <ul class="dots">
-      <li><strong>What happens.</strong> At launch, Conductor reads the secrets from the Keychain and then writes the settings file that Claude Desktop will read. That file contains the secret values, in plain text, in the profile's data folder. It stays there after the window closes.</li>
+      <li><strong>What happens.</strong> At launch, Conductor reads the secrets from the Keychain and then writes the settings file that Claude Desktop will read. That file contains the secret values, in plain text, in the profile's data folder. Until this month it stayed there after the window closed. On my own Mac, files from October were still in place in December.</li>
       <li><strong>Why.</strong> Claude Desktop reads its servers and their keys from that file and nowhere else. Conductor cannot hand it a key any other way.</li>
       <li><strong>What it means.</strong> The keys are no more exposed than with Claude Desktop alone, which keeps them in the same kind of file. But they are not better protected at rest either, once a profile has been launched. The honest claim is narrower: a saved or exported profile does not contain its secrets.</li>
       <li><strong>A second, smaller gap.</strong> The README lists it as a known limit: a secret typed into a brand new profile is not moved to the Keychain until that profile is edited and saved once more. Until then it sits in the profile file.</li>
-      <li><strong>What I would change.</strong> Correct the README, restrict the launch file so only my own account can read it, and remove it when the window closes.</li>
+      <li><strong>What I changed.</strong> In December 2026 I corrected the README and changed the app. The launch file is now removed when a window is closed from Conductor, or when Conductor sees that it has exited, and it is written again from the Keychain at the next launch. I ran the new build on my Mac: the file appeared at launch and was gone after the window was closed from Conductor.</li>
+      <li><strong>What I got wrong at first.</strong> I assumed the file was readable by other accounts on the machine. When I looked, it was already limited to my own account. The fix now creates it that way from the first moment, but that part closed a much smaller gap than I expected. I say so because the first version of this page overstated it.</li>
+      <li><strong>What is still true.</strong> While a window is open its keys are in a plain-text file, as they are with Claude Desktop alone. If Conductor is not running when a window closes, the file stays until the next launch. Claude Desktop also keeps a settings file of its own in a separate folder, which Conductor does not manage and which I have not examined.</li>
     </ul>
   </div>
 </section>
@@ -167,6 +169,7 @@
     <div class="section-label">Part 4</div>
     <h2>Why development stopped</h2>
     <ul class="dots">
+      <li><strong>A second window cannot sign in.</strong> A profile opened for the first time shows Claude Desktop's sign-in screen. Signing in happens in the browser and ends with a link that hands the result back to the app. macOS delivers that link to the Claude window it treats as the main one, not to the window that asked. So while one window is open, a new profile stays signed out. Conductor cannot change how the Mac routes that link, and this is the limit that matters most in daily use.</li>
       <li><strong>It depends on someone else's app staying the same.</strong> Conductor relies on details of Claude Desktop that nobody promised to keep: where its settings file lives, that it honours a separate data folder, how its processes are named. Claude Desktop is updated often. Each update can break a companion app without warning.</li>
       <li><strong>The cost was open-ended.</strong> Keeping up means retesting after every release of an app I do not control, for a free tool. I decided that time was better spent elsewhere.</li>
       <li><strong>Rough edges that remain.</strong> The app is not signed, so macOS blocks it on first launch until the user clears a flag by hand. It must be built from source. It is tested on the Mac only.</li>
@@ -183,7 +186,7 @@
       <div class="card"><h4>Product</h4><p>Turned an everyday irritation into a small tool with one clear idea: a profile per context, all open at once.</p></div>
       <div class="card"><h4>Desktop engineering</h4><p>A Tauri app: a Rust core for files, processes and the Keychain, and a React interface in TypeScript.</p></div>
       <div class="card"><h4>Process control</h4><p>Launching, finding, focusing and fully closing a multi-process app, worked out through four rounds of fixes.</p></div>
-      <div class="card"><h4>Secrets</h4><p>Keychain storage for saved profiles, with placeholders in the file so a profile can be shared safely.</p></div>
+      <div class="card"><h4>Secrets</h4><p>Keychain storage for saved profiles, with placeholders in the file so a profile can be shared safely. Later found, fixed and documented the gap at launch.</p></div>
       <div class="card"><h4>Release</h4><p>Ten tagged versions in ten days, a README with honest known limits, and an MIT licence.</p></div>
       <div class="card"><h4>What I would do differently</h4><p>Check every security sentence in the README against the code before publishing it. Sign the app. Decide up front how much upkeep a free tool deserves.</p></div>
     </div>
