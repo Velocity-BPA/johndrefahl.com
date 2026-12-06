@@ -334,10 +334,11 @@ p:last-child{margin-bottom:0;}
     <div class="project">
       <h3>Enterprise Treasury Automation</h3>
       <span class="project-date">March 2026 &nbsp;|&nbsp; R&D / Portfolio Project</span>
-      <p class="project-lede">A working prototype of how a large company's finance systems could settle payments over blockchain rails, grown out of research I did with AbbVie's treasury team and conversations with Ripple.</p>
+      <p class="project-lede">A design study of how a large company's finance systems could settle payments over blockchain rails, grown out of research I did with AbbVie's treasury team and conversations with Ripple.</p>
       <ul>
-        <li>Eight workflows connect the systems a corporate treasury already runs (SAP, GTreasury, Workday, BlackLine, Coupa) to the XRP Ledger for international supplier payments, moving cash between accounts, milestone-based escrow, currency hedging, netting payments between subsidiaries, and reconciliation</li>
-        <li>Every payment passes a configurable approval step before it executes, and a full audit trail is kept for compliance review</li>
+        <li>Eight workflows are specified, each connecting systems a corporate treasury already runs (SAP, GTreasury, Workday, BlackLine, Coupa) to the XRP Ledger: international supplier payments, moving cash between accounts, milestone-based escrow, contractor payroll, currency hedging, netting payments between subsidiaries, yield on idle cash, and reconciliation</li>
+        <li>The design keeps signing keys in a custody service and out of the workflow, screens every counterparty before a payment, and puts an approval step in front of anything that moves money. The netting and hedging workflows also have importable n8n outlines, and netting has a standalone calculator</li>
+        <li>These are specifications, not a running system. None has been connected to a real treasury system or moved real money</li>
       </ul>
       <div class="project-stack">Stack: n8n, Airtable, XRPL, RLUSD, SAP, GTreasury, Workday, BlackLine, Coupa, Alloy, Ripple Custody, BitGo</div>
     </div>
