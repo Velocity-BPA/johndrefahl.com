@@ -375,6 +375,8 @@ WATCH FOR
 
 Page: `projects/api-change-monitor.html`
 
+Built 2026-12-06, to a different brief from the prompt below. The workflow ran 15 to 17 February 2026 across 156 integrations and detected nothing, so the page is labelled "First attempt": three canvas screenshots, a table of the 156 records by tier (4, 73, 79; 139 with a stored fingerprint), and the limits. No Airtable screenshot. The prompt is kept for reference.
+
 ```
 You are adding one project case-study page to johndrefahl.com, John Drefahl's personal resume site.
 

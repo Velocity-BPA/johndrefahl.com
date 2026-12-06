@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Change Monitor: A First Attempt | John Drefahl</title>
+<meta name="description" content="A workflow that watched the services behind 156 published integrations for changes that would break them. Screens of the workflow, the three ways it looked for change, and what three days of running did and did not show.">
+<meta name="author" content="John Drefahl">
+<link rel="canonical" href="https://johndrefahl.com/projects/api-change-monitor.html" />
+<meta property="og:title" content="API Change Monitor: A First Attempt | John Drefahl" />
+<meta property="og:description" content="Watching 156 services for breaking changes: the workflow, three ways of detecting change, and what three days of running showed." />
+<meta property="og:url" content="https://johndrefahl.com/projects/api-change-monitor.html" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://johndrefahl.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/project.css">
+<style>
+.rec{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0 8px}
+.rec th,.rec td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border,rgba(127,127,127,.25))}
+.rec th{font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted,#777);font-weight:500}
+.rec td.n{font-family:var(--font-mono,ui-monospace,monospace);white-space:nowrap}
+.rec-wrap{overflow-x:auto}
+.call-note{font-size:13px;color:var(--text-muted,#777);margin:0 0 24px;}
+</style>
+</head>
+<body>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-name" href="/">jd <span>/ projects / api change monitor</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-link"><a href="#overview">Overview</a></li>
+      <li class="nav-link"><a href="#detect">Detecting</a></li>
+      <li class="nav-link"><a href="#score">Scoring</a></li>
+      <li class="nav-link"><a href="#records">The records</a></li>
+      <li class="nav-link"><a href="#limits">Limits</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
+      <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="p-back" href="/case-studies.html">&larr; all case studies</a>
+    <div><span class="p-badge">First attempt</span></div>
+    <h1 class="p-title">API Change Monitor: knowing when someone else's service is about to break your software</h1>
+    <p class="p-lede">I publish integrations: small packages that connect a workflow tool to another company's service. Each one depends on that service's API, which is the set of commands the service accepts. When the company changes its API, my integration breaks, and nobody tells me. In February 2026 I built a workflow to watch for those changes. It ran for three days and found none. This page shows how it works and is plain about how little those three days prove.</p>
+    <dl class="p-facts">
+      <div class="p-fact"><dt>Role</dt><dd>Designer and sole engineer</dd></div>
+      <div class="p-fact"><dt>Period</dt><dd>February 2026</dd></div>
+      <div class="p-fact"><dt>Status</dt><dd>Switched off. It ran from 15 to 17 February 2026</dd></div>
+      <div class="p-fact"><dt>Scope</dt><dd>One workflow of 27 steps, watching 156 integrations</dd></div>
+    </dl>
+    <div class="p-links">
+      <a class="chip" href="/projects/node-pipeline.html">The build pipeline it feeds</a>
+      <a class="chip" href="/John_Drefahl_Resume_2026.docx" download>Resume</a>
+    </div>
+    <div class="toc"><span>On this page:</span><a href="#overview">Overview</a><a href="#detect">Detecting a change</a><a href="#score">Scoring and rebuilding</a><a href="#records">What the records show</a><a href="#limits">Limits</a><a href="#role">What I did</a></div>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <div class="container">
+    <div class="section-label">Overview</div>
+    <h2>A cheap check first, an expensive one only when needed</h2>
+    <p>The workflow runs every three hours and takes the 25 integrations that have gone longest without a check. For each one it fetches a public page that describes the service, reduces that page to a short fingerprint, and compares the fingerprint with the one stored last time. If they match, nothing has changed and the check cost almost nothing. Only when they differ does it ask an AI model to read the change and score how likely it is to break the integration.</p>
+    <p>A score of 60 or more out of 100 was meant to start a rebuild through my <a href="/projects/node-pipeline.html">build pipeline</a>. That last step has never happened, because no change was ever detected.</p>
+    <p>The screens below are the workflow as it exists today in my n8n workspace, switched off. No step was opened and nothing was run to capture them.</p>
+    <div class="metrics-grid" style="margin-top:28px">
+      <div class="metric"><div class="metric-value">156</div><div class="metric-label">integrations checked</div></div>
+      <div class="metric"><div class="metric-value">3</div><div class="metric-label">ways of detecting change</div></div>
+      <div class="metric"><div class="metric-value">3</div><div class="metric-label">days it ran</div></div>
+      <div class="metric"><div class="metric-value">0</div><div class="metric-label">changes detected</div></div>
+    </div>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/api-change-monitor/img/monitor-full.jpg" width="2988" height="714" alt="The whole API change monitor workflow on the n8n canvas. On the left, Every 3 Hours and Manual Trigger lead to Fetch 25 Oldest Checked, Has Projects, and Loop Projects. Each project goes to Extract Project Data and Route by Tier, which fans out to three rows: Fetch API Spec and Hash and Compare for tier one, Fetch Docs Page and Hash and Compare for tier two, Fetch Latest Release and Hash and Compare for tier three. They join at Merge Results and Changed. If changed: Claude Analyze Change, Parse Analysis, Update Airtable Changed, Score 60 or more, then Build Pipeline Payload and Trigger Pipeline, or Log Below Threshold. If not changed: Update Airtable No Change and Continue Loop. Lines run back to Loop Projects.">
+      </div>
+      <figcaption><b>The whole workflow</b>27 steps. A timer on the left, one loop over 25 integrations, three ways to look, and a decision on the right. Click to enlarge.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="detect">
+  <div class="container">
+    <div class="section-label">Part 1</div>
+    <h2>Detecting a change</h2>
+    <p class="surface-kicker">Three tiers &nbsp;|&nbsp; n8n, Airtable, GitHub API</p>
+    <p>Services describe themselves in different ways, so each integration is assigned one of three tiers, from the most reliable source to the least.</p>
+    <ol class="flow">
+      <li><b>Tier 1: the specification.</b> Some services publish a machine-readable description of every command they accept. If that file changes, the API has changed. This is the best signal there is.</li>
+      <li><b>Tier 2: the documentation.</b> Most services have only a documentation page or a change log written for people. The workflow fingerprints that page.</li>
+      <li><b>Tier 3: software releases.</b> Where a service publishes its software on GitHub, the workflow asks for the latest release and fingerprints that.</li>
+    </ol>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/api-change-monitor/img/monitor-detect.jpg" width="1300" height="470" alt="Detail of the detection steps. Three rows, each a fetch step followed by a Hash and Compare step: Fetch API Spec for tier one, Fetch Docs Page for tier two, Fetch Latest Release for tier three. All three join at Merge Results, then a Changed step with true and false outputs.">
+      </div>
+      <figcaption><b>Three ways to look, one answer</b>Whichever tier an integration is on, the result reaching "Changed?" has the same shape: the new fingerprint, the old one, and whether they differ.</figcaption>
+    </figure>
+  </div>
+  <div class="container">
+    <p>A fingerprint here is a hash: a short code calculated from the full text, which changes completely if a single character of the text changes. Storing one short code per integration is enough to answer "is this the same as last time?" without keeping the page itself.</p>
+  </div>
+</section>
+
+<section id="score">
+  <div class="container">
+    <div class="section-label">Part 2</div>
+    <h2>Scoring and rebuilding</h2>
+    <p class="surface-kicker">Claude AI API, the build pipeline</p>
+    <p>A changed fingerprint says something is different. It does not say whether it matters. A corrected spelling and a removed command look the same to a hash. So a change is passed to an AI model, which is asked what changed and how likely it is to break the integration, as a score from 0 to 100. The score and a short summary are saved against the integration.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/api-change-monitor/img/monitor-score.jpg" width="1428" height="500" alt="Detail of the scoring steps. From Changed, the true output leads to Claude Analyze Change, Parse Analysis, Update Airtable Changed and a step named Score 60 or more. Its true output leads to Build Pipeline Payload and Trigger Pipeline version 2.1, then Continue After Pipeline. Its false output leads to Log Below Threshold. From Changed, the false output leads to Update Airtable No Change and Continue Loop.">
+      </div>
+      <figcaption><b>The decision</b>Below 60, the change is logged for me to read. At 60 or above, the workflow prepares a rebuild request and sends it to the build pipeline. This branch has never carried a real change.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="records">
+  <div class="container">
+    <div class="section-label">Part 3</div>
+    <h2>What the records show</h2>
+    <p>Each integration's record holds its tier, the date of its last check, its stored fingerprint and its last score. This is what those records say today.</p>
+    <div class="rec-wrap">
+    <table class="rec">
+      <thead><tr><th>Tier</th><th>Source</th><th>Integrations</th><th>Fingerprint stored</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>Published specification</td><td class="n">4</td><td class="n">4</td></tr>
+        <tr><td class="n">2</td><td>Documentation or change log</td><td class="n">73</td><td class="n">57</td></tr>
+        <tr><td class="n">3</td><td>GitHub releases</td><td class="n">79</td><td class="n">78</td></tr>
+        <tr><td class="n"></td><td><strong>All</strong></td><td class="n"><strong>156</strong></td><td class="n"><strong>139</strong></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="call-note">Last check dates: 149 on 17 February 2026, 6 on 16 February, 1 on 15 February. Every score is 0 and no record is marked as changed.</p>
+    <ul class="dots">
+      <li><strong>Only 4 of 156 had the good signal.</strong> Almost everything was on the two weaker tiers, because most of these services do not publish a specification, or I had not found it.</li>
+      <li><strong>17 integrations have no fingerprint.</strong> For those, the check did not produce one, most of them on the documentation tier. Their records look the same as a clean result: score 0, not changed. That is wrong, because the workflow could not tell. A check that fails should say so.</li>
+      <li><strong>Three days is one baseline, not a test.</strong> The first check of anything can only store a fingerprint. A change can be seen only on a later check. APIs change over weeks and months, so finding nothing in three days says very little.</li>
+      <li><strong>The rebuild path is untested.</strong> No change was detected, so no score was ever produced by the model and no rebuild was ever requested.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="container">
+    <div class="section-label">Part 4</div>
+    <h2>Limits, stated plainly</h2>
+    <ul class="dots">
+      <li><strong>A documentation page is a noisy thing to fingerprint.</strong> Pages carry dates, counters and navigation that change without the API changing. Left running, the documentation tier would likely have raised changes that were not real, and each one costs a model call.</li>
+      <li><strong>A release is not an API change.</strong> Most releases fix bugs. The release tier leans entirely on the model to tell the difference from a short release note.</li>
+      <li><strong>A score is an opinion.</strong> The threshold of 60 was chosen, not measured. I have no set of known breaking changes to test it against.</li>
+      <li><strong>Automatic rebuilds need a gate.</strong> Rebuilding and publishing software because a model read a web page and returned a number is not something I would switch on unattended. A rebuild should produce a proposal that a person approves.</li>
+    </ul>
+    <h3>What I would build now</h3>
+    <p>Test the integration, not the documentation. A small scheduled test that calls each service the way the integration does, and fails when the answer stops matching, detects the only thing that matters: that it broke. The fingerprint approach is still useful as an early warning for the few services with a real specification.</p>
+  </div>
+</section>
+
+<section id="role">
+  <div class="container">
+    <div class="section-label">What I did</div>
+    <h2>Built the watcher, and found out what it could not see</h2>
+    <div class="cards">
+      <div class="card"><h4>Detection</h4><p>Three ways of spotting change, ranked by how far each can be trusted, with one integration assigned to one tier.</p></div>
+      <div class="card"><h4>Cost control</h4><p>A fingerprint comparison first, so the model is called only when something has actually changed.</p></div>
+      <div class="card"><h4>Batching</h4><p>25 integrations every three hours, oldest check first, so the whole catalog is covered in about a day without bursts of requests.</p></div>
+      <div class="card"><h4>Scoring</h4><p>A model reads each change and returns a risk score and a summary, saved against the integration for review.</p></div>
+      <div class="card"><h4>Hand-off</h4><p>A threshold that turns a high score into a rebuild request for the build pipeline.</p></div>
+      <div class="card"><h4>What I would do differently</h4><p>Record a failed check as failed. Test behaviour, not pages. Put a person between a score and a release.</p></div>
+    </div>
+    <h3>Stack</h3>
+    <p class="p-stack">n8n, Claude AI API, Airtable, GitHub API</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="p-next"><a href="/projects/ceo-agent-suite.html">&larr; CEO agent design and rebuild</a><a href="/case-studies.html">All case studies &rarr;</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-links"><a href="mailto:john@velobpa.com">john@velobpa.com</a><a href="https://linkedin.com/in/johndrefahl">LinkedIn</a><a href="https://github.com/Velocity-BPA">GitHub</a></div>
+      <div class="footer-copy">&copy; 2026 John Drefahl</div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/project.js"></script>
+</body>
+</html>
