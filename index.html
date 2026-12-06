@@ -323,10 +323,11 @@ p:last-child{margin-bottom:0;}
       <h3>Cross-DEX Arbitrage Bot Suite</h3>
       <span class="project-date">September - October 2025 &nbsp;|&nbsp; R&D / Portfolio Project</span>
       <p class="project-lede">A trading research system designed to watch for the same cryptocurrency being priced differently on different exchanges, and to test whether those gaps could be traded profitably once fees are counted.</p>
+      <a class="case-cta" href="/projects/arbitrage.html">See the write-up, with screens of the workflows &rarr;</a>
       <ul>
         <li>The main monitor is a 55-step workflow that compares prices across Uniswap, SushiSwap, 1inch, OKX DEX and Kraken. It was built for paper trading only, with no real money</li>
         <li>Around it are separate workflows for transaction fees, which raise or lower the minimum gap worth acting on, for risk limits on the simulated portfolio, for comparing exchanges, for daily totals and for a dashboard</li>
-        <li>What the records show today: seven live price comparisons from 15 and 16 October 2025, none of which cleared the threshold, and thirteen generated test rows. No simulated trade is on record, and the tables for daily results, risk and tuned thresholds are empty. It is switched off</li>
+        <li>I ran it in paper-trading mode for about a week. The results of that week were not kept. What remains is seven live price comparisons from 15 and 16 October 2025, none of which cleared the threshold. It is switched off</li>
       </ul>
       <div class="project-stack">Stack: n8n, Airtable, DEX Screener API, 1inch API, Etherscan Gas API V2, Kraken REST API, Bootstrap, Chart.js</div>
     </div>

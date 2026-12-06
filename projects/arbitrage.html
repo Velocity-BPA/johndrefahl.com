@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cross-DEX Arbitrage Monitor: Research Project | John Drefahl</title>
+<meta name="description" content="A research system that compared the price of the same cryptocurrency across five exchanges and paper-traded the gaps. Screens of the workflows, how the decision is made, and an honest account of what the surviving records show.">
+<meta name="author" content="John Drefahl">
+<link rel="canonical" href="https://johndrefahl.com/projects/arbitrage.html" />
+<meta property="og:title" content="Cross-DEX Arbitrage Monitor: Research Project | John Drefahl" />
+<meta property="og:description" content="Comparing prices across five exchanges and paper-trading the gaps: the workflows, the decision, and what the surviving records show." />
+<meta property="og:url" content="https://johndrefahl.com/projects/arbitrage.html" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://johndrefahl.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/project.css">
+<style>
+.rec{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0 8px}
+.rec th,.rec td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border,rgba(127,127,127,.25))}
+.rec th{font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted,#777);font-weight:500}
+.rec td.n{font-family:var(--font-mono,ui-monospace,monospace);white-space:nowrap}
+.rec-wrap{overflow-x:auto}
+.call-note{font-size:13px;color:var(--text-muted,#777);margin:0 0 24px;}
+</style>
+</head>
+<body>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-name" href="/">jd <span>/ projects / arbitrage</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-link"><a href="#overview">Overview</a></li>
+      <li class="nav-link"><a href="#monitor">The monitor</a></li>
+      <li class="nav-link"><a href="#around">Around it</a></li>
+      <li class="nav-link"><a href="#records">The records</a></li>
+      <li class="nav-link"><a href="#limits">Limits</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
+      <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="p-back" href="/case-studies.html">&larr; all case studies</a>
+    <div><span class="p-badge">Research project</span></div>
+    <h1 class="p-title">Cross-DEX arbitrage monitor: do price gaps between exchanges survive the fees?</h1>
+    <p class="p-lede">The same cryptocurrency often trades at slightly different prices on different exchanges. Buying where it is cheap and selling where it is dear is called arbitrage. The gaps are easy to find. The question is whether anything is left after trading fees and network costs. In the autumn of 2025 I built a system to measure that, using simulated trades and no real money.</p>
+    <dl class="p-facts">
+      <div class="p-fact"><dt>Role</dt><dd>Designer and sole engineer</dd></div>
+      <div class="p-fact"><dt>Period</dt><dd>September to October 2025</dd></div>
+      <div class="p-fact"><dt>Status</dt><dd>Switched off. Paper trading only. It never held or moved real money</dd></div>
+      <div class="p-fact"><dt>Scope</dt><dd>A 55-step monitor, and supporting workflows for fees, risk, analysis and a dashboard</dd></div>
+    </dl>
+    <div class="p-links">
+      <a class="chip" href="/John_Drefahl_Resume_2026.docx" download>Resume</a>
+    </div>
+    <div class="toc"><span>On this page:</span><a href="#overview">Overview</a><a href="#monitor">The monitor</a><a href="#around">The workflows around it</a><a href="#records">What the records show</a><a href="#limits">Limits</a><a href="#role">What I did</a></div>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <div class="container">
+    <div class="section-label">Overview</div>
+    <h2>A measuring instrument, not a trading bot</h2>
+    <p>The system does three things on a timer. It collects the current price of the same asset from five trading venues. It works out, for each pair of venues, what a trade between them would actually leave after fees. And it records what it would have done, as a simulated trade, so the results can be judged later.</p>
+    <p>I ran it in paper-trading mode for about a week in the autumn of 2025. I have to be straight about the outcome: the results of that week were not kept. The database today holds seven live comparisons and nothing else from the run. This page therefore shows how the system works, with the real workflows, and reports only what those seven records say.</p>
+    <p>The screens below are the workflows as they exist today in my n8n workspace, switched off. No node was opened and nothing was run to capture them.</p>
+    <div class="metrics-grid" style="margin-top:28px">
+      <div class="metric"><div class="metric-value">55</div><div class="metric-label">steps in the main monitor</div></div>
+      <div class="metric"><div class="metric-value">5</div><div class="metric-label">trading venues compared</div></div>
+      <div class="metric"><div class="metric-value">7</div><div class="metric-label">live comparisons still on record</div></div>
+      <div class="metric"><div class="metric-value">$0</div><div class="metric-label">real money traded</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="monitor">
+  <div class="container">
+    <div class="section-label">Part 1</div>
+    <h2>The monitor</h2>
+    <p class="surface-kicker">One workflow, 55 steps &nbsp;|&nbsp; n8n, Airtable, public price and fee APIs</p>
+    <p>Read left to right. A timer starts each run. The fan on the left asks every venue for a price at once. Those answers are merged, cleaned and scored in the middle. On the right, the workflow decides whether a gap is worth acting on and records the result.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/arbitrage/img/monitor-full.jpg" width="2780" height="1450" alt="The full monitor workflow on the n8n canvas. On the left a Schedule Trigger and a Parse Pairs step fan out to price requests for OKX DEX, CoinGecko, 1inch, SushiSwap, Uniswap, Kraken and the XRP Ledger, plus a gas price request. The answers merge into Merge All Price Sources, then Normalize All Quotes, Filter Quotes, Enrich Quotes and Score Quote Quality. They are merged with gas data, risk status and a threshold, then pass to Calculate Arbitrage, which leads to Trade Execution and Daily Performance Calculator on one branch and Store ALL Opportunities and Monitoring on the other.">
+      </div>
+      <figcaption><b>The whole monitor</b>Every step from the timer to the stored result. Click to enlarge: the step names are readable at full size.</figcaption>
+    </figure>
+  </div>
+  <div class="container">
+    <h3>Collecting prices</h3>
+    <p>Each venue is asked in its own way, so each has its own request and its own step to read the answer. OKX needs a signed request, which is why its two rows start with a step that builds one. Uniswap's price is read through a public market-data service. A separate branch at the bottom compares the price of XRP on its own ledger with the price of the wrapped version on Ethereum.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/arbitrage/img/monitor-sources.jpg" width="1080" height="684" alt="Detail of the price collection steps. Two rows build signed requests and fetch OKX DEX quotes for WBTC and WETH. Below them, Get Crypto Prices from CoinGecko, Get 1inch Quote for WETH and for WBTC, and Get SushiSwap Price, each followed by a parse step. All feed an eight-input step named Merge All Price Sources, then Normalize All Quotes and a Merge.">
+      </div>
+      <figcaption><b>Price sources</b>Eight inputs arrive in different shapes and leave "Normalize All Quotes" in one. Everything after this step can treat a quote from any venue the same way.</figcaption>
+    </figure>
+  </div>
+  <div class="container">
+    <h3>Deciding</h3>
+    <ol class="flow">
+      <li><b>Filter.</b> Drop quotes that are stale or far out of line with the others. A wrong price looks exactly like an opportunity.</li>
+      <li><b>Enrich.</b> Add what the trade would cost: the venue's fee and the effect of the trade's own size on the price.</li>
+      <li><b>Score.</b> Rate how far each quote can be trusted.</li>
+      <li><b>Add the network fee.</b> Trading on Ethereum costs a fee that changes minute to minute. The current fee and the recommendation from the fee workflow are merged in.</li>
+      <li><b>Add the limits.</b> The current risk status and the current minimum gap are merged in.</li>
+      <li><b>Calculate.</b> For each pair of venues, work out the gap that is left after all of that, and compare it with the minimum.</li>
+      <li><b>Record.</b> Every comparison is stored, including the ones that are skipped and why. A gap that clears the minimum becomes a simulated trade.</li>
+    </ol>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/arbitrage/img/monitor-decision.jpg" width="1410" height="448" alt="Detail of the decision steps. Enrich Quotes and Score Quote Quality feed Merge with Gas Data, alongside Get Current Gas Recommendation. Merge with Risk Data follows, then steps named DEBUG, Test Calculate Arbitrage and Calculate Arbitrage. One branch leads to Trade Execution, Daily Performance Calculator, Store Trade in Airtable and Store Real-Time Opportunity. The other leads to Prepare Opportunity Data, Store ALL Opportunities and Monitoring.">
+      </div>
+      <figcaption><b>The decision</b>Quotes, fees and limits come together, the gap is calculated, and the result is stored. Two steps named "DEBUG" and "Test Calculate Arbitrage" are still in the path: this is a research workflow and it was left as it was when I stopped.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="around">
+  <div class="container">
+    <div class="section-label">Part 2</div>
+    <h2>The workflows around it</h2>
+    <p>The monitor reads three things it does not work out for itself: a recommendation about network fees, the current risk status, and the minimum gap worth acting on. Each comes from a separate, smaller workflow that runs on its own timer and writes its answer to the database.</p>
+  </div>
+  <div class="container-wide">
+    <div class="shots-web-2">
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+          <img data-zoom loading="lazy" src="/projects/arbitrage/img/risk-manager.jpg" width="1568" height="553" alt="The Portfolio Risk Manager workflow. A Schedule Trigger starts two database reads, Get Recent Executed Trades and Get Recent Opportunities. They merge into a Risk Calculation step, then a loop that stores position limits and risk data.">
+        </div>
+        <figcaption><b>Risk manager</b>Reads the recent simulated trades and opportunities, recalculates the limits for the simulated portfolio, and stores them for the monitor to read.</figcaption>
+      </figure>
+      <figure class="shot-web">
+        <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+          <img data-zoom loading="lazy" src="/projects/arbitrage/img/gas-optimizer.jpg" width="1190" height="430" alt="The Gas Threshold Optimizer workflow. A Schedule Trigger starts two database reads, Get Recent Opportunities and Search Gas Records. They merge into a Gas Optimization Analysis step, and the result is stored.">
+        </div>
+        <figcaption><b>Fee optimizer</b>Compares recent opportunities with recent network fees and stores a recommended minimum gap for the monitor to read.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="container">
+    <p>The same pattern is used for the rest: a workflow that compares the venues with each other, one that totals each day, one that sets the minimum gap from past results, one that generates practice data for it, and a small dashboard that reads the database.</p>
+    <p>Keeping these apart from the monitor was the main design decision. The monitor stays fast and simple, because it only reads the latest answers. Each slower calculation can be changed, or switched off, without touching it.</p>
+  </div>
+</section>
+
+<section id="records">
+  <div class="container">
+    <div class="section-label">Part 3</div>
+    <h2>What the records show</h2>
+    <p>This is everything that remains in the database from live running. The times are UTC. "Profit potential" is the figure the monitor recorded for a trade between the two venues, as a percentage. "Minimum" is the gap it required at that moment.</p>
+    <div class="rec-wrap">
+    <table class="rec">
+      <thead><tr><th>When</th><th>Buy on</th><th>Sell on</th><th>Profit potential</th><th>Minimum</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td class="n">15 Oct 05:51</td><td>1inch</td><td>Uniswap</td><td class="n">-0.14%</td><td class="n">0.5%</td><td>Skipped</td></tr>
+        <tr><td class="n">15 Oct 06:10</td><td>1inch</td><td>Uniswap</td><td class="n">0.00%</td><td class="n">0.5%</td><td>Skipped</td></tr>
+        <tr><td class="n">15 Oct 17:39</td><td>1inch</td><td>OKX DEX</td><td class="n">-0.19%</td><td class="n">0.5%</td><td>Skipped</td></tr>
+        <tr><td class="n">15 Oct 17:45</td><td>1inch</td><td>Kraken</td><td class="n">-0.17%</td><td class="n">0.5%</td><td>Skipped</td></tr>
+        <tr><td class="n">15 Oct 17:47</td><td>1inch</td><td>Kraken</td><td class="n">-0.28%</td><td class="n">0.8%</td><td>Skipped</td></tr>
+        <tr><td class="n">15 Oct 17:53</td><td>1inch</td><td>Kraken</td><td class="n">-0.29%</td><td class="n">0.8%</td><td>Skipped</td></tr>
+        <tr><td class="n">16 Oct 02:28</td><td>1inch</td><td>Uniswap</td><td class="n">-0.27%</td><td class="n">0.8%</td><td>Skipped</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="call-note">Seven rows from 15 and 16 October 2025. The database also holds thirteen generated practice rows, which are not results and are left out.</p>
+    <ul class="dots">
+      <li><strong>In none of the seven was there anything to gain.</strong> The best was exactly zero and the rest were negative. The monitor skipped all of them, which is what it should do.</li>
+      <li><strong>The minimum moved.</strong> It rose from 0.5% to 0.8% within two minutes on the evening of 15 October. The bar the monitor applied was being recalculated as it ran, not fixed.</li>
+      <li><strong>Seven rows are not a finding.</strong> I cannot report a win rate, a profit figure or a tuned threshold from that week, because those tables are empty now. An earlier version of my home page quoted figures for this project. I have removed them, because I cannot show where they came from.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="container">
+    <div class="section-label">Part 4</div>
+    <h2>Limits, stated plainly</h2>
+    <ul class="dots">
+      <li><strong>A timer is far too slow for real arbitrage.</strong> Real gaps on these venues are closed within seconds by programs built for speed. A workflow that looks on a timer sees what is left, and the records above are consistent with that: nothing.</li>
+      <li><strong>A simulated trade always succeeds at the quoted price.</strong> A real one may not. Someone else can trade first, and the price can move while the trade is in flight. Paper results would overstate real ones.</li>
+      <li><strong>Practice data is not a market.</strong> One workflow exists to generate practice history for the workflow that sets the minimum gap. Whatever was tuned on that says little about real prices.</li>
+      <li><strong>I did not keep the evidence.</strong> A week of results that cannot be shown is, for a reader, the same as no results. Results belong somewhere that outlives the experiment.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="role">
+  <div class="container">
+    <div class="section-label">What I did</div>
+    <h2>Built the instrument, and learned what it could not measure</h2>
+    <div class="cards">
+      <div class="card"><h4>Data collection</h4><p>Connected five trading venues and several reference sources, each with a different interface, and brought their answers into one common shape.</p></div>
+      <div class="card"><h4>Cost model</h4><p>Counted venue fees, the trade's own effect on the price and the live network fee before calling anything a gap.</p></div>
+      <div class="card"><h4>Structure</h4><p>Kept the fast loop simple and moved the slower calculations into separate workflows that hand it their latest answer.</p></div>
+      <div class="card"><h4>Safety</h4><p>Paper trading only. The monitor asks for prices and quotes. It has no step that sends an order to an exchange.</p></div>
+      <div class="card"><h4>Records</h4><p>Stored every comparison with the reason it was skipped, so a decision could be checked afterwards.</p></div>
+      <div class="card"><h4>What I would do differently</h4><p>Keep the results, test the thresholds on real history only, and state at the start what result would count as "no".</p></div>
+    </div>
+    <h3>Stack</h3>
+    <p class="p-stack">n8n, Airtable, DEX Screener API, 1inch API, OKX DEX API, Etherscan Gas API, Kraken REST API, CoinGecko API, XRP Ledger</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="p-next"><a href="/projects/treasury.html">&larr; Treasury design study</a><a href="/case-studies.html">All case studies &rarr;</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-links"><a href="mailto:john@velobpa.com">john@velobpa.com</a><a href="https://linkedin.com/in/johndrefahl">LinkedIn</a><a href="https://github.com/Velocity-BPA">GitHub</a></div>
+      <div class="footer-copy">&copy; 2026 John Drefahl</div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/project.js"></script>
+</body>
+</html>
