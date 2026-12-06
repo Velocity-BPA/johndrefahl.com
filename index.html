@@ -312,6 +312,7 @@ p:last-child{margin-bottom:0;}
       <h3>API Change Monitor</h3>
       <span class="project-date">February 2026 &nbsp;|&nbsp; Velocity BPA</span>
       <p class="project-lede">162 published integrations will break as the services behind them change. This was my first attempt at watching for that.</p>
+      <a class="case-cta" href="/projects/api-change-monitor.html">See the write-up, with screens of the workflow &rarr;</a>
       <ul>
         <li>Three ways of detecting change, one per integration: comparing the service's published API specification, checking whether its documentation has changed, or tracking its software releases on GitHub</li>
         <li>Claude scores each change from 0 to 100 for how likely it is to break the integration, and a score of 60 or above is meant to start a rebuild through the build pipeline</li>
