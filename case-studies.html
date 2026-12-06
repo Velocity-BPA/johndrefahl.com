@@ -32,6 +32,7 @@
       <li class="nav-link"><a href="#arbitrage">Arbitrage</a></li>
       <li class="nav-link"><a href="#ceo-agent">CEO agent</a></li>
       <li class="nav-link"><a href="#api-change-monitor">API monitor</a></li>
+      <li class="nav-link"><a href="#claude-conductor">Conductor</a></li>
       <li class="nav-link"><a href="/#projects">All projects</a></li>
       <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
       <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
@@ -45,7 +46,7 @@
     <div><span class="p-badge">Case studies</span></div>
     <h1 class="p-title">Case studies</h1>
     <p class="p-lede">The home page lists what I have built. These pages show it: each one walks through a project screen by screen, explains how it works in plain language, and says what it took to build.</p>
-    <div class="toc"><span>On this page:</span><a href="#bidline">BIDLINE</a><a href="#node-pipeline">Node Development Pipeline</a><a href="#sales-pipeline">Sale-to-delivery pipeline</a><a href="#mcp-servers">MCP servers</a><a href="#treasury">Treasury design study</a><a href="#arbitrage">Arbitrage monitor</a><a href="#ceo-agent">CEO agent</a><a href="#api-change-monitor">API change monitor</a></div>
+    <div class="toc"><span>On this page:</span><a href="#bidline">BIDLINE</a><a href="#node-pipeline">Node Development Pipeline</a><a href="#sales-pipeline">Sale-to-delivery pipeline</a><a href="#mcp-servers">MCP servers</a><a href="#treasury">Treasury design study</a><a href="#arbitrage">Arbitrage monitor</a><a href="#ceo-agent">CEO agent</a><a href="#api-change-monitor">API change monitor</a><a href="#claude-conductor">Claude Conductor</a></div>
   </div>
 </header>
 
@@ -175,6 +176,24 @@
         <a href="/projects/api-change-monitor.html"><img loading="lazy" src="/projects/api-change-monitor/img/monitor-full.jpg" width="2988" height="714" alt="The API change monitor workflow on the n8n canvas: a timer, a loop over 25 integrations, three rows of fetch and compare steps, and a scoring branch that can request a rebuild."></a>
       </div>
       <figcaption><b>The monitor</b>27 steps: look three ways, compare, and score only what changed.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="claude-conductor">
+  <div class="container">
+    <div class="section-label">Open source</div>
+    <h2><a href="/projects/claude-conductor.html">Claude Conductor: several separate Claude Desktop windows, each with its own tools</a></h2>
+    <p class="surface-kicker">Designer and sole engineer &nbsp;|&nbsp; March 2026 &nbsp;|&nbsp; Released at 1.0.3, development stopped</p>
+    <p>A small Mac app, written in Rust and TypeScript, that runs several fully separate Claude Desktop windows at once, each with its own tool connections. The page shows the app, how it launches and tracks each window, a gap in its handling of secrets that I found while writing it up, and why I stopped.</p>
+    <div class="p-links"><a class="chip" href="/projects/claude-conductor.html">Read the Claude Conductor write-up &rarr;</a></div>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Claude Conductor 1.0.3, demo profiles</span></div>
+        <a href="/projects/claude-conductor.html"><img loading="lazy" src="/projects/claude-conductor/img/profiles.jpg" width="2200" height="1200" alt="The Conductor profiles screen with four profiles, two of them running with Focus and Kill buttons and two with Launch buttons."></a>
+      </div>
+      <figcaption><b>Profiles</b>One profile per context, several open at once.</figcaption>
     </figure>
   </div>
 </section>
