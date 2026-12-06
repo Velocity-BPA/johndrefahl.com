@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCP Servers: Project Case Study | John Drefahl</title>
+<meta name="description" content="Twelve MCP servers that let an AI assistant operate a one-person software business: cloud infrastructure, code, workflows, records and a vector database. What each does, how they are limited, and a record of a real working session.">
+<meta name="author" content="John Drefahl">
+<link rel="canonical" href="https://johndrefahl.com/projects/mcp-servers.html" />
+<meta property="og:title" content="MCP Servers: Project Case Study | John Drefahl" />
+<meta property="og:description" content="Twelve connectors that let an AI assistant operate my business systems, and what a real working session with them looks like." />
+<meta property="og:url" content="https://johndrefahl.com/projects/mcp-servers.html" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://johndrefahl.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/project.css">
+<style>
+.call{font-family:var(--font-mono,ui-monospace,monospace);font-size:12.5px;line-height:1.6;background:var(--bg-secondary,rgba(127,127,127,.08));border:1px solid var(--border,rgba(127,127,127,.25));border-radius:8px;padding:16px 18px;overflow-x:auto;white-space:pre;margin:16px 0 8px;}
+.call-note{font-size:13px;color:var(--text-muted,#777);margin:0 0 24px;}
+</style>
+</head>
+<body>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-name" href="/">jd <span>/ projects / mcp servers</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-link"><a href="#overview">Overview</a></li>
+      <li class="nav-link"><a href="#servers">The servers</a></li>
+      <li class="nav-link"><a href="#design">Design rules</a></li>
+      <li class="nav-link"><a href="#session">A real session</a></li>
+      <li class="nav-link"><a href="#gaps">What is wrong</a></li>
+      <li class="nav-link"><a href="#how">How it works</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
+      <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="p-back" href="/case-studies.html">&larr; all case studies</a>
+    <div><span class="p-badge">Case study</span></div>
+    <h1 class="p-title">MCP servers: letting an AI assistant operate the business, not just talk about it</h1>
+    <p class="p-lede">An AI assistant can explain how to deploy a website. It cannot deploy one unless something gives it hands. MCP, the Model Context Protocol, is the open standard for that: a small program, called a server, that offers the assistant a set of named tools it is allowed to use. I have written twelve of them, one for each system my business runs on. This page describes them and shows what a working session with them looks like.</p>
+    <dl class="p-facts">
+      <div class="p-fact"><dt>Role</dt><dd>Designer and sole engineer</dd></div>
+      <div class="p-fact"><dt>Period</dt><dd>February 2026 to present</dd></div>
+      <div class="p-fact"><dt>Status</dt><dd>In daily use. Eight servers connected at the time of writing, four built and not connected</dd></div>
+      <div class="p-fact"><dt>Scope</dt><dd>Twelve servers in TypeScript and JavaScript, their tool design, limits and upkeep</dd></div>
+    </dl>
+    <div class="p-links">
+      <a class="chip" href="/projects/node-pipeline.html">Built with them: the Node Development Pipeline</a>
+      <a class="chip" href="/projects/sales-pipeline.html">Built with them: the sale-to-delivery site</a>
+      <a class="chip" href="/John_Drefahl_Resume_2026.docx" download>Resume</a>
+    </div>
+    <div class="toc"><span>On this page:</span><a href="#overview">Overview</a><a href="#servers">The servers</a><a href="#design">Design rules</a><a href="#session">A real session</a><a href="#gaps">What is wrong today</a><a href="#how">How it works</a><a href="#role">What I did</a></div>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <div class="container">
+    <div class="section-label">Overview</div>
+    <h2>One server per system, each with a narrow job</h2>
+    <p>I run a one-person software company. The work is spread across a dozen systems: cloud hosting, source code, automation workflows, a database of projects and invoices, a package registry, a vector database. Each has its own console, its own login and its own way of doing things.</p>
+    <p>Each server on this page wraps one of those systems and exposes it as tools with plain names, such as "list workflows", "get job logs" or "upload file". The assistant, Claude in my case, reads the list of tools, decides which to call, and gets structured results back. I direct the work, and for anything that changes something the assistant stops and asks me first.</p>
+    <p>The numbers below were counted for this page on 6 December 2026, from the repositories and from the tools connected in the working session described further down. The source code is private, so this page has no screenshots of it. It shows a real call and its real result instead.</p>
+    <div class="metrics-grid" style="margin-top:28px">
+      <div class="metric"><div class="metric-value">12</div><div class="metric-label">servers written</div></div>
+      <div class="metric"><div class="metric-value">8</div><div class="metric-label">connected at the time of writing</div></div>
+      <div class="metric"><div class="metric-value">277</div><div class="metric-label">tools across those eight</div></div>
+      <div class="metric"><div class="metric-value">Feb 2026</div><div class="metric-label">first four servers created, on the same day</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="servers">
+  <div class="container">
+    <div class="section-label">Part 1</div>
+    <h2>The servers</h2>
+    <p class="surface-kicker">Tool counts are the number of tools each server offered in the session this page was written from</p>
+    <h3>Connected and in use</h3>
+    <div class="cards">
+      <div class="card"><h4>AWS infrastructure &nbsp;|&nbsp; 88 tools</h4><p>Storage, content delivery, DNS, email sending, virtual servers, serverless functions, logs, alarms, permissions and cost. Most tools read. The ones that change something are specific: upload this file, add this DNS record, open this port.</p></div>
+      <div class="card"><h4>Business records &nbsp;|&nbsp; 45 tools</h4><p>Projects, clients, invoices, time entries, leads and an approvals queue, held in Airtable. The tools are named for the business, such as "log time", "get revenue report" and "approve item", and not for the database underneath.</p></div>
+      <div class="card"><h4>n8n workflows &nbsp;|&nbsp; 44 tools</h4><p>List, read, export and edit automation workflows, read their run history, and manage their settings. One server, connected twice, to two separate n8n instances.</p></div>
+      <div class="card"><h4>GitHub &nbsp;|&nbsp; 42 tools</h4><p>Repositories, files, branches, pull requests, releases, and the automated checks: list runs, read job logs, re-run. This is how a failed build gets diagnosed without opening a browser.</p></div>
+      <div class="card"><h4>Claude agents &nbsp;|&nbsp; 20 tools</h4><p>Lets the assistant hand work to other model calls: batches, a generate-critique-refine chain, saved templates. It includes its own cost controls: an estimate before running, a usage summary and a budget limit.</p></div>
+      <div class="card"><h4>npm statistics &nbsp;|&nbsp; 19 tools</h4><p>Downloads, versions, dependencies and known vulnerabilities for published packages. I use it to see which of my 162 published integrations are being installed.</p></div>
+      <div class="card"><h4>Vector database &nbsp;|&nbsp; 16 tools</h4><p>Search, read and manage collections in Qdrant, the database that holds the build pipeline's memory of past builds.</p></div>
+      <div class="card"><h4>Production database, read only &nbsp;|&nbsp; 3 tools</h4><p>List tables, describe a table, run a query. It connects with a database role that can only read, and it has no tool that writes or changes structure. That is by design, and it is the smallest server here.</p></div>
+    </div>
+    <h3>Built, not connected at the time of writing</h3>
+    <ul class="dots">
+      <li><strong>Stripe.</strong> Products, prices, customers and subscriptions.</li>
+      <li><strong>Notion.</strong> Documentation pages and runbooks.</li>
+      <li><strong>Dropbox.</strong> Files.</li>
+      <li><strong>DocuSeal.</strong> Document signing. The newest, from August 2026.</li>
+    </ul>
+    <p>I am not giving tool counts for these four, because I did not have them connected to count.</p>
+  </div>
+</section>
+
+<section id="design">
+  <div class="container">
+    <div class="section-label">Part 2</div>
+    <h2>Design rules I settled on</h2>
+    <p>The protocol makes it easy to wrap an API and call it done. These are the choices that made the servers safe and useful enough to rely on.</p>
+    <div class="cards">
+      <div class="card"><h4>A server can be given less power than I have</h4><p>The production database server cannot write. The GitHub server's access cannot delete a repository: when five test repositories had to go on 5 December 2026, its request was refused, and I deleted them myself from my own terminal. That is the outcome I want.</p></div>
+      <div class="card"><h4>Tools are named for the job</h4><p>"Get pipeline health" and "list monitored projects" tell the assistant what a tool is for. A generic "run query" tool would work, and would need the assistant to know my table layout to use it.</p></div>
+      <div class="card"><h4>Narrow tools for anything that changes something</h4><p>The AWS server has "add or update a DNS record" and "open ports on this server". It has no "run any AWS command". A narrow tool can be reviewed at a glance when it asks to run.</p></div>
+      <div class="card"><h4>An identity check on servers that hold credentials</h4><p>The AWS and n8n servers each have a "who am I" tool, so the first call in a session can confirm which account and which instance it is about to touch.</p></div>
+      <div class="card"><h4>One server, several connections</h4><p>The n8n server is connected twice under two different names, each to a separate n8n instance that must not be confused with the other.</p></div>
+      <div class="card"><h4>Spending has a meter</h4><p>The server that starts other model calls can estimate a cost first, keeps a running total, and can be given a budget limit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="session">
+  <div class="container">
+    <div class="section-label">Part 3</div>
+    <h2>A real session: taking a product live</h2>
+    <p class="surface-kicker">3 to 6 December 2026 &nbsp;|&nbsp; Claude, working through these servers, with me approving</p>
+    <p>Between 3 and 6 December 2026 I took a product from private preview to live payments: <a href="/projects/sales-pipeline.html">nodes.velobpa.com</a>, which sells integrations built by my <a href="/projects/node-pipeline.html">build pipeline</a>. I did it in one long working session with Claude. This is what the servers were used for. Every item is from that session's record.</p>
+    <ol class="flow">
+      <li><b>Shipping files to the server.</b> Each change to the site or to a server script was uploaded to storage through the AWS server, which then issued a short-lived link. The server pulled the file from that link and checked its checksum before installing it.</li>
+      <li><b>Diagnosing builds.</b> When a build's automated checks failed, the GitHub server listed the runs, picked the failed job and returned its log, and the fix was made from what the log said.</li>
+      <li><b>Auditing old automation.</b> The n8n server read the structure of twenty retired workflows so I could decide whether to switch them back on. That audit became the first half of the sale-to-delivery case study.</li>
+      <li><b>Checking the books.</b> The business-records server returned the revenue report and the list of custom builds. That is how I confirmed the earlier sales system had only ever processed my own test order.</li>
+      <li><b>Confirming a clean-up.</b> After I deleted the test repositories by hand, the GitHub server listed what was left, to confirm all five were gone.</li>
+    </ol>
+    <h3>One call, as it happened</h3>
+    <p>This is a real call from that session and the result it returned, unedited. The repository is public, which is why I can show it. The assistant asked the GitHub server about a repository:</p>
+    <div class="call">get_repo
+  owner: "Velocity-BPA"
+  repo:  "claude-conductor"</div>
+    <div class="call">{
+  "name": "claude-conductor",
+  "full_name": "Velocity-BPA/claude-conductor",
+  "description": "🎼 Multi-profile launcher and manager for Claude Desktop — run isolated instances with different MCP configs from a menu bar GUI",
+  "private": false,
+  "url": "https://github.com/Velocity-BPA/claude-conductor",
+  "clone_url": "https://github.com/Velocity-BPA/claude-conductor.git",
+  "default_branch": "main",
+  "language": "TypeScript",
+  "stars": 0,
+  "forks": 0,
+  "open_issues": 0,
+  "topics": [],
+  "created": "2026-03-07T11:01:44Z",
+  "updated": "2026-03-16T08:33:15Z"
+}</div>
+    <p class="call-note">The result is small on purpose. GitHub's own answer to this question is many times longer. The server keeps the fourteen fields that matter and drops the rest, so the assistant spends its attention on the task.</p>
+  </div>
+</section>
+
+<section id="gaps">
+  <div class="container">
+    <div class="section-label">Part 4</div>
+    <h2>What is wrong today</h2>
+    <p>Writing this page meant counting things I had been describing from memory. Some of what I found needs fixing.</p>
+    <ul class="dots">
+      <li><strong>My home page said nine servers.</strong> There are twelve repositories. Eight are connected and four are not, so neither number was right. The card now says twelve.</li>
+      <li><strong>My home page said they are all written in TypeScript.</strong> By GitHub's classification six are, and six are JavaScript. The newer ones are TypeScript and the early ones should be moved over.</li>
+      <li><strong>The n8n server was pointed at the wrong instance for this work.</strong> My new build pipeline runs on my own server. The connection I use for my own workflows still points at the hosted instance I am moving off, so in the session above the new instance had to be operated through its web interface. One more connection fixes it.</li>
+      <li><strong>The n8n identity check is broken.</strong> Its "who am I" tool returned an error when it was called. The tools I used after it worked.</li>
+      <li><strong>Four servers sit unused.</strong> A server that is not connected is not being tested. Either they get connected and used, or they should be retired.</li>
+      <li><strong>No shared test suite.</strong> Each server was tested by using it. The ones I use daily are solid for that reason, and the ones I do not use have no such proof.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="section-label">How it works</div>
+    <h2>From a sentence to a change in a real system</h2>
+    <ol class="flow">
+      <li><b>Connect.</b> When a session starts, each server tells the assistant which tools it has, what each one does and what inputs it takes.</li>
+      <li><b>Ask.</b> I say what I want in plain language, for example "check why the last build failed".</li>
+      <li><b>Choose.</b> The assistant picks a tool and fills in its inputs. Nothing has happened yet.</li>
+      <li><b>Approve.</b> I decide what gets changed. For anything that matters, the assistant says what it is about to do and waits for my answer.</li>
+      <li><b>Run.</b> The server makes the real request to the real system, using credentials that never pass through the conversation.</li>
+      <li><b>Return.</b> The server sends back a trimmed, structured result, and the assistant decides what to do next.</li>
+    </ol>
+    <h3>The architecture</h3>
+    <div class="arch" role="img" aria-label="Architecture diagram. I talk to Claude. Claude calls MCP servers running on my own machine. Each server holds its own credentials and talks to one outside system: AWS, GitHub, n8n, Airtable, npm, Qdrant, the Claude API and a production database.">
+      <div class="arch-tier"><span>Person</span>
+        <div class="arch-row">
+          <div class="arch-box">Me<small>asks in plain language, approves changes</small></div>
+        </div>
+      </div>
+      <div class="arch-link">talks to</div>
+      <div class="arch-tier"><span>Assistant</span>
+        <div class="arch-row">
+          <div class="arch-box">Claude<small>reads the tool list, chooses a tool, reads the result</small></div>
+        </div>
+      </div>
+      <div class="arch-link">calls tools on</div>
+      <div class="arch-tier"><span>MCP servers, on my own machine</span>
+        <div class="arch-row">
+          <div class="arch-box">AWS<small>88 tools</small></div>
+          <div class="arch-box">Business records<small>45 tools</small></div>
+          <div class="arch-box">n8n<small>44 tools, two connections</small></div>
+          <div class="arch-box">GitHub<small>42 tools</small></div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-box">Claude agents<small>20 tools</small></div>
+          <div class="arch-box">npm statistics<small>19 tools</small></div>
+          <div class="arch-box">Vector database<small>16 tools</small></div>
+          <div class="arch-box">Production database<small>3 tools, read only</small></div>
+        </div>
+      </div>
+      <div class="arch-link">each holds its own credentials and reaches one system</div>
+      <div class="arch-tier"><span>The systems</span>
+        <div class="arch-row">
+          <div class="arch-box">Cloud hosting</div>
+          <div class="arch-box">Source code and checks</div>
+          <div class="arch-box">Workflows</div>
+          <div class="arch-box">Records and data</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="role">
+  <div class="container">
+    <div class="section-label">What I did</div>
+    <h2>Wrote them, use them daily, and counted them honestly</h2>
+    <div class="cards">
+      <div class="card"><h4>Design</h4><p>Decided what each server may do, how its tools are named and split, and where it should refuse.</p></div>
+      <div class="card"><h4>Build</h4><p>Twelve servers between February and August 2026, the first four on one day.</p></div>
+      <div class="card"><h4>Limits</h4><p>A read-only database role, restricted access for GitHub, narrow tools for changes, and an identity check before work starts.</p></div>
+      <div class="card"><h4>Upkeep</h4><p>The AWS and n8n servers were last extended in September 2026 as the work needed more of them.</p></div>
+      <div class="card"><h4>Use</h4><p>They are how I audited a catalog of 162 packages, rebuilt the build pipeline and took a product live, all with an assistant doing the legwork.</p></div>
+      <div class="card"><h4>Working with AI</h4><p>The servers exist so that I can work with an assistant on real systems. What it may touch, and what needs my approval, are my decisions.</p></div>
+    </div>
+    <h3>What is next</h3>
+    <ul class="dots">
+      <li><strong>Connect the n8n server to my own instance,</strong> so the build pipeline can be operated the same way as everything else.</li>
+      <li><strong>Fix the n8n identity check.</strong></li>
+      <li><strong>Move the six JavaScript servers to TypeScript,</strong> with a shared test harness.</li>
+      <li><strong>Connect or retire</strong> the four servers that are not in use.</li>
+    </ul>
+    <h3>Stack</h3>
+    <p class="p-stack">Model Context Protocol, TypeScript, JavaScript, Node.js, AWS, GitHub API, n8n API, Airtable API, npm registry, Qdrant, Claude API, PostgreSQL</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="p-next"><a href="/projects/sales-pipeline.html">&larr; Sale-to-delivery case study</a><a href="/case-studies.html">All case studies &rarr;</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-links"><a href="mailto:john@velobpa.com">john@velobpa.com</a><a href="https://linkedin.com/in/johndrefahl">LinkedIn</a><a href="https://github.com/Velocity-BPA">GitHub</a></div>
+      <div class="footer-copy">&copy; 2026 John Drefahl</div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/project.js"></script>
+</body>
+</html>

@@ -154,6 +154,8 @@ WATCH FOR
 
 ## MCP Server Architecture: 9 Production Servers
 
+Built 2026-12-06 as `projects/mcp-servers.html`. Counted for the page: twelve server repositories, eight connected (277 tools), four not connected. No screenshots, because the code is private: the page shows one real call and result. The home page card now says twelve. The prompt below is kept for reference.
+
 Page: `projects/mcp-servers.html`
 
 ```

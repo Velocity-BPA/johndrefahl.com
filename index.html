@@ -282,36 +282,39 @@ p:last-child{margin-bottom:0;}
       <div class="project-links"><a href="https://velobpa.com" target="_blank" rel="noopener">velobpa.com</a></div>
     </div>
     <div class="project">
-      <h3>MCP Server Architecture: 9 Production Servers</h3>
-      <span class="project-date">February 2024 - Present &nbsp;|&nbsp; Velocity BPA</span>
-      <p class="project-lede">MCP (Model Context Protocol) is the open standard that lets an AI assistant like Claude use real software tools. I built nine of these connectors so Claude can operate my business systems directly rather than just talk about them.</p>
+      <h3>MCP Server Architecture: 12 Servers</h3>
+      <span class="project-date">February 2026 - Present &nbsp;|&nbsp; Velocity BPA</span>
+      <p class="project-lede">MCP (Model Context Protocol) is the open standard that lets an AI assistant like Claude use real software tools. I have written twelve of these connectors so Claude can operate my business systems directly rather than just talk about them.</p>
+      <a class="case-cta" href="/projects/mcp-servers.html">See the full case study, with a real working session &rarr;</a>
       <ul>
-        <li>Claude can read and update Airtable, run n8n workflows, manage GitHub repositories, administer AWS, edit Notion, check Stripe, pull npm statistics and work with Dropbox, all through tools I wrote in TypeScript</li>
-        <li>An approval-gate design: Claude acts on its own for routine, well-defined tasks and sends anything ambiguous to me on Telegram for a yes or no</li>
-        <li>A self-hosted AI gateway (OpenClaw) on my own server gives me the full tool set from Telegram on my phone, anywhere, with no dependence on a cloud vendor</li>
+        <li>Eight are connected and in daily use, with 277 tools between them: AWS, GitHub, n8n workflows, business records in Airtable, npm statistics, a vector database, delegated model calls and a read-only production database. Four more (Stripe, Notion, Dropbox, DocuSeal) are built and not connected today</li>
+        <li>Each server is limited on purpose. The database server cannot write, the GitHub server cannot delete a repository, and anything that changes a system is a narrow, named tool</li>
+        <li>They are how I audited a catalog of 162 packages, rebuilt my build pipeline and took a product live in December 2026, with an assistant doing the legwork</li>
       </ul>
-      <div class="project-stack">Stack: MCP (Model Context Protocol), TypeScript, Node.js, Airtable, GitHub API, AWS (S3, CloudFront, Route 53, SES), n8n, Stripe API, Notion API, Dropbox API, npm Registry, OpenClaw</div>
+      <div class="project-stack">Stack: MCP (Model Context Protocol), TypeScript, JavaScript, Node.js, AWS, GitHub API, n8n API, Airtable API, npm Registry, Qdrant, Claude API, PostgreSQL</div>
       <div class="project-links"><a href="https://velobpa.com" target="_blank" rel="noopener">velobpa.com</a></div>
     </div>
     <div class="project">
       <h3>Claude Conductor: Open Source Desktop App</h3>
-      <span class="project-date">2024 - Present &nbsp;|&nbsp; Velocity BPA &nbsp;|&nbsp; github.com/Velocity-BPA/claude-conductor</span>
+      <span class="project-date">March 2026 &nbsp;|&nbsp; Velocity BPA &nbsp;|&nbsp; github.com/Velocity-BPA/claude-conductor</span>
       <p class="project-lede">A free Mac app that fixes an everyday annoyance with Claude Desktop: it can only run one set of tool connections at a time.</p>
       <ul>
         <li>Conductor lets you save named profiles, each with its own set of MCP connections, and run several fully separate Claude Desktop windows side by side, for example one per client or one for development and one for production</li>
         <li>API keys live in the macOS Keychain, never in plain text on disk. Running windows show live status with Focus and Kill buttons, and existing configurations import with one click</li>
         <li>Built with Tauri (Rust and Node.js) and released as open source</li>
+        <li>Development has stopped for now. Claude Desktop itself changes often, and keeping a companion app in step with it stopped being worth the time</li>
       </ul>
       <div class="project-stack">Stack: Tauri, Rust, Node.js, TypeScript, macOS Keychain, MCP (Model Context Protocol)</div>
       <div class="project-links"><a href="https://github.com/Velocity-BPA/claude-conductor" target="_blank" rel="noopener">github.com/Velocity-BPA/claude-conductor</a><a href="https://velobpa.com" target="_blank" rel="noopener">velobpa.com</a></div>
     </div>
     <div class="project">
       <h3>API Change Monitor</h3>
-      <span class="project-date">2024 - Present &nbsp;|&nbsp; Velocity BPA</span>
-      <p class="project-lede">162 published integrations will break as the services behind them change. This system watches all of them and repairs them automatically.</p>
+      <span class="project-date">February 2026 &nbsp;|&nbsp; Velocity BPA</span>
+      <p class="project-lede">162 published integrations will break as the services behind them change. This was my first attempt at watching for that.</p>
       <ul>
-        <li>Three ways of detecting change: comparing each service's published API specification, checking whether its documentation has changed, and tracking its software releases on GitHub</li>
-        <li>Claude scores each change from 0 to 100 for how likely it is to break the integration. Anything at 60 or above triggers an automatic rebuild through the pipeline above, so the catalog stays current without anyone starting the work</li>
+        <li>Three ways of detecting change, one per integration: comparing the service's published API specification, checking whether its documentation has changed, or tracking its software releases on GitHub</li>
+        <li>Claude scores each change from 0 to 100 for how likely it is to break the integration, and a score of 60 or above is meant to start a rebuild through the build pipeline</li>
+        <li>It ran for three days in February 2026 across 156 integrations and recorded no changes, so the rebuild path has never been exercised. It is switched off</li>
       </ul>
       <div class="project-stack">Stack: n8n, Claude AI API, Airtable, GitHub API, AWS SES</div>
       <div class="project-links"><a href="https://velobpa.com" target="_blank" rel="noopener">velobpa.com</a></div>
