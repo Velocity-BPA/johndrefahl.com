@@ -43,6 +43,10 @@ web screenshots in `.browser` frames), how it works, operations, what I did. Col
 and type come from `assets/project.css`, which mirrors the tokens inlined in
 `index.html`; change a token in both.
 
+Every page has a one-line script directly after `<meta charset>` that applies the saved
+theme before the page is drawn. Keep it when copying a page: without it, dark mode
+flashes white on every page load.
+
 Screenshot rules:
 - Demo or staging data only. Never a production tenant.
 - Check every image for real emails, account ids, cloud identifiers and customer
