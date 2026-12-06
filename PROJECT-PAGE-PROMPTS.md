@@ -442,6 +442,8 @@ WATCH FOR
 
 ## Cross-DEX Arbitrage Bot Suite
 
+Built 2026-12-06 as `projects/arbitrage.html`, labelled "Research project". Five canvas images captured from n8n Cloud (canvas only, no node opened, nothing run). John says it ran in paper-trading mode for about a week; the results were not kept, and the page reports only the seven live rows left in the Airtable base. The prompt below is kept for reference.
+
 Page: `projects/arbitrage-research.html`
 
 ```
