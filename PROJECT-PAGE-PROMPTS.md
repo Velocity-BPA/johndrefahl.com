@@ -85,6 +85,8 @@ WATCH FOR
 
 Page: `projects/ceo-agent-suite.html`
 
+Built 2026-12-06, to a different brief from the prompt below. The four March 2026 workflows were found switched off with empty run logs, so the page is labelled "Design and rebuild": canvas screenshots of the agent, approvals and invoice chase, why it never ran, and the five-step daily briefing on the self-hosted n8n that replaced it. One internal address was painted out of the agent image. The prompt is kept for reference.
+
 ```
 You are adding one project case-study page to johndrefahl.com, John Drefahl's personal resume site.
 
