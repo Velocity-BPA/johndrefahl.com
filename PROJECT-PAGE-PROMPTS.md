@@ -309,6 +309,8 @@ WATCH FOR
 
 Page: `projects/claude-conductor.html`
 
+Built 2026-12-06, to a different brief from the prompt below. Labelled "Open source". The three screens are the repository's real React interface run in a browser with demo profiles and a stand-in for the Tauri backend, and the page says so. It reports that secrets are written in plain text to the per-profile launch config, contrary to the README, and that development has stopped. The prompt is kept for reference.
+
 ```
 You are adding one project case-study page to johndrefahl.com, John Drefahl's personal resume site.
 

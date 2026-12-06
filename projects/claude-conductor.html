@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Conductor: Open Source Mac App | John Drefahl</title>
+<meta name="description" content="An open source Mac app that runs several separate Claude Desktop windows side by side, each with its own tool connections. Screens of the app, how it launches and tracks each window, where its secrets handling falls short, and why development stopped.">
+<meta name="author" content="John Drefahl">
+<link rel="canonical" href="https://johndrefahl.com/projects/claude-conductor.html" />
+<meta property="og:title" content="Claude Conductor: Open Source Mac App | John Drefahl" />
+<meta property="og:description" content="An open source Mac app for running several separate Claude Desktop windows at once: how it works, where it falls short, and why development stopped." />
+<meta property="og:url" content="https://johndrefahl.com/projects/claude-conductor.html" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://johndrefahl.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/project.css">
+<style>
+.rec{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0 8px}
+.rec th,.rec td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border,rgba(127,127,127,.25))}
+.rec th{font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted,#777);font-weight:500}
+.rec td.n{font-family:var(--font-mono,ui-monospace,monospace);white-space:nowrap}
+.rec-wrap{overflow-x:auto}
+.call-note{font-size:13px;color:var(--text-muted,#777);margin:0 0 24px;}
+</style>
+</head>
+<body>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-name" href="/">jd <span>/ projects / claude conductor</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-link"><a href="#overview">Overview</a></li>
+      <li class="nav-link"><a href="#app">The app</a></li>
+      <li class="nav-link"><a href="#how">How it works</a></li>
+      <li class="nav-link"><a href="#secrets">Secrets</a></li>
+      <li class="nav-link"><a href="#stopped">Why it stopped</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
+      <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="p-back" href="/case-studies.html">&larr; all case studies</a>
+    <div><span class="p-badge">Open source</span></div>
+    <h1 class="p-title">Claude Conductor: several separate Claude Desktop windows, each with its own tools</h1>
+    <p class="p-lede">Claude Desktop is the Mac app for talking to Claude. It can be connected to outside tools, such as a database or a code repository, but it holds only one set of connections at a time. I work for more than one client, and I do not want one client's database reachable from a conversation about another's. Conductor is a small Mac app I wrote to fix that. I built it in ten days in March 2026 and released it as open source. Development has since stopped, and this page says why.</p>
+    <dl class="p-facts">
+      <div class="p-fact"><dt>Role</dt><dd>Designer and sole engineer</dd></div>
+      <div class="p-fact"><dt>Period</dt><dd>7 to 16 March 2026</dd></div>
+      <div class="p-fact"><dt>Status</dt><dd>Released at version 1.0.3 under the MIT licence. Development stopped</dd></div>
+      <div class="p-fact"><dt>Scope</dt><dd>124 commits, ten tagged versions, about 3,400 lines of Rust and TypeScript</dd></div>
+    </dl>
+    <div class="p-links">
+      <a class="chip" href="https://github.com/Velocity-BPA/claude-conductor" target="_blank" rel="noopener">Source on GitHub</a>
+      <a class="chip" href="/John_Drefahl_Resume_2026.docx" download>Resume</a>
+    </div>
+    <div class="toc"><span>On this page:</span><a href="#overview">Overview</a><a href="#app">The app</a><a href="#how">How it works</a><a href="#secrets">Secrets, and a gap</a><a href="#stopped">Why it stopped</a><a href="#role">What I did</a></div>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <div class="container">
+    <div class="section-label">Overview</div>
+    <h2>One profile per context, all running at once</h2>
+    <p>The connections Claude Desktop uses are called MCP servers. MCP, the Model Context Protocol, is the open standard that lets an AI assistant use real software tools. Claude Desktop reads its list of servers from a single settings file. To change the list you edit that file by hand and restart the app.</p>
+    <p>Conductor replaces that with named profiles. A profile is a name, an icon and a list of servers. Launching a profile opens its own Claude Desktop window with its own settings, its own sign-in and its own history. Several can be open at the same time, and nothing is shared between them.</p>
+    <p>The screens on this page are the app's real interface code from the public repository, running with demo profiles and a stand-in for the part that talks to the Mac. I did it that way so that none of my own profiles or keys appear.</p>
+    <div class="metrics-grid" style="margin-top:28px">
+      <div class="metric"><div class="metric-value">10</div><div class="metric-label">days from first commit to 1.0.3</div></div>
+      <div class="metric"><div class="metric-value">124</div><div class="metric-label">commits</div></div>
+      <div class="metric"><div class="metric-value">10</div><div class="metric-label">tagged versions</div></div>
+      <div class="metric"><div class="metric-value">MIT</div><div class="metric-label">licence</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="app">
+  <div class="container">
+    <div class="section-label">Part 1</div>
+    <h2>The app</h2>
+    <p class="surface-kicker">Tauri, React, TypeScript, Tailwind</p>
+    <p>The main screen is the list of profiles. A running profile is outlined in green and offers Focus, which brings its window to the front, and Kill, which closes it. A stopped profile offers Launch. Profiles can be dragged into order, searched, duplicated, exported to a file and imported from one.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Claude Conductor 1.0.3, demo profiles</span></div>
+        <img data-zoom loading="lazy" src="/projects/claude-conductor/img/profiles.jpg" width="2200" height="1200" alt="The Conductor profiles screen. A title bar reads Conductor version 1.0.3. Four profile cards: Personal and Client Northwind are marked running with Focus and Kill buttons; Development and Production each have a Launch button. Development shows Edit, Duplicate, Export and Delete buttons. A header reads 4 profiles, 2 running, with Import and New Profile buttons.">
+      </div>
+      <figcaption><b>Profiles</b>Two contexts are open and two are not. The Launch button is disabled for a profile that is already running, so the same profile cannot be opened twice.</figcaption>
+    </figure>
+  </div>
+  <div class="container">
+    <h3>Editing a profile</h3>
+    <p>Each server in a profile has a command, its arguments and its environment variables, which is where keys and passwords for that tool go. An existing Claude Desktop setup can be pulled in with one click, so nobody has to retype it.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web" style="max-width:640px;margin-left:auto;margin-right:auto">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Claude Conductor 1.0.3, demo profiles</span></div>
+        <img data-zoom loading="lazy" src="/projects/claude-conductor/img/edit-profile.jpg" width="1056" height="1622" alt="The Edit Profile dialog for a profile named Client Northwind. Fields for icon, name, description and accent colour. Under MCP Servers, with links to Import from Claude Desktop, JSON and Add server, a server named postgres is expanded, showing its command, arguments and an environment variable DATABASE_URL with an empty value. Below, a section headed Keychain secrets shows DATABASE_URL with a padlock, and a note that marked keys are stored in the system keychain and the profile file stores empty placeholders. A second server, tracker, is collapsed and shows 1 secret.">
+      </div>
+      <figcaption><b>A profile's servers</b>The padlock marks a variable as a secret. Its value is kept in the Mac's Keychain, and the saved profile holds only an empty placeholder, which is why the value above is blank.</figcaption>
+    </figure>
+  </div>
+  <div class="container">
+    <h3>What is running</h3>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>Claude Conductor 1.0.3, demo profiles</span></div>
+        <img data-zoom loading="lazy" src="/projects/claude-conductor/img/running.jpg" width="2200" height="840" alt="The Running Instances screen showing two active instances, Personal and Client Northwind, each with a process number, how long it has been running, its number of MCP servers, and Focus and Kill buttons.">
+      </div>
+      <figcaption><b>Running instances</b>Each open window with its process number and how long it has been up. The same count appears in the Mac's menu bar.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="how">
+  <div class="container">
+    <div class="section-label">Part 2</div>
+    <h2>How it works</h2>
+    <p class="surface-kicker">Rust, macOS process tools</p>
+    <p>Claude Desktop is built on Electron, the same foundation as many desktop apps, and Electron apps accept an instruction to keep all their data in a folder of your choosing. That one fact is what makes Conductor possible. Give each profile its own folder and each window is a separate world.</p>
+    <ol class="flow">
+      <li><b>Fetch the secrets.</b> Read the profile's secret values from the Keychain.</li>
+      <li><b>Write the settings.</b> Write a settings file listing the profile's servers into that profile's own data folder.</li>
+      <li><b>Launch.</b> Start Claude Desktop pointed at that folder.</li>
+      <li><b>Find the window's process.</b> One Claude Desktop window is really a family of processes. Conductor finds the parent, which is the one whose command line carries no helper type.</li>
+      <li><b>Show it as running at once.</b> The profile is marked running immediately with a placeholder, and the real process number replaces it when found.</li>
+    </ol>
+    <h3>The hard part was knowing what is alive</h3>
+    <p>Most of the fixes after the first release are about one question: is this window still open? The commit history tells it plainly.</p>
+    <ul class="dots">
+      <li><strong>Closing a window left processes behind.</strong> Stopping the parent did not stop its helpers. The fix was to find every process that mentions the profile's data folder and stop them all.</li>
+      <li><strong>Running profiles vanished from the list.</strong> The app had recorded a short-lived helper's process number, and when the helper exited the profile looked dead. Version 1.0.2 picks the parent process instead.</li>
+      <li><strong>The process library was unreliable for this.</strong> Version 1.0.3 dropped the general-purpose library I had been using on the Mac and asks the operating system's own tools, which answered faster and correctly.</li>
+      <li><strong>Checking too often.</strong> The interface asks for status every three seconds. The clean-up of dead entries now runs at most every five, so the same scan is not repeated for nothing.</li>
+    </ul>
+    <p>One limit remains and is stated in the README: a Claude Desktop window opened from the Dock, outside Conductor, is invisible to it.</p>
+  </div>
+</section>
+
+<section id="secrets">
+  <div class="container">
+    <div class="section-label">Part 3</div>
+    <h2>Secrets, and a gap I found writing this page</h2>
+    <p>Claude Desktop's own settings file holds every key in plain text. Conductor improves on that for the profiles it saves: a variable marked as a secret goes into the macOS Keychain, the system's encrypted store for passwords, and the saved profile holds an empty placeholder. Exporting a profile to share it therefore does not export its keys.</p>
+    <p>The README goes further and says secrets are never written to disk in plain text. Reading the code again for this page, that is not true, and I want to say so here.</p>
+    <ul class="dots">
+      <li><strong>What happens.</strong> At launch, Conductor reads the secrets from the Keychain and then writes the settings file that Claude Desktop will read. That file contains the secret values, in plain text, in the profile's data folder. It stays there after the window closes.</li>
+      <li><strong>Why.</strong> Claude Desktop reads its servers and their keys from that file and nowhere else. Conductor cannot hand it a key any other way.</li>
+      <li><strong>What it means.</strong> The keys are no more exposed than with Claude Desktop alone, which keeps them in the same kind of file. But they are not better protected at rest either, once a profile has been launched. The honest claim is narrower: a saved or exported profile does not contain its secrets.</li>
+      <li><strong>A second, smaller gap.</strong> The README lists it as a known limit: a secret typed into a brand new profile is not moved to the Keychain until that profile is edited and saved once more. Until then it sits in the profile file.</li>
+      <li><strong>What I would change.</strong> Correct the README, restrict the launch file so only my own account can read it, and remove it when the window closes.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="stopped">
+  <div class="container">
+    <div class="section-label">Part 4</div>
+    <h2>Why development stopped</h2>
+    <ul class="dots">
+      <li><strong>It depends on someone else's app staying the same.</strong> Conductor relies on details of Claude Desktop that nobody promised to keep: where its settings file lives, that it honours a separate data folder, how its processes are named. Claude Desktop is updated often. Each update can break a companion app without warning.</li>
+      <li><strong>The cost was open-ended.</strong> Keeping up means retesting after every release of an app I do not control, for a free tool. I decided that time was better spent elsewhere.</li>
+      <li><strong>Rough edges that remain.</strong> The app is not signed, so macOS blocks it on first launch until the user clears a flag by hand. It must be built from source. It is tested on the Mac only.</li>
+    </ul>
+    <p>The source stays public. If the need comes back, the profile idea is sound, and the process handling took real work to get right.</p>
+  </div>
+</section>
+
+<section id="role">
+  <div class="container">
+    <div class="section-label">What I did</div>
+    <h2>Shipped a desktop app, and read my own code critically</h2>
+    <div class="cards">
+      <div class="card"><h4>Product</h4><p>Turned an everyday irritation into a small tool with one clear idea: a profile per context, all open at once.</p></div>
+      <div class="card"><h4>Desktop engineering</h4><p>A Tauri app: a Rust core for files, processes and the Keychain, and a React interface in TypeScript.</p></div>
+      <div class="card"><h4>Process control</h4><p>Launching, finding, focusing and fully closing a multi-process app, worked out through four rounds of fixes.</p></div>
+      <div class="card"><h4>Secrets</h4><p>Keychain storage for saved profiles, with placeholders in the file so a profile can be shared safely.</p></div>
+      <div class="card"><h4>Release</h4><p>Ten tagged versions in ten days, a README with honest known limits, and an MIT licence.</p></div>
+      <div class="card"><h4>What I would do differently</h4><p>Check every security sentence in the README against the code before publishing it. Sign the app. Decide up front how much upkeep a free tool deserves.</p></div>
+    </div>
+    <h3>Stack</h3>
+    <p class="p-stack">Tauri 2, Rust, React, TypeScript, Zustand, Tailwind CSS, macOS Keychain, MCP (Model Context Protocol)</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="p-next"><a href="/projects/api-change-monitor.html">&larr; API change monitor</a><a href="/case-studies.html">All case studies &rarr;</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-links"><a href="mailto:john@velobpa.com">john@velobpa.com</a><a href="https://linkedin.com/in/johndrefahl">LinkedIn</a><a href="https://github.com/Velocity-BPA">GitHub</a></div>
+      <div class="footer-copy">&copy; 2026 John Drefahl</div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/project.js"></script>
+</body>
+</html>
