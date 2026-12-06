@@ -29,6 +29,7 @@
       <li class="nav-link"><a href="#mcp-servers">MCP servers</a></li>
       <li class="nav-link"><a href="#treasury">Treasury</a></li>
       <li class="nav-link"><a href="#arbitrage">Arbitrage</a></li>
+      <li class="nav-link"><a href="#ceo-agent">CEO agent</a></li>
       <li class="nav-link"><a href="/#projects">All projects</a></li>
       <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
       <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
@@ -42,7 +43,7 @@
     <div><span class="p-badge">Case studies</span></div>
     <h1 class="p-title">Case studies</h1>
     <p class="p-lede">The home page lists what I have built. These pages show it: each one walks through a project screen by screen, explains how it works in plain language, and says what it took to build.</p>
-    <div class="toc"><span>On this page:</span><a href="#bidline">BIDLINE</a><a href="#node-pipeline">Node Development Pipeline</a><a href="#sales-pipeline">Sale-to-delivery pipeline</a><a href="#mcp-servers">MCP servers</a><a href="#treasury">Treasury design study</a><a href="#arbitrage">Arbitrage monitor</a></div>
+    <div class="toc"><span>On this page:</span><a href="#bidline">BIDLINE</a><a href="#node-pipeline">Node Development Pipeline</a><a href="#sales-pipeline">Sale-to-delivery pipeline</a><a href="#mcp-servers">MCP servers</a><a href="#treasury">Treasury design study</a><a href="#arbitrage">Arbitrage monitor</a><a href="#ceo-agent">CEO agent</a></div>
   </div>
 </header>
 
@@ -136,6 +137,24 @@
         <a href="/projects/arbitrage.html"><img loading="lazy" src="/projects/arbitrage/img/monitor-full.jpg" width="2780" height="1450" alt="The full arbitrage monitor workflow on the n8n canvas: a timer fans out to price requests for five exchanges, the answers are merged, cleaned and scored, combined with fee and risk data, and a calculation step leads to stored results."></a>
       </div>
       <figcaption><b>The monitor</b>55 steps, from the timer on the left to the stored result on the right.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="ceo-agent">
+  <div class="container">
+    <div class="section-label">Design and rebuild</div>
+    <h2><a href="/projects/ceo-agent-suite.html">Operational Intelligence and CEO Agent Suite: a design that never ran, and the smaller one that does</a></h2>
+    <p class="surface-kicker">Designer and sole engineer &nbsp;|&nbsp; March 2026, rebuilt December 2026 &nbsp;|&nbsp; Design switched off, rebuild switched on</p>
+    <p>A 34-step agent meant to read the inbox, the books and the payment account of a one-person business and report to a phone, with workflows for approvals and unpaid invoices around it. The page shows the real workflows, says plainly that there is no run on record, and shows the five-step daily briefing that has replaced it.</p>
+    <div class="p-links"><a class="chip" href="/projects/ceo-agent-suite.html">Read the CEO agent write-up &rarr;</a></div>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <a href="/projects/ceo-agent-suite.html"><img loading="lazy" src="/projects/ceo-agent-suite/img/approvals.jpg" width="1512" height="800" alt="The approval workflow on the n8n canvas: a timer collects pending approvals and sends a digest to Telegram, and a second row, started by a button, approves them and confirms."></a>
+      </div>
+      <figcaption><b>Approvals</b>Ask on the top row, act on the bottom.</figcaption>
     </figure>
   </div>
 </section>

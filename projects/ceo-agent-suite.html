@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEO Agent Suite: A Design and Its Rebuild | John Drefahl</title>
+<meta name="description" content="An agent designed to run the daily administration of a one-person business and report on Telegram. Screens of the four workflows, why they never ran, and the five-step version that replaced them.">
+<meta name="author" content="John Drefahl">
+<link rel="canonical" href="https://johndrefahl.com/projects/ceo-agent-suite.html" />
+<meta property="og:title" content="CEO Agent Suite: A Design and Its Rebuild | John Drefahl" />
+<meta property="og:description" content="A 34-step agent for the daily administration of a one-person business: the design, why it never ran, and the five-step version that does." />
+<meta property="og:url" content="https://johndrefahl.com/projects/ceo-agent-suite.html" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://johndrefahl.com/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/project.css">
+<style>
+.msg{font-family:var(--font-mono,ui-monospace,monospace);font-size:14px;line-height:1.7;border:1px solid var(--border,rgba(127,127,127,.25));border-left:3px solid var(--accent,#2a7de1);border-radius:6px;padding:16px 20px;margin:18px 0 8px;white-space:pre-line}
+.rec{width:100%;border-collapse:collapse;font-size:14px;margin:18px 0 8px}
+.rec th,.rec td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border,rgba(127,127,127,.25))}
+.rec th{font-family:var(--font-mono,ui-monospace,monospace);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted,#777);font-weight:500}
+.rec td.n{font-family:var(--font-mono,ui-monospace,monospace);white-space:nowrap}
+.rec-wrap{overflow-x:auto}
+.call-note{font-size:13px;color:var(--text-muted,#777);margin:0 0 24px;}
+</style>
+</head>
+<body>
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-name" href="/">jd <span>/ projects / ceo agent</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li class="nav-link"><a href="#overview">Overview</a></li>
+      <li class="nav-link"><a href="#agent">The agent</a></li>
+      <li class="nav-link"><a href="#around">Around it</a></li>
+      <li class="nav-link"><a href="#never">Why it never ran</a></li>
+      <li class="nav-link"><a href="#rebuild">The rebuild</a></li>
+      <li><button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark theme" title="Toggle theme"><span id="themeIcon">&#9788;</span></button></li>
+      <li><button class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">menu</button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="container">
+    <a class="p-back" href="/case-studies.html">&larr; all case studies</a>
+    <div><span class="p-badge">Design and rebuild</span></div>
+    <h1 class="p-title">Operational Intelligence and CEO Agent Suite: a design that never ran, and the smaller one that does</h1>
+    <p class="p-lede">A one-person business has a daily round of small checks: the inbox, unpaid invoices, new leads, the bank balance. In March 2026 I designed an agent to do that round for me and report to my phone. I built it in one day and never ran it for real. This page shows what I built, says why it stayed switched off, and shows the much smaller version I have now put in its place.</p>
+    <dl class="p-facts">
+      <div class="p-fact"><dt>Role</dt><dd>Designer and sole engineer</dd></div>
+      <div class="p-fact"><dt>Period</dt><dd>Designed March 2026. Rebuild started December 2026</dd></div>
+      <div class="p-fact"><dt>Status</dt><dd>The March workflows are switched off and have no recorded run. The rebuild is switched on</dd></div>
+      <div class="p-fact"><dt>Scope</dt><dd>Four workflows and 70 steps in the design. One workflow and five steps in the rebuild</dd></div>
+    </dl>
+    <div class="p-links">
+      <a class="chip" href="https://nodes.velobpa.com" target="_blank" rel="noopener">nodes.velobpa.com</a>
+      <a class="chip" href="/John_Drefahl_Resume_2026.docx" download>Resume</a>
+    </div>
+    <div class="toc"><span>On this page:</span><a href="#overview">Overview</a><a href="#agent">The agent</a><a href="#around">The workflows around it</a><a href="#never">Why it never ran</a><a href="#rebuild">The rebuild</a><a href="#role">What I did</a></div>
+  </div>
+</header>
+
+<main>
+
+<section id="overview">
+  <div class="container">
+    <div class="section-label">Overview</div>
+    <h2>The idea: one message instead of six logins</h2>
+    <p>The design was an agent on a timer. Each run it would read my inbox, my project list, my invoices, my leads and my payment account, hand all of it to an AI model with one question, "what needs John?", and send the answer to Telegram. Urgent money matters would not wait for the summary. Anything needing a yes or no would arrive with a button.</p>
+    <p>I built four workflows for it on 7 March 2026. They are complete on the canvas. They are also switched off, and the two tables they were meant to log every run to are empty. I cannot show a single briefing the March design produced, so this page does not claim it worked.</p>
+    <p>The screens below are the workflows as they exist today in my n8n workspace. No step was opened and nothing was run to capture them. One internal server address has been painted out.</p>
+    <div class="metrics-grid" style="margin-top:28px">
+      <div class="metric"><div class="metric-value">34</div><div class="metric-label">steps in the agent</div></div>
+      <div class="metric"><div class="metric-value">7</div><div class="metric-label">systems it was wired to read or write</div></div>
+      <div class="metric"><div class="metric-value">0</div><div class="metric-label">runs on record</div></div>
+      <div class="metric"><div class="metric-value">5</div><div class="metric-label">steps in the version that replaced it</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="agent">
+  <div class="container">
+    <div class="section-label">Part 1</div>
+    <h2>The agent</h2>
+    <p class="surface-kicker">One workflow, 34 steps &nbsp;|&nbsp; n8n, Claude (Haiku), Outlook, Airtable, Stripe, Notion, Qdrant, Telegram</p>
+    <p>On the canvas the agent is a single line of steps. It is shown here in four rows so the names can be read. Read each row left to right, then go down a row.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/ceo-agent-suite/img/agent-full.jpg" width="1568" height="1332" alt="The CEO agent workflow on the n8n canvas, cut into four rows. Row one: Schedule Trigger, Set Run Context, Get many messages from Outlook, Prepare Email List, Classify All Emails with Haiku, Parse and Log Email Triage, Bulk Log to ZHC Email Log, Query Pending Projects. Below it, a separate short row of three error steps: Log and Notify, Send Telegram Alert, Log to Workflow Log. Row two: Query Overdue Invoices, Query Active Leads, Compile Airtable Pulse, Stripe Financial Pulse, Compile Stripe Data, Notion Tasks Query, Compile All Context, Qdrant Memory Query. Row three: Enrich Context with Memory, CEO Decision Call, Parse CEO Response, Has Financial Flags, which branches to Send Financial Flags Immediate or No Financial Flags, then Merge After Financial Check. Row four: Has Email Drafts, which branches to Create Gmail Drafts or No Email Drafts, then Merge After Draft Check, Execute Airtable Actions, Format Telegram Briefing, Send Telegram Briefing, Log Run to ZHC Workflow Log.">
+      </div>
+      <figcaption><b>The agent, in four rows</b>Gather in rows one and two, decide in row three, act and report in row four. The short row under the first is the error path: if any step fails, it tells me on Telegram and logs the failure.</figcaption>
+    </figure>
+  </div>
+  <div class="container">
+    <h3>What a run was designed to do</h3>
+    <ol class="flow">
+      <li><b>Read the inbox.</b> Fetch recent mail and have a small, cheap AI model sort every message in one request. The sorting is logged.</li>
+      <li><b>Read the books.</b> Pull the projects waiting on me, the invoices past due and the active leads from the business database, and boil them down to a short summary.</li>
+      <li><b>Read the money.</b> Take a reading from the payment account.</li>
+      <li><b>Read the task list.</b> Fetch open tasks from my notes.</li>
+      <li><b>Remember.</b> Look up related notes from earlier runs in a vector database, which is a store that finds past text by meaning. The point was that the agent should not raise the same thing every morning as if it were new.</li>
+      <li><b>Decide.</b> Send all of that to the model in one request and ask for a structured answer: what is urgent, what to draft, what to update, what to tell me.</li>
+      <li><b>Act.</b> Money flags go to Telegram at once. Reply drafts are staged for me to send. Routine record updates are applied.</li>
+      <li><b>Report and log.</b> One briefing goes to Telegram, and the run is written to a log table.</li>
+    </ol>
+    <h3>What I would defend, and what I would not</h3>
+    <ul class="dots">
+      <li><strong>Two model calls, not twenty.</strong> All the mail is sorted in one request and the decision is made in one more. The model is asked for a fixed structure, and a plain code step reads it. That keeps a run cheap and makes its output checkable.</li>
+      <li><strong>The model never sends anything to a client.</strong> In this workflow it can draft, flag and update my own records. A human sends the mail.</li>
+      <li><strong>Every run and every failure was to be logged.</strong> The error path and the two log tables are part of the design, not an afterthought.</li>
+      <li><strong>It is one straight line of 34 steps.</strong> If the notes service is down, the briefing does not arrive at all. Each source should have been able to fail alone.</li>
+      <li><strong>Loose ends show.</strong> The inbox step reads Outlook, and the drafting step is still named "Create Gmail Drafts". That is what a design looks like when it has not met a real week.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="around">
+  <div class="container">
+    <div class="section-label">Part 2</div>
+    <h2>The workflows around it</h2>
+    <p>Two smaller workflows were built the same day to take jobs off the agent, and a fourth, of 11 steps, set up prices in the payment account.</p>
+    <h3>Approvals</h3>
+    <p>Some things should wait for a yes. This workflow has two halves. The top half runs on a timer, collects whatever is waiting for approval and sends one digest to Telegram. The bottom half is what the button in that message calls: it finds everything pending, marks it approved and confirms.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/ceo-agent-suite/img/approvals.jpg" width="1512" height="800" alt="The approval workflow on the n8n canvas, in two rows. Top row: Schedule Trigger, Get Pending Approvals, Check If Any Pending, which branches to Format Approval Digest and Send Telegram Digest, or to a No Pending Projects message. Bottom row: Webhook Approve All, Get All Pending IDs, Batch Approve in Airtable, Patch Records to Completed, Confirm via Telegram.">
+      </div>
+      <figcaption><b>Approvals</b>Ask on the top row, act on the bottom. The design had one button that approved everything at once. I would not ship that today: a single tap should approve one named thing.</figcaption>
+    </figure>
+  </div>
+  <div class="container">
+    <h3>Chasing unpaid invoices</h3>
+    <p>This one finds invoices that are really overdue, has the model write a polite reminder for each, sends it if there is an address on file, logs the attempt and tells me what it did.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>velobpa.app.n8n.cloud</span></div>
+        <img data-zoom loading="lazy" src="/projects/ceo-agent-suite/img/invoice-chase.jpg" width="3068" height="510" alt="The invoice chase workflow on the n8n canvas. Schedule Trigger, Get Overdue Invoices, Filter Actually Overdue, Any Overdue, which branches to No Overdue Invoices or to Draft Chase Email with Haiku, Prepare Email Data, Has Client Email, which branches to Send Chase Email through SES or Flag No Email on File, then Merge After Send, Log Chase Attempt, Compile Summary and Telegram Summary. Five steps carry a red warning triangle.">
+      </div>
+      <figcaption><b>Invoice chase, second version</b>The red triangles are n8n's own warning that a step is missing a setting or a connection. This workflow would not run as it stands. It is also the one place in the design where the model's words would have gone to a client without me reading them first, and that was a mistake.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="never">
+  <div class="container">
+    <div class="section-label">Part 3</div>
+    <h2>Why it never ran</h2>
+    <ul class="dots">
+      <li><strong>The evidence.</strong> All four workflows were created and last edited on 7 March 2026. All four are switched off. The agent writes every run to one table and every sorted email to another, and both tables are empty.</li>
+      <li><strong>There was not enough to watch.</strong> The agent was built to manage a flow of clients, invoices and leads. In March that flow was a trickle. An agent that reports "nothing to report" from seven systems is a lot of machinery to keep alive.</li>
+      <li><strong>It was built outward from the tools.</strong> I started with everything I could connect and worked back to a briefing. The briefing should have come first: one message I wanted to receive, and only the steps needed to produce it.</li>
+      <li><strong>An earlier version of my home page described this project as running.</strong> It spoke of briefings twice a day and under a minute of my time. I have rewritten it, because I cannot show a run.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="rebuild">
+  <div class="container">
+    <div class="section-label">Part 4</div>
+    <h2>The rebuild: five steps, no model</h2>
+    <p class="surface-kicker">One workflow, 5 steps &nbsp;|&nbsp; self-hosted n8n, Postgres, Telegram</p>
+    <p>In December 2026 I had something real to watch: <a href="/projects/sales-pipeline.html">nodes.velobpa.com</a>, a product that takes orders and payments and delivers software without me. So I started again from the message I wanted, and built only that.</p>
+  </div>
+  <div class="container-wide">
+    <figure class="shot-web">
+      <div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>n8n.velobpa.com</span></div>
+        <img data-zoom loading="lazy" src="/projects/ceo-agent-suite/img/briefing-v1.jpg" width="1568" height="596" alt="The daily briefing workflow on the n8n canvas. Two starting steps, Every morning 7:30 and Run by hand, both lead to Read the pulse, a database step, then Write the briefing, a code step, then Send to Telegram.">
+      </div>
+      <figcaption><b>Daily briefing, version one</b>A timer or my own click starts it. One database query reads the last 24 hours. A code step turns the numbers into sentences. One message goes to my phone.</figcaption>
+    </figure>
+  </div>
+  <div class="container">
+    <p>This is the start of a message it sent me, on a day when the product had been quiet:</p>
+    <div class="msg">Velocity BPA Nodes: last 24 hours
+Nothing happened. No sign-ups, orders, research or builds.
+Open orders: none
+Nothing needs you.</div>
+    <p class="call-note">The real text, with one line of all-time totals left out.</p>
+    <ul class="dots">
+      <li><strong>No AI model.</strong> The numbers in the message are exactly what the database holds, and a code step words them. Nothing can be invented, and no customer data leaves the server except the message to me.</li>
+      <li><strong>One read-only query.</strong> Sign-ups, orders started, paid, delivered and refunded, research and build runs with their cost, and anything failed or stuck. It selects no customer email addresses.</li>
+      <li><strong>Anything that needs me goes at the top.</strong> A failed order or one stuck in a stage too long is listed first, under its own heading.</li>
+      <li><strong>It always sends.</strong> A quiet day still produces a message, so a missing message means the briefing itself is broken.</li>
+    </ul>
+    <h3>Where it stands</h3>
+    <p>It was switched on on 6 December 2026. As I write, it has sent two messages, both started by hand, and the wording was checked against three test cases: a normal day, an empty day and a bad day. It has not yet proved it fires on its own timer, it has not yet reported a busy day, and it has no error path, so a failure today would show up only as silence. Those are the next things to add, in that order. The parts of the March design worth bringing back, such as sorting the support inbox and reading the payment account, come after that, one at a time, each with a run log I can show.</p>
+  </div>
+</section>
+
+<section id="role">
+  <div class="container">
+    <div class="section-label">What I did</div>
+    <h2>Designed the large version, then earned the small one</h2>
+    <div class="cards">
+      <div class="card"><h4>Agent design</h4><p>Laid out a full gather, decide, act and report cycle across seven systems, with the model limited to two structured requests per run.</p></div>
+      <div class="card"><h4>Human in the loop</h4><p>Routed approvals to a phone as one message with a button, and kept the agent itself from sending anything to a client.</p></div>
+      <div class="card"><h4>Failure handling</h4><p>Built an error path and run logging into the design from the start. The logs are also how I know it never ran.</p></div>
+      <div class="card"><h4>The rebuild</h4><p>Cut the idea down to one query, one code step and one message, tested the wording against three cases, and switched it on against a live product.</p></div>
+      <div class="card"><h4>Data care</h4><p>The rebuild reads without writing, selects no customer addresses and sends nothing to a model.</p></div>
+      <div class="card"><h4>What I would do differently</h4><p>Start from the message. Add one source at a time. Let each source fail alone. Keep a record of every run from the first day.</p></div>
+    </div>
+    <h3>Stack</h3>
+    <p class="p-stack">Design: n8n Cloud, Claude AI API (Haiku), Outlook API, Airtable, Stripe API, Notion API, Qdrant, AWS SES, Telegram Bot API. Rebuild: self-hosted n8n, Postgres, Telegram Bot API</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="p-next"><a href="/projects/arbitrage.html">&larr; Arbitrage research project</a><a href="/case-studies.html">All case studies &rarr;</a></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-links"><a href="mailto:john@velobpa.com">john@velobpa.com</a><a href="https://linkedin.com/in/johndrefahl">LinkedIn</a><a href="https://github.com/Velocity-BPA">GitHub</a></div>
+      <div class="footer-copy">&copy; 2026 John Drefahl</div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/project.js"></script>
+</body>
+</html>
