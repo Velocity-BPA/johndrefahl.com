@@ -8,6 +8,7 @@ Personal resume/promotional website. Static HTML/CSS/JS hosted on AWS (S3 + Clou
 index.html                     - Home page (everything inline)
 projects/<name>.html           - One case-study page per project (bidline.html is the reference)
 projects/<name>/img/           - That project's screenshots
+certificates.html              - Certificates, each broken down into what it covered
 assets/project.css, project.js - Shared styles and behaviour for every project page
 error.html                     - 404 error page
 John_Drefahl_Resume_2026.docx  - Resume served by the Resume button
@@ -72,3 +73,13 @@ Every case study is wired into the site the same way, so do all four when adding
 4. The "case studies" item in the home-page nav points to `/case-studies.html` and does not change.
 
 Screenshots should be captured at double resolution and saved at 1800 pixels wide or more, so node names and small text are readable when enlarged.
+
+## Adding a certificate
+
+`certificates.html` has one section per certificate, newest first. To add one:
+
+1. Copy an existing section: kicker line, one paragraph, the `p-facts` block, the outline as a `.flow` list, "Where I use it", and a chip linking to the provider's syllabus.
+2. Add it to the `cert-index` list in the page's hero and to the page nav.
+3. Add it to the `cert-list` in the Certifications section of `index.html`, which links to this page.
+
+Take the outline from the provider's published syllabus and write it in plain language. Dates come from the completion email or the certificate itself.
